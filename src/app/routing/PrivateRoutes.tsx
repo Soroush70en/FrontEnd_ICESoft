@@ -6,6 +6,7 @@ import LoadingPage from "@/core/components/LoadingPage.tsx";
 
 const PrivateRoutes = () => {
     const BrandsRoutes = lazy(() => import("../modules/brands/BrandsRoutes.tsx"))
+    const ShopsRoutes = lazy(() => import("../modules/shops/ShopsRoutes.tsx"))
 
     return (
         <Routes>
@@ -14,9 +15,14 @@ const PrivateRoutes = () => {
                 {/*<Route path='auth/*' element={<Navigate to='/room' />} />*/}
                 {/* Pages */}
                 <Route path='brands/*' element={
-                    <SuspensedView>
+                    <SuspenseView>
                         <BrandsRoutes/>
-                    </SuspensedView>
+                    </SuspenseView>
+                }/>
+                <Route path='brands/*' element={
+                    <SuspenseView>
+                        <ShopsRoutes/>
+                    </SuspenseView>
                 }/>
                 {/*<Route path='dashboard' element={<DashboardWrapper />} />*/}
                 {/* Page Not Found */}
@@ -27,7 +33,7 @@ const PrivateRoutes = () => {
 }
 
 
-const SuspensedView: FC<WithChildren> = ({children}) => {
+const SuspenseView: FC<WithChildren> = ({children}) => {
     return <Suspense fallback={<LoadingPage/>}>{children}</Suspense>
 }
 
