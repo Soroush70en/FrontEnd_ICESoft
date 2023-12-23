@@ -1,6 +1,7 @@
-import {Theme} from '@mui/material/styles/createTheme';
+import {Theme} from '@mui/material';
 import {NebulaFighterTheme} from './schemes/NebulaFighterTheme';
 import {Spacing} from '@mui/system/createTheme/createSpacing';
+import React from 'react';
 
 export function ThemeCreator (theme: string): Theme {
   return themeMap[theme];

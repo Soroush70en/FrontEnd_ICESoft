@@ -1,12 +1,10 @@
-import React, {useState} from 'react';
+import React from 'react';
 import ThemeProvider from '@mui/material/styles/ThemeProvider';
-import {themeCreator} from './base';
+import {ThemeCreator} from './base';
 import {WithChildren} from '@/core/models';
 
 const ThemeProviderWrapper: React.FC<WithChildren> = ({children}) => {
-  const curThemeName = localStorage.getItem('appTheme') || 'NebulaFighterTheme';
-  const [themeName] = useState(curThemeName);
-  const theme = themeCreator(themeName);
+  const theme = ThemeCreator('NebulaFighterTheme');
   
   return (
     <ThemeProvider theme={theme}>{children}</ThemeProvider>

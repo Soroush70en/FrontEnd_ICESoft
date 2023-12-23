@@ -19,7 +19,7 @@ const PrivateRoutes = () => {
             <BrandsRoutes/>
           </SuspenseView>
         }/>
-        <Route path='brands/*' element={
+        <Route path='shops/*' element={
           <SuspenseView>
             <ShopsRoutes/>
           </SuspenseView>

@@ -1,5 +1,5 @@
 import {useContext} from 'react';
-
+import useTheme from '@mui/material/styles/useTheme';
 import {alpha} from '@mui/system/colorManipulator';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -7,13 +7,12 @@ import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import {lighten} from '@mui/system/colorManipulator';
-import useTheme from '@mui/material/styles/useTheme';
 import MenuTwoToneIcon from '@mui/icons-material/MenuTwoTone';
 import {SidebarContext} from '@/core/context/SidebarContext';
 import CloseTwoToneIcon from '@mui/icons-material/CloseTwoTone';
 
 import HeaderButtons from '@/app/layouts/sidebar-layout/header/buttons';
-import HeaderUserBox from '@/app/layouts/sidebar-layout/header/user_box';
+import HeaderUserBox from '@/app/layouts/sidebar-layout/header/user-box';
 import HeaderMenu from '@/app/layouts/sidebar-layout/header/menu';
 import {HeaderWrapper} from '@/core/styled/layout.ts';
 
