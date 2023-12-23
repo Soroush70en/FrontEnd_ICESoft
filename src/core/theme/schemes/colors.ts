@@ -1,4 +1,4 @@
-import {alpha, darken, lighten} from "@mui/material";
+import {alpha, darken, lighten} from '@mui/system/colorManipulator';
 
 export const themeColors = {
   primary: '#5569ff',

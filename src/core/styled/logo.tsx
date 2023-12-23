@@ -1,5 +1,9 @@
-import {Badge, Box, styled, Tooltip, tooltipClasses, TooltipProps} from "@mui/material";
-import {Link} from "react-router-dom";
+import Box from '@mui/material/Box';
+import Tooltip, {TooltipProps} from '@mui/material/Tooltip';
+import tooltipClasses from '@mui/material/Tooltip/tooltipClasses';
+import styled from '@mui/material/styles/styled';
+import Badge from '@mui/material/Badge';
+import {Link} from 'react-router-dom';
 
 export const TooltipWrapper = styled(({className, ...props}: TooltipProps) => (
   <Tooltip {...props} classes={{popper: className}} children={props.children}/>

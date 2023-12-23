@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
-import {ThemeProvider} from '@mui/material';
+import ThemeProvider from '@mui/material/styles/ThemeProvider';
 import {themeCreator} from './base';
-import {WithChildren} from "@/core/models";
+import {WithChildren} from '@/core/models';
 
 const ThemeProviderWrapper: React.FC<WithChildren> = ({children}) => {
   const curThemeName = localStorage.getItem('appTheme') || 'NebulaFighterTheme';
@@ -9,7 +9,7 @@ const ThemeProviderWrapper: React.FC<WithChildren> = ({children}) => {
   const theme = themeCreator(themeName);
   
   return (
-      <ThemeProvider theme={theme}>{children}</ThemeProvider>
+    <ThemeProvider theme={theme}>{children}</ThemeProvider>
   );
 };
 

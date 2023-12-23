@@ -1,8 +1,8 @@
-import {Theme} from '@mui/material';
+import {Theme} from '@mui/material/styles/createTheme';
 import {NebulaFighterTheme} from './schemes/NebulaFighterTheme';
-import {Spacing} from "@mui/system/createTheme/createSpacing";
+import {Spacing} from '@mui/system/createTheme/createSpacing';
 
-export function themeCreator(theme: string): Theme {
+export function ThemeCreator (theme: string): Theme {
   return themeMap[theme];
 }
 

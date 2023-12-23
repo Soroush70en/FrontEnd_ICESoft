@@ -1,9 +1,16 @@
-import {Box, Divider, IconButton, List, ListItem, Popover, Tooltip, Typography} from '@mui/material';
+import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
+import IconButton from '@mui/material/IconButton';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import Popover from '@mui/material/Popover';
+import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
 import {useRef, useState} from 'react';
 import NotificationsActiveTwoToneIcon from '@mui/icons-material/NotificationsActiveTwoTone';
 
 import {formatDistance, subDays} from 'date-fns';
-import {NotificationsBadge} from "@/core/styled/layout.ts";
+import {NotificationsBadge} from '@/core/styled/layout.ts';
 
 
 const HeaderNotifications = () => {

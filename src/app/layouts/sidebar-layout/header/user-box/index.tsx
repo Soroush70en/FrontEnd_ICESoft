@@ -2,7 +2,15 @@ import {useRef, useState} from 'react';
 
 import {NavLink} from 'react-router-dom';
 
-import {Avatar, Box, Button, Divider, Hidden, List, ListItemButton, ListItemText, Popover} from '@mui/material';
+import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
+import Avatar from '@mui/material/Avatar';
+import List from '@mui/material/List';
+import Button from '@mui/material/Button';
+import Popover from '@mui/material/Popover';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+import Hidden from '@mui/material/Hidden';
 
 import InboxTwoToneIcon from '@mui/icons-material/InboxTwoTone';
 import ExpandMoreTwoToneIcon from '@mui/icons-material/ExpandMoreTwoTone';

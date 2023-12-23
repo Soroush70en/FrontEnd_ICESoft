@@ -1,6 +1,6 @@
-import {Box} from '@mui/material';
-import HeaderSearch from './Search';
-import HeaderNotifications from './Notifications';
+import Box from '@mui/material/Box';
+import HeaderSearch from '@/app/layouts/sidebar-layout/header/buttons/search';
+import HeaderNotifications from '@/app/layouts/sidebar-layout/header/buttons/notifications';
 
 const HeaderButtons = () => {
   return (

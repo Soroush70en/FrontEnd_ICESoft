@@ -1,10 +1,17 @@
-import {DataGrid,} from "@mui/x-data-grid";
-import {DataTableProps} from "@/core/models";
+import {DataGrid} from '@mui/x-data-grid/DataGrid';
+import {DataTableProps} from '@/core/models';
 
 
-const DataTable = ({rows, columns, rowCountState, handlePaginationModelChange, paginationModel, isLoading}: DataTableProps) => {
+const DataTable = ({
+  rows,
+  columns,
+  rowCountState,
+  handlePaginationModelChange,
+  paginationModel,
+  isLoading
+}: DataTableProps) => {
   return (
-    <div style={{height: 300, width: "100%"}}>
+    <div style={{height: 300, width: '100%'}}>
       <DataGrid
         loading={isLoading}
         rows={rows}

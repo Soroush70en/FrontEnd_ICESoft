@@ -1,10 +1,11 @@
-import {Container, Grid} from '@mui/material';
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Grid';
 import Footer from '@/core/components/footer';
 
 const Shops = () => {
   return (
     <>
- 
+      
       <Container maxWidth="lg">
         <Grid
           container

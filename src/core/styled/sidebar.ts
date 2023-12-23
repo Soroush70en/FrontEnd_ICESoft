@@ -1,4 +1,6 @@
-import {alpha, Box, styled} from "@mui/material";
+import Box from '@mui/material/Box';
+import styled from '@mui/material/styles/styled';
+import {alpha} from '@mui/system/colorManipulator';
 
 export const MenuWrapper = styled(Box)(
   ({theme}) => `

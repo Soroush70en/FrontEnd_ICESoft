@@ -1,11 +1,13 @@
 import {useContext} from 'react';
 
-import {Button, List, ListItem} from '@mui/material';
+import Button from '@mui/material/Button';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
 import {NavLink as RouterLink} from 'react-router-dom';
 import {SidebarContext} from '@/core/context/SidebarContext';
 import BusinessIcon from '@mui/icons-material/Business';
 import StorefrontIcon from '@mui/icons-material/Storefront';
-import {MenuWrapper, SubMenuWrapper} from "@/core/styled/sidebar.ts";
+import {MenuWrapper, SubMenuWrapper} from '@/core/styled/sidebar.ts';
 
 
 const SidebarMenu = () => {
@@ -42,14 +44,14 @@ const SidebarMenu = () => {
             </List>
           </SubMenuWrapper>
         </List>
-        {/*<List*/}
+        {/* <List*/}
         {/*  component="div"*/}
         {/*  subheader={*/}
         {/*    <ListSubheader component="div" disableSticky>*/}
         {/*      Dashboards*/}
         {/*    </ListSubheader>*/}
         {/*  }*/}
-        {/*>*/}
+        {/* >*/}
         {/*  <SubMenuWrapper>*/}
         {/*    <List component="div">*/}
         {/*      <ListItem component="div">*/}
@@ -76,7 +78,7 @@ const SidebarMenu = () => {
         {/*      </ListItem>*/}
         {/*    </List>*/}
         {/*  </SubMenuWrapper>*/}
-        {/*</List>*/}
+        {/* </List>*/}
       </MenuWrapper>
     </>
   );

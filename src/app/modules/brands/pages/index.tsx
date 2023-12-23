@@ -1,10 +1,10 @@
-import {Container, Grid} from '@mui/material';
-import Footer from '@/core/components/footer';
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Grid';
 
 const Brands = () => {
   return (
     <>
- 
+      
       <Container maxWidth="lg">
         <Grid
           container
@@ -17,7 +17,6 @@ const Brands = () => {
           </Grid>
         </Grid>
       </Container>
-      <Footer/>
     </>
   );
 }

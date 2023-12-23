@@ -1,8 +1,13 @@
-import {Box, List, ListItemButton, ListItemText, Menu, MenuItem} from '@mui/material';
+import Box from '@mui/material/Box';
+import List from '@mui/material/List';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import {useRef, useState} from 'react';
 import {NavLink} from 'react-router-dom';
 import ExpandMoreTwoToneIcon from '@mui/icons-material/ExpandMoreTwoTone';
-import {ListWrapper} from "@/core/styled/layout.ts";
+import {ListWrapper} from '@/core/styled/layout.ts';
 
 
 const HeaderMenu = () => {

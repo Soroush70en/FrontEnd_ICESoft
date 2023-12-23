@@ -1,5 +1,9 @@
 import {FooterContainer} from '@/core/styled';
-import {Box, Container, Link, Typography, styled} from '@mui/material';
+import Container from '@mui/material/Container';
+import Box from '@mui/material/Box';
+import Link from '@mui/material/Link';
+import Typography from '@mui/material/Typography';
+import styled from '@mui/material/styles/styled';
 
 const FooterWrapper = styled(Container)(
   ({theme}) => `
@@ -7,7 +11,7 @@ const FooterWrapper = styled(Container)(
 `
 );
 
-const Footer=()=> {
+const Footer = () => {
   return (
     <FooterWrapper>
       <FooterContainer>

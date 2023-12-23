@@ -1,14 +1,14 @@
-import { FC, ReactNode } from 'react';
+import {FC, ReactNode} from 'react';
 import PropTypes from 'prop-types';
-import { Outlet } from 'react-router-dom';
+import {Outlet} from 'react-router-dom';
 
-import { Box } from '@mui/material';
+import Box from '@mui/material/Box';
 
 interface BaseLayoutProps {
   children?: ReactNode;
 }
 
-const BaseLayout: FC<BaseLayoutProps> = ({ children }) => {
+const BaseLayout: FC<BaseLayoutProps> = ({children}) => {
   return (
     <Box
       sx={{
@@ -16,7 +16,7 @@ const BaseLayout: FC<BaseLayoutProps> = ({ children }) => {
         height: '100%'
       }}
     >
-      {children || <Outlet />}
+      {children || <Outlet/>}
     </Box>
   );
 };

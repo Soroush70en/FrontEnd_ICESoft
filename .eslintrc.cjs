@@ -1,18 +1,164 @@
 module.exports = {
-  root: true,
-  env: { browser: true, es2020: true },
-  extends: [
-    'eslint:recommended',
-    'plugin:@typescript-eslint/recommended',
-    'plugin:react-hooks/recommended',
-  ],
-  ignorePatterns: ['dist', '.eslintrc.cjs'],
-  parser: '@typescript-eslint/parser',
-  plugins: ['react-refresh'],
-  rules: {
-    'react-refresh/only-export-components': [
-      'warn',
-      { allowConstantExport: true },
+    root: true,
+    env: {browser: true, es2020: true},
+    extends: [
+        'eslint:recommended',
+        'plugin:@typescript-eslint/recommended',
+        'plugin:react-hooks/recommended',
     ],
-  },
+    ignorePatterns: ['dist', '.eslintrc.cjs'],
+    parser: '@typescript-eslint/parser',
+    plugins: [
+        'react-refresh',
+        'filename-rules',
+        'check-file'
+    ],
+    overrides: [
+        {
+            'files': [
+                '*.ts',
+                '*.tsx',
+                '*.js',
+                '*.jsx'
+            ],
+            'rules': {}
+        },
+        {
+            'files': [
+                '*.ts',
+                '*.tsx'
+            ],
+            'rules': {
+                '@typescript-eslint/naming-convention': [
+                    'error',
+                    {
+                        'selector': 'variable',
+                        'format': [
+                            'camelCase',
+                            'PascalCase',
+                            'UPPER_CASE'
+                        ]
+                    },
+                    {
+                        'selector': 'parameter',
+                        'format': [
+                            'camelCase'
+                        ],
+                        'leadingUnderscore': 'allow'
+                    },
+                    {
+                        'selector': 'enumMember',
+                        'format': [
+                            'PascalCase',
+                            'UPPER_CASE'
+                        ]
+                    },
+                    {
+                        'selector': 'parameterProperty',
+                        'format': [
+                            'camelCase'
+                        ]
+                    },
+                    {
+                        'selector': 'method',
+                        'format': [
+                            'camelCase'
+                        ]
+                    },
+                    {
+                        'selector': 'function',
+                        'format': [
+                            'PascalCase'
+                        ]
+                    },
+                    {
+                        'selector': 'interface',
+                        'format': [
+                            'PascalCase'
+                        ]
+                    },
+                    {
+                        'selector': 'typeAlias',
+                        'format': [
+                            'PascalCase'
+                        ]
+                    }
+                ],
+                '@typescript-eslint/no-empty-interface': 'off',
+                '@typescript-eslint/ban-ts-comment': 'off',
+                'filename-rules/match': [
+                    'error',
+                    {
+                        'name': '\\.tsx$',
+                        'rules': [
+                            {
+                                'regexp': '^([A-Z][a-z0-9]+)+\\.tsx$',
+                                'message': 'Filename should be in PascalCase'
+                            },
+                            {
+                                'regexp': '^(main|index)\\.tsx$',
+                                'message': 'Filename can be "main.tsx" or "index.tsx"'
+                            }
+                        ]
+                    }
+                ],
+                'check-file/folder-naming-convention': [
+                    'error',
+                    {
+                        'src/**/': 'KEBAB_CASE'
+                    }
+                ],
+                'no-restricted-imports': [
+                    'error',
+                    {
+                        'paths': [
+                            {
+                                'name': '@mui/material',
+                                'message': 'Please use `import [component] from "@mui/material/[component]"` instead.'
+                            }
+                        ],
+                        'patterns': [
+                            '!@mui/material/*'
+                        ]
+                    }
+                ],
+                'quotes': [
+                    'error',
+                    'single'
+                ],
+                'indent': [
+                    'error',
+                    2
+                ],
+                'space-before-blocks': 'error',
+                'space-before-function-paren': [
+                    'error',
+                    'always'
+                ],
+                'space-in-parens': [
+                    'error',
+                    'never'
+                ],
+                'space-infix-ops': 'error',
+                'space-unary-ops': [
+                    'error',
+                    {
+                        'words': true,
+                        'nonwords': false
+                    }
+                ],
+                'spaced-comment': [
+                    'error',
+                    'always'
+                ]
+            }
+        },
+        {
+            'files': [
+                '*.js',
+                '*.jsx'
+            ],
+            'rules': {}
+        }
+    ]
 }

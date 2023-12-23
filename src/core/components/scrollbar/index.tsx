@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import PropTypes from 'prop-types';
 import {Scrollbars} from 'react-custom-scrollbars-2';
-import {ScrollbarContainer} from "@/core/styled";
+import {ScrollbarContainer} from '@/core/styled';
 
 interface ScrollbarProps {
   // className?: string;

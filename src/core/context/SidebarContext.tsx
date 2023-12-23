@@ -1,5 +1,5 @@
 import {FC, useState, createContext} from 'react';
-import {WithChildren} from "@/core/models";
+import {WithChildren} from '@/core/models';
 
 type SidebarContext = {
   sidebarToggle: boolean;
@@ -7,7 +7,6 @@ type SidebarContext = {
   closeSidebar: () => void;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-redeclare
 export const SidebarContext = createContext<SidebarContext>(
   {} as SidebarContext
 );

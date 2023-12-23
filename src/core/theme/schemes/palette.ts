@@ -1,5 +1,5 @@
-import {colors} from "@/core/theme/schemes/colors.ts";
-import {PaletteOptions} from "@mui/material/styles/createPalette";
+import {colors} from '@/core/theme/schemes/colors.ts';
+import {PaletteOptions} from '@mui/material/styles/createPalette';
 
 export const palette:PaletteOptions = {
   common: {

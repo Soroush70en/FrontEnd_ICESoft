@@ -1,31 +1,30 @@
 import {ChangeEvent, forwardRef, ReactElement, Ref, useState} from 'react';
-import {
-  Avatar,
-  Box,
-  Button,
-  DialogContent,
-  Divider,
-  Hidden,
-  IconButton,
-  InputAdornment,
-  lighten,
-  Link,
-  List,
-  ListItemAvatar,
-  ListItemButton,
-  Slide,
-  Theme,
-  Tooltip,
-  Typography
-} from '@mui/material';
+import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
+import IconButton from '@mui/material/IconButton';
+import List from '@mui/material/List';
+import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
+import Avatar from '@mui/material/Avatar';
+import Button from '@mui/material/Button';
+import DialogContent from '@mui/material/DialogContent';
+import Hidden from '@mui/material/Hidden';
+import InputAdornment from '@mui/material/InputAdornment';
+import {lighten} from '@mui/system/colorManipulator';
+import Link from '@mui/material/Link';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
+import ListItemButton from '@mui/material/ListItemButton';
+import Slide from '@mui/material/Slide';
+import {Theme} from '@mui/material/styles/createTheme';
+
 import {TransitionProps} from '@mui/material/transitions';
 import SearchTwoToneIcon from '@mui/icons-material/SearchTwoTone';
 import FindInPageTwoToneIcon from '@mui/icons-material/FindInPageTwoTone';
 
 import ChevronRightTwoToneIcon from '@mui/icons-material/ChevronRightTwoTone';
-import {DialogTitleWrapper, DialogWrapper, SearchInputWrapper} from "@/core/styled/layout.ts";
+import {DialogTitleWrapper, DialogWrapper, SearchInputWrapper} from '@/core/styled/layout.ts';
 
-const Transition = forwardRef(function Transition(
+const Transition = forwardRef(function Transition (
   props: TransitionProps & { children: ReactElement<any, any> },
   ref: Ref<unknown>
 ) {

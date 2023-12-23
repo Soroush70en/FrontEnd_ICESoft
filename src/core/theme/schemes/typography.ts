@@ -1,4 +1,4 @@
-import {colors} from "@/core/theme/schemes/colors.ts";
+import {colors} from '@/core/theme/schemes/colors.ts';
 
 
 export type TypographyType = {

@@ -1,5 +1,7 @@
-import {styled} from "@mui/material/styles";
-import {Box, Button, Typography} from "@mui/material";
+import {styled} from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
 
 
 export const FooterContainer = styled(Box)(({theme}) => ({
@@ -81,7 +83,7 @@ export const ScrollbarContainer = styled(Box)(({theme}) => ({
 }));
 
 export const ButtonError = styled(Button)(
-  ({ theme }) => `
+  ({theme}) => `
      background: ${theme.colors.error.main};
      color: ${theme.palette.error.contrastText};
 

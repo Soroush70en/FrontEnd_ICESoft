@@ -1,5 +1,12 @@
-import {styled} from "@mui/material/styles";
-import {alpha, Badge, Box, Button, Dialog, DialogTitle, lighten, TextField, Typography} from "@mui/material";
+import styled from '@mui/material/styles/styled';
+import {alpha, lighten} from '@mui/system/colorManipulator';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogTitle from '@mui/material/DialogTitle';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import Badge from '@mui/material/Badge';
 
 export const NotificationsBadge = styled(Badge)(
   ({theme}) => `
@@ -112,7 +119,7 @@ export const UserBoxDescription = styled(Typography)(
 );
 
 export const HeaderWrapper = styled(Box)(
-  ({ theme }) => `
+  ({theme}) => `
         height: ${theme.header.height};
         color: ${theme.header.textColor};
         padding: ${theme.spacing(0, 2)};

@@ -2,11 +2,16 @@ import {useContext} from 'react';
 // import Scrollbar from '@/src/components/Scrollbar';
 import {SidebarContext} from '@/core/context/SidebarContext';
 
-import {alpha, Box, darken, Divider, Drawer, lighten, useTheme} from '@mui/material';
+import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
+import Drawer from '@mui/material/Drawer';
+import {lighten, darken} from '@mui/system/colorManipulator';
+import {alpha} from '@mui/system/colorManipulator';
+import useTheme from '@mui/material/styles/useTheme';
 
-import SidebarMenu from './SidebarMenu';
+import SidebarMenu from '@/app/layouts/sidebar-layout/sidebar/sidebar-menu';
 import Logo from '@/core/components/logo_sign';
-import {SidebarWrapper} from "@/core/styled/sidebar.ts";
+import {SidebarWrapper} from '@/core/styled/sidebar.ts';
 
 
 const Sidebar = () => {
@@ -33,7 +38,7 @@ const Sidebar = () => {
             theme.palette.mode === 'dark' ? theme.sidebar.boxShadow : 'none'
         }}
       >
-        {/*<Scrollbar>*/}
+        {/* <Scrollbar>*/}
         <Box mt={3}>
           <Box
             mx={2}
@@ -52,7 +57,7 @@ const Sidebar = () => {
           }}
         />
         <SidebarMenu/>
-        {/*</Scrollbar>*/}
+        {/* </Scrollbar>*/}
         <Divider
           sx={{
             background: theme.colors.alpha.trueWhite[10]
@@ -77,7 +82,7 @@ const Sidebar = () => {
                 : darken(theme.colors.alpha.black[100], 0.5)
           }}
         >
-          {/*<Scrollbar>*/}
+          {/* <Scrollbar>*/}
           <Box mt={3}>
             <Box
               mx={2}
@@ -96,7 +101,7 @@ const Sidebar = () => {
             }}
           />
           <SidebarMenu/>
-          {/*</Scrollbar>*/}
+          {/* </Scrollbar>*/}
         </SidebarWrapper>
       </Drawer>
     </>

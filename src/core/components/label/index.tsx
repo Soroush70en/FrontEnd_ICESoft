@@ -1,6 +1,6 @@
 import {FC, ReactNode} from 'react';
 import PropTypes from 'prop-types';
-import {LabelWrapper} from "@/core/styled";
+import {LabelWrapper} from '@/core/styled';
 
 interface LabelProps {
   className?: string;
@@ -16,12 +16,7 @@ interface LabelProps {
 }
 
 
-const Label: FC<LabelProps> = ({
-                                 className,
-                                 color = 'secondary',
-                                 children,
-                                 ...rest
-                               }) => {
+const Label: FC<LabelProps> = ({className, color = 'secondary', children, ...rest}) => {
   return (
     <LabelWrapper className={'MuiLabel-' + color + className} {...rest}>
       {children}

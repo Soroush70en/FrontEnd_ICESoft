@@ -1,4 +1,4 @@
-import {LogoBadge, LogoSign, LogoSignInner, LogoSignWrapper, LogoWrapper, TooltipWrapper} from "@/core/styled/logo.tsx";
+import {LogoBadge, LogoSign, LogoSignInner, LogoSignWrapper, LogoWrapper, TooltipWrapper} from '@/core/styled/logo.tsx';
 
 
 const Logo = () => {

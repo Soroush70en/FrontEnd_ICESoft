@@ -1,5 +1,6 @@
-import {alpha, Components, darken} from "@mui/material";
-import {colors, themeColors} from "@/core/theme/schemes/colors.ts";
+import {alpha, darken} from '@mui/system/colorManipulator';
+import {Components} from '@mui/material/styles/components';
+import {colors, themeColors} from '@/core/theme/schemes/colors.ts';
 
 export const components: Components = {
   MuiBackdrop: {

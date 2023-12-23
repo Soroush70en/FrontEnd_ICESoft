@@ -1,14 +1,14 @@
 import {FC, ReactNode} from 'react';
 import PropTypes from 'prop-types';
-import {Container} from '@mui/material';
-import {PageTitle} from "@/core/styled";
+import Container from '@mui/material/Container';
+import {PageTitle} from '@/core/styled';
 
 
 interface PageTitleWrapperProps {
   children?: ReactNode;
 }
 
-const PageTitleWrapper: FC<PageTitleWrapperProps> = ({ children }) => {
+const PageTitleWrapper: FC<PageTitleWrapperProps> = ({children}) => {
   return (
     <PageTitle className="MuiPageTitle-wrapper">
       <Container maxWidth="lg">{children}</Container>

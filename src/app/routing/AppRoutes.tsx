@@ -24,20 +24,20 @@ const AppRoutes: FC = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<App />}>
-          <Route path='error/*' element={<ErrorsPage />} />
-          {/*<Route path='logout' element={<Logout />} />*/}
-          {/*{currentUser ? (*/}
+        <Route element={<App/>}>
+          <Route path='error/*' element={<ErrorsPage/>}/>
+          {/* <Route path='logout' element={<Logout />} />*/}
+          {/* {currentUser ? (*/}
           {/*  <>*/}
-              <Route path='/*' element={<PrivateRoutes />} />
-              <Route index element={<Navigate to='/brands' />} />
+          <Route path='/*' element={<PrivateRoutes/>}/>
+          <Route index element={<Navigate to='/brands'/>}/>
           {/*  </>*/}
-            {/*) : (*/}
-            {/*  <>*/}
-            {/*    <Route path='auth/*' element={<AuthRoutes />} />*/}
-                {/*<Route path='*' element={<Navigate to='/auth/login' />} />*/}
-            {/*  </>*/}
-            {/*)}*/}
+          {/* ) : (*/}
+          {/*  <>*/}
+          {/*    <Route path='auth/*' element={<AuthRoutes />} />*/}
+          {/* <Route path='*' element={<Navigate to='/auth/login' />} />*/}
+          {/*  </>*/}
+          {/* )}*/}
         </Route>
       </Routes>
     </BrowserRouter>

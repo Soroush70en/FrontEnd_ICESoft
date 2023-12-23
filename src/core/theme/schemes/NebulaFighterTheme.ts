@@ -1,8 +1,8 @@
-import {createTheme} from '@mui/material';
-import {colors} from "@/core/theme/schemes/colors.ts";
-import {palette} from "@/core/theme/schemes/palette.ts";
-import {components} from "@/core/theme/schemes/components.ts";
-import {typography} from "@/core/theme/schemes/typography.ts";
+import {createTheme} from '@mui/material/styles';
+import {colors} from '@/core/theme/schemes/colors.ts';
+import {palette} from '@/core/theme/schemes/palette.ts';
+import {components} from '@/core/theme/schemes/components.ts';
+import {typography} from '@/core/theme/schemes/typography.ts';
 
 
 export const NebulaFighterTheme = createTheme({

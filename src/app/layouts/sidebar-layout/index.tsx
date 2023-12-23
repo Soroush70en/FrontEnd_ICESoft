@@ -1,9 +1,12 @@
 import {FC, ReactNode} from 'react';
-import {Box, alpha, lighten, useTheme} from '@mui/material';
+import Box from '@mui/material/Box';
+import {lighten} from '@mui/system/colorManipulator';
+import {alpha} from '@mui/system/colorManipulator';
+import useTheme from '@mui/material/styles/useTheme';
 import {Outlet} from 'react-router-dom';
 
-import Sidebar from './Sidebar';
-import Header from './Header';
+import Sidebar from '@/app/layouts/sidebar-layout/sidebar';
+import Header from '@/app/layouts/sidebar-layout/header';
 
 interface SidebarLayoutProps {
   children?: ReactNode;
