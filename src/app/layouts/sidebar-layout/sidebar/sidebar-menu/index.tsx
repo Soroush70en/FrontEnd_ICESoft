@@ -27,7 +27,7 @@ const SidebarMenu = () => {
                   to="/overview"
                   startIcon={<BusinessIcon/>}
                 >
-                  Brands
+                  برندها
                 </Button>
               </ListItem>
               <ListItem component="div">
@@ -38,7 +38,7 @@ const SidebarMenu = () => {
                   to="/overview"
                   startIcon={<StorefrontIcon/>}
                 >
-                  Shops
+                  فروشگاه ها
                 </Button>
               </ListItem>
             </List>

@@ -21,9 +21,9 @@ import {MenuUserBox, UserBoxDescription, UserBoxLabel, UserBoxText} from '@/core
 
 const HeaderUserBox = () => {
   const user = {
-    name: 'Catherine Pike',
+    name: 'کاترین پیک',
     avatar: '/static/images/avatars/1.jpg',
-    jobtitle: 'Project Manager'
+    jobtitle: 'مدیر محصول'
   };
   
   const ref = useRef<any>(null);
@@ -79,25 +79,25 @@ const HeaderUserBox = () => {
         <List sx={{p: 1}} component="nav">
           <ListItemButton to="/management/profile/details" component={NavLink}>
             <AccountBoxTwoToneIcon fontSize="small"/>
-            <ListItemText primary="My Profile"/>
+            <ListItemText primary="پروفایل من"/>
           </ListItemButton>
           <ListItemButton to="/dashboards/messenger" component={NavLink}>
             <InboxTwoToneIcon fontSize="small"/>
-            <ListItemText primary="Messenger"/>
+            <ListItemText primary="پیامرسان"/>
           </ListItemButton>
           < ListItemButton
             to="/management/profile/settings"
             component={NavLink}
           >
             <AccountTreeTwoToneIcon fontSize="small"/>
-            <ListItemText primary="Account Settings"/>
+            <ListItemText primary="تنظیمات"/>
           </ ListItemButton>
         </List>
         <Divider/>
         <Box sx={{m: 1}}>
           <Button color="primary" fullWidth>
             <LockOpenTwoToneIcon sx={{mr: 1}}/>
-            Sign out
+            خروج
           </Button>
         </Box>
       </Popover>

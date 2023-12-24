@@ -40,7 +40,7 @@ const HeaderMenu = () => {
           >
             <ListItemText
               primaryTypographyProps={{noWrap: true}}
-              primary="Buttons"
+              primary="دکمه ها"
             />
           </ListItemButton>
           <ListItemButton
@@ -50,7 +50,7 @@ const HeaderMenu = () => {
           >
             <ListItemText
               primaryTypographyProps={{noWrap: true}}
-              primary="Forms"
+              primary="فرم ها"
             />
           </ListItemButton>
           <ListItemButton
@@ -62,7 +62,7 @@ const HeaderMenu = () => {
               primaryTypographyProps={{noWrap: true}}
               primary={
                 <Box display="flex" alignItems="center">
-                  Others
+                  بقیه
                   <Box display="flex" alignItems="center" pl={0.3}>
                     <ExpandMoreTwoToneIcon fontSize="small"/>
                   </Box>
@@ -74,16 +74,16 @@ const HeaderMenu = () => {
       </ListWrapper>
       <Menu anchorEl={ref.current} onClose={handleClose} open={isOpen}>
         <MenuItem sx={{px: 3}} component={NavLink} to="/overview">
-          Overview
+          داشبورد
         </MenuItem>
         <MenuItem sx={{px: 3}} component={NavLink} to="/components/tabs">
-          Tabs
+          تب ها
         </MenuItem>
         <MenuItem sx={{px: 3}} component={NavLink} to="/components/cards">
-          Cards
+          کارت ها
         </MenuItem>
         <MenuItem sx={{px: 3}} component={NavLink} to="/components/modals">
-          Modals
+          مدال
         </MenuItem>
       </Menu>
     </>
