@@ -1,7 +1,7 @@
 import apiService from '@/core/services';
-import {ICreateBrands, IGetBrands} from '@/app/modules/brands/core/model/Brand.ts';
+import {ICreateBrands, IGetBrands} from '@/app/modules/brands/core/model';
 
-const BRAND_PREFIX = 'Brand';
+const BRAND_PREFIX = 'Brand/';
 export const GET_BRANDS = 'GetBrands';
 export const CREATE_BRAND = 'InsertBrands';
 
@@ -10,7 +10,8 @@ export const apis = {
     getBrands: (data: IGetBrands) =>
       apiService.post(BRAND_PREFIX + GET_BRANDS, data),
     
-    createBrand: (data: ICreateBrands[]) =>
-      apiService.post(BRAND_PREFIX + CREATE_BRAND, data),
+    createBrand: (payload: ICreateBrands) => {
+      return apiService.post(BRAND_PREFIX + CREATE_BRAND, [payload])
+    }
   }
 };
