@@ -19,23 +19,23 @@ const SidebarMenu = () => {
         <List component="div">
           <SubMenuWrapper>
             <List component="div">
-              <ListItem component="div">
+              <ListItem>
                 <Button
                   disableRipple
                   component={RouterLink}
                   onClick={closeSidebar}
-                  to="/overview"
+                  to="/brands"
                   startIcon={<BusinessIcon/>}
                 >
                   برندها
                 </Button>
               </ListItem>
-              <ListItem component="div">
+              <ListItem>
                 <Button
                   disableRipple
                   component={RouterLink}
                   onClick={closeSidebar}
-                  to="/overview"
+                  to="/shops"
                   startIcon={<StorefrontIcon/>}
                 >
                   فروشگاه ها
