@@ -2,6 +2,7 @@ import {styled} from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
+import TablePagination from '@mui/material/TablePagination';
 
 
 export const FooterContainer = styled(Box)(({theme}) => ({
@@ -91,4 +92,22 @@ export const ButtonError = styled(Button)(
         background: ${theme.colors.error.dark};
      }
     `
+);
+
+export const TotalPaginationStyled = styled(TablePagination)({
+  direction: 'rtl',
+  '& .MuiTablePagination-selectLabel': {
+    order: 1
+  },
+  '& .MuiTablePagination-select': {
+    order: 0
+  },
+  '& .MuiTablePagination-displayedRows': {
+    order: 2,
+    marginRight: 20,
+  },
+  '& .MuiTablePagination-actions': {
+    order: 3
+  }
+}
 );

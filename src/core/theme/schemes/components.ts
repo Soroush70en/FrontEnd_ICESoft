@@ -1,4 +1,4 @@
-import {alpha, darken} from '@mui/system/colorManipulator';
+import {alpha, darken, lighten} from '@mui/system/colorManipulator';
 import {Components} from '@mui/material/styles/components';
 import {colors, themeColors} from '@/core/theme/schemes/colors.ts';
 
@@ -26,10 +26,17 @@ export const components: Components = {
       }
     }
   },
+  MuiTextField: {
+    styleOverrides: {
+      root: {
+        width: '100%'
+      }
+    }
+  },
   MuiDialog: {
     styleOverrides: {
       paper: {
-        backgroundColor: darken(themeColors.primaryAlt, 0.5)
+        backgroundColor: lighten(themeColors.secondary, 0.8)
       }
     }
   },

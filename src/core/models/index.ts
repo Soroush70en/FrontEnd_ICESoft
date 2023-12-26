@@ -14,3 +14,16 @@ export interface DataTableProps {
   isLoading: boolean,
   handlePaginationModelChange: () => void,
 }
+
+export interface PaginationModel {
+  page: number,
+  perPage: number,
+  total: number
+}
+
+export interface IPaginationText {
+  from: number,
+  to: number,
+  count: number,
+  page?: number
+}
