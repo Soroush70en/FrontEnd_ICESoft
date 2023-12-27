@@ -6,16 +6,9 @@ export interface IGetBrands {
   perPage: number
 }
 
-export interface ICreateBrands {
-  itemCode: string,
-  title: string,
-  description: string,
-  state: boolean
-}
-
 export interface IBrands {
   pkId?: number,
-  itemCode: string,
+  itemCode?: string,
   title: string,
   description: string,
   state: boolean,

@@ -1,17 +1,26 @@
 import apiService from '@/core/services';
-import {ICreateBrands, IGetBrands} from '@/app/modules/brands/core/model';
+import {IBrands, IGetBrands} from '@/app/modules/brands/core/model';
 
 const BRAND_PREFIX = 'Brand/';
 export const GET_BRANDS = 'GetBrands';
-export const CREATE_BRAND = 'InsertBrands';
+export const INSERT_BRAND = 'InsertBrands';
+export const UPDATE_BRAND = 'UpdateBrands';
+export const DELETE_BRAND = (id: number) => `DeleteBrands?PkId=${id}`;
 
 export const apis = {
   brands: {
-    getBrands: (data: IGetBrands) =>
-      apiService.post(BRAND_PREFIX + GET_BRANDS, data),
+    getBrands: (data: IGetBrands) => {
+      return apiService.post(BRAND_PREFIX + GET_BRANDS, data);
+    },
     
-    createBrand: (payload: ICreateBrands) => {
-      return apiService.post(BRAND_PREFIX + CREATE_BRAND, [payload])
+    createBrand: (payload: Omit<IBrands, 'createAt' | 'createdAt'>) => {
+      return apiService.post(BRAND_PREFIX + INSERT_BRAND, [payload]);
+    },
+    editBrand: (payload: Omit<IBrands, 'createAt' | 'createdAt'>) => {
+      return apiService.put(BRAND_PREFIX + UPDATE_BRAND, payload);
+    },
+    deleteBrand: (id: number) => {
+      return apiService.delete(BRAND_PREFIX + DELETE_BRAND(id));
     }
   }
 };

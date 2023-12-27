@@ -4,31 +4,38 @@ export const BrandTableHeader: IHeaderCell[] = [
   {
     id: 'itemCode',
     label: 'کدینگ',
-    textAlign: 'center',
+    textAlign: 'center'
   },
   {
     id: 'title',
     label: 'عنوان',
-    textAlign: 'center',
+    textAlign: 'center'
   },
   {
     id: 'description',
     label: 'توضیحات',
-    textAlign: 'center',
+    textAlign: 'center'
   },
   {
     id: 'state',
     label: 'وضعیت',
-    textAlign: 'center',
+    textAlign: 'center'
   },
   {
     id: 'createAt',
     label: 'تاریخ ایجاد',
-    textAlign: 'center',
+    textAlign: 'center'
   },
   {
     id: 'action',
     label: 'عملیات',
-    textAlign: 'center',
-  },
+    textAlign: 'center'
+  }
 ];
+
+export const initBrand = {
+  itemCode: '',
+  title: '',
+  description: '',
+  state: true
+};
