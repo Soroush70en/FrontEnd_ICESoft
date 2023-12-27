@@ -2,7 +2,7 @@ import {styled} from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import TablePagination from '@mui/material/TablePagination';
+import Pagination from '@mui/material/Pagination';
 
 
 export const FooterContainer = styled(Box)(({theme}) => ({
@@ -15,7 +15,7 @@ export const FooterContainer = styled(Box)(({theme}) => ({
     display: 'block',
     textAlign: 'left'
   }
-}))
+}));
 
 export const LabelWrapper = styled(Typography)(({theme}) => `
       background-color: ${theme.colors.alpha.black[5]};
@@ -94,20 +94,24 @@ export const ButtonError = styled(Button)(
     `
 );
 
-export const TotalPaginationStyled = styled(TablePagination)({
+export const TotalPaginationStyled = styled(Pagination)({
   direction: 'rtl',
-  '& .MuiTablePagination-selectLabel': {
-    order: 1
-  },
-  '& .MuiTablePagination-select': {
-    order: 0
-  },
-  '& .MuiTablePagination-displayedRows': {
-    order: 2,
-    marginRight: 20,
-  },
-  '& .MuiTablePagination-actions': {
-    order: 3
+  marginTop: '1rem',
+  '& ul': {
+    justifyContent: 'flex-end'
   }
+  // '& .MuiTablePagination-selectLabel': {
+  //   order: 1
+  // },
+  // '& .MuiTablePagination-select': {
+  //   order: 0
+  // },
+  // '& .MuiTablePagination-displayedRows': {
+  //   order: 2,
+  //   marginRight: 20
+  // },
+  // '& .MuiTablePagination-actions': {
+  //   order: 3
+  // }
 }
 );
