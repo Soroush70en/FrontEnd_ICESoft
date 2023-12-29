@@ -40,8 +40,8 @@ const validationSchema = yup.object({
 const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChange}) => {
   
   // ------------------------- mutation --------------------------------
-  const {mutate: createBrand} = useMutation(apis.brands.createBrand);
-  const {mutate: editBrand} = useMutation(apis.brands.editBrand);
+  const {mutate: createBrand} = useMutation(apis.brands.create);
+  const {mutate: editBrand} = useMutation(apis.brands.edit);
   
   // ------------------------- method --------------------------------
   const formik = useFormik({

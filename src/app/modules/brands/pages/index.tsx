@@ -1,14 +1,14 @@
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import AddIcon from '@mui/icons-material/Add';
+import DownloadIcon from '@mui/icons-material/Download';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 import DialogBrand from '@/app/modules/brands/pages/components/DialogBrand.tsx';
-import {useMutation} from '@tanstack/react-query';
-import {apis} from '@/app/modules/brands/core/service';
 import {IBrands} from '@/app/modules/brands/core/model';
 import TableList from '@/core/components/table-list';
 import TableRow from '@mui/material/TableRow';
@@ -19,15 +19,16 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
-import {TotalPaginationStyled} from '@/core/styled';
 import DialogTitle from '@mui/material/DialogTitle';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import Typography from '@mui/material/Typography';
 import DialogActions from '@mui/material/DialogActions';
 import {colors} from '@/core/theme/schemes/colors.ts';
-import {toast} from 'react-toastify';
-
+import {IPagination} from '@/core/models';
+import CustomPagination from '@/core/components/pagination';
+import useApiHook from '@/app/modules/brands/core/hook';
+import {VisuallyHiddenInput} from '@/core/styled';
 
 const Brands = () => {
   
@@ -36,11 +37,7 @@ const Brands = () => {
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
   const [selectedItem, setSelectedItem] = useState<Omit<IBrands, 'createAt' | 'createdAt'>>(initBrand);
-  const [paginationModel, setPaginationModel] = useState<{
-    page: number,
-    perPage: number,
-    total: number
-  }>({
+  const [paginationModel, setPaginationModel] = useState<IPagination>({
     page: 0,
     perPage: 10,
     total: 0
@@ -48,84 +45,37 @@ const Brands = () => {
   const [pageCount, setPageCount] = useState<number>(1);
   const [rows, setRows] = useState<IBrands[] | []>([]);
   
-  
-  // ------------------------- mutation --------------------------------
-  const {mutate: getBrand} = useMutation(apis.brands.getBrands);
-  const {mutate: deleteBrand} = useMutation(apis.brands.deleteBrand);
-  
-  // ------------------------- methods --------------------------------
-  const getBrands = () => {
-    const payload = {
-      title: null,
-      itemCode: null,
-      state: true,
-      page: paginationModel.page,
-      perPage: paginationModel.perPage
-    };
-    getBrand({...payload}, {
-      onSuccess: (response) => {
-        setRows(response.data?.data?.data);
-        setPageCount(Math.ceil(response.data?.data?.paginate?.total / paginationModel.perPage));
-        setPaginationModel({
-          page: response.data?.data?.paginate?.page,
-          perPage: response.data?.data?.paginate?.perPage,
-          total: response.data?.data?.paginate?.total
-        });
-      }
-    });
-  };
-  
-  const addBrand = () => {
-    setMode('Insert');
-    setOpenDialog(true);
-  };
-  
-  const updateBrand = (item: IBrands) => {
-    setMode('Update');
-    setSelectedItem({
-      pkId: item.pkId,
-      title: item.title,
-      description: item.description,
-      state: item.state
-    });
-    setOpenDialog(true);
-  };
-  
-  const onSubmit = () => {
-    setOpenDialog(false);
-    getBrands();
-  };
-  
-  const showDialogDelete = (item: IBrands) => {
-    setDeleteDialog(true);
-    setSelectedItem(item);
-  };
-  const deleteItem = () => {
-    if (selectedItem?.pkId) {
-      deleteBrand(selectedItem.pkId, {
-        onSuccess: () => {
-          toast.success(`  برند${selectedItem.title}با موفقیت حذف شد  `);
-          setDeleteDialog(false);
-          getBrands();
-        }
-      });
-    }
-  };
-  
-  // ------------------------- useEffects --------------------------------
-  useEffect(() => {
-    getBrands();
-  }, [paginationModel.page]);
-  
+  // ------------------------- useHook --------------------------------
+  const {
+    addBrand,
+    updateBrand,
+    deleteItem,
+    showDialogDelete,
+    onSubmit,
+    downloadExcelTemplate,
+    changeFile
+  } = useApiHook({
+    setOpenDialog,
+    setDeleteDialog,
+    setMode, selectedItem,
+    setSelectedItem,
+    paginationModel,
+    setPaginationModel,
+    setPageCount,
+    setRows
+  });
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
       <Box padding={'2rem 0'}>
         <Card>
           <Stack padding={2}>
-            <Box width={'100%'} display={'flex'} justifyContent={'flex-end'}>
+            <Box width={'100%'} display={'flex'} justifyContent={'flex-end'} gap={'1rem'}>
               <Button variant="contained" startIcon={<AddIcon/>} onClick={addBrand}>
                 افزودن برند جدید
+              </Button>
+              <Button variant="contained" color={'success'} startIcon={<DownloadIcon/>} onClick={downloadExcelTemplate}>
+                دانلود تمپلیت اکسل
               </Button>
             </Box>
           </Stack>
@@ -157,11 +107,20 @@ const Brands = () => {
                 <TableRowsLoader rowsNum={10} column={4}/>
               )}
             </TableList>
-            <TotalPaginationStyled
-              count={pageCount}
-              page={paginationModel.page}
-              onChange={getBrands}
-            />
+            {rows.length > 0 &&
+              <Box position={'relative'}>
+                <CustomPagination pageCount={pageCount} pagination={paginationModel}
+                  onChangePage={(_event, page) => setPaginationModel({
+                    ...paginationModel,
+                    page: page
+                  })}/>
+                <Box position={'absolute'} right={'1rem'} top={'50%'} sx={{transform: 'translateY(-50%)'}}>
+                  <Button component="label" variant="contained" color={'error'} startIcon={<CloudUploadIcon/>}>
+                    آپلود فایل اکسل
+                    <VisuallyHiddenInput type="file" onChange={changeFile}/>
+                  </Button>
+                </Box>
+              </Box>}
           </CardContent>
         </Card>
       </Box>
