@@ -1,19 +1,50 @@
-import axios from 'axios';
+import axios, {AxiosError} from 'axios';
+import {toast} from 'react-toastify';
 
 const apiService = axios.create({
   baseURL: 'http://185.141.105.223:5010', // api base_url
-  timeout: 120000, // request timeout,
+  timeout: 120000 // request timeout,
 });
 
 apiService.interceptors.request.use(
   req => {
     // req.headers['Authorization'] ='Bearer ' + store.state.user.user_token;
-    return req
-  },
-  error => {
-    // Do something with request error
-    return Promise.reject(error)
+    return req;
   }
 );
 
-export default apiService
+apiService.interceptors.response.use(
+  (response) =>
+  {
+    return response;
+  },
+  (error) =>
+  {
+    catcherServerApi(error);
+  }
+);
+export const catcherServerApi = (error: unknown) =>
+{
+  
+  if (error instanceof AxiosError)
+  {
+    switch (error.response?.status || error.status)
+    {
+    case 401:
+    case 403:
+      return window.location.href = 'login';
+      
+    case 400:
+    case 404:
+    case 429:
+    case 500:
+    {
+      if (error.response?.data?.message) {
+        return toast.error(error.response.data.message);
+      }
+      break;
+    }
+    }
+  } else return 'خطای داخلی برنامه';
+};
+export default apiService;

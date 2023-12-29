@@ -5,7 +5,7 @@ import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
-import {useContext, useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import DialogBrand from '@/app/modules/brands/pages/components/DialogBrand.tsx';
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/brands/core/service';
@@ -20,13 +20,13 @@ import Tooltip from '@mui/material/Tooltip';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import {TotalPaginationStyled} from '@/core/styled';
-import {SnackbarOptionContext} from '@/core/context/Snackbar.tsx';
 import DialogTitle from '@mui/material/DialogTitle';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import Typography from '@mui/material/Typography';
 import DialogActions from '@mui/material/DialogActions';
 import {colors} from '@/core/theme/schemes/colors.ts';
+import {toast} from 'react-toastify';
 
 
 const Brands = () => {
@@ -48,8 +48,6 @@ const Brands = () => {
   const [pageCount, setPageCount] = useState<number>(1);
   const [rows, setRows] = useState<IBrands[] | []>([]);
   
-  // ------------------------- context --------------------------------
-  const {setSnackbarOption} = useContext(SnackbarOptionContext);
   
   // ------------------------- mutation --------------------------------
   const {mutate: getBrand} = useMutation(apis.brands.getBrands);
@@ -93,13 +91,9 @@ const Brands = () => {
     setOpenDialog(true);
   };
   
-  const onSubmit = (title: string) => {
+  const onSubmit = () => {
     setOpenDialog(false);
     getBrands();
-    setSnackbarOption({
-      isShow: true,
-      title: title
-    });
   };
   
   const showDialogDelete = (item: IBrands) => {
@@ -110,10 +104,7 @@ const Brands = () => {
     if (selectedItem?.pkId) {
       deleteBrand(selectedItem.pkId, {
         onSuccess: () => {
-          setSnackbarOption({
-            isShow: true,
-            title: `  برند${selectedItem.title}با موفقیت حذف شد  `
-          });
+          toast.success(`  برند${selectedItem.title}با موفقیت حذف شد  `);
           setDeleteDialog(false);
           getBrands();
         }
@@ -177,7 +168,6 @@ const Brands = () => {
       <DialogBrand open={openDialog} setOpenDialog={setOpenDialog} mode={mode}
         selectedItem={mode === 'Insert' ? initBrand : selectedItem}
         onChange={onSubmit}
-        onError={() => setOpenDialog(false)}
       />
       
       <Dialog

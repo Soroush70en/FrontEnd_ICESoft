@@ -13,14 +13,14 @@ import {apis} from '@/app/modules/brands/core/service';
 import {useFormik} from 'formik';
 import * as yup from 'yup';
 import {IBrands} from '@/app/modules/brands/core/model';
+import {toast} from 'react-toastify';
 
 type Props = {
   open: boolean,
   setOpenDialog: Dispatch<SetStateAction<boolean>>,
   mode: 'Insert' | 'Update',
   selectedItem: Omit<IBrands, 'createAt' | 'createdAt'>,
-  onChange: (title: string) => void,
-  onError: () => void
+  onChange: () => void,
 }
 
 const validationSchema = yup.object({
@@ -37,7 +37,7 @@ const validationSchema = yup.object({
   state: yup
     .boolean()
 });
-const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChange, onError}) => {
+const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChange}) => {
   
   // ------------------------- mutation --------------------------------
   const {mutate: createBrand} = useMutation(apis.brands.createBrand);
@@ -50,21 +50,20 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
     onSubmit: (values) => {
       if (mode === 'Insert') {
         createBrand({...values} as Omit<IBrands, 'createAt' | 'createdAt'>, {
-          onSuccess: () => {
-            onChange(` برند${values.title} با موفقیت ثبت شد `);
-          },
-          onError: () => {
-            onError();
+          onSuccess: (res) => {
+            if (res) {
+              toast.success(` برند${values.title} با موفقیت ثبت شد `);
+              onChange();
+            }
           }
         });
       } else {
-        console.log('update');
         editBrand({...values} as Omit<IBrands, 'createAt' | 'createdAt'>, {
-          onSuccess: () => {
-            onChange(` برند${values.title} با موفقیت بروزرسانی شد `);
-          },
-          onError: () => {
-            onError();
+          onSuccess: (res) => {
+            if (res) {
+              toast.success(` برند${values.title} با موفقیت بروزرسانی شد `);
+              onChange();
+            }
           }
         });
       }
