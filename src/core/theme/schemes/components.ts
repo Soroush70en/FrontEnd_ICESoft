@@ -1,21 +1,8 @@
-import {alpha, darken, lighten} from '@mui/system/colorManipulator';
+import {alpha, lighten} from '@mui/system/colorManipulator';
 import {Components} from '@mui/material/styles/components';
 import {colors, themeColors} from '@/core/theme/schemes/colors.ts';
 
 export const components: Components = {
-  MuiBackdrop: {
-    styleOverrides: {
-      root: {
-        backgroundColor: alpha(darken('#070C27', 0.5), 0.4),
-        backdropFilter: 'blur(2px)',
-        
-        '&.MuiBackdrop-invisible': {
-          backgroundColor: 'transparent',
-          backdropFilter: 'blur(2px)'
-        }
-      }
-    }
-  },
   MuiFormHelperText: {
     styleOverrides: {
       root: {
@@ -786,4 +773,4 @@ export const components: Components = {
       }
     }
   }
-}
+};
