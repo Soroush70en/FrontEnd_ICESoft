@@ -95,10 +95,10 @@ export const ButtonError = styled(Button)(
 );
 
 export const TotalPaginationStyled = styled(Pagination)({
-  direction: 'rtl',
+  // direction: 'rtl',
   marginTop: '1rem',
   '& ul': {
-    justifyContent: 'flex-end'
+    justifyContent: 'flex-start'
   }
   // '& .MuiTablePagination-selectLabel': {
   //   order: 1
@@ -115,3 +115,15 @@ export const TotalPaginationStyled = styled(Pagination)({
   // }
 }
 );
+
+export const VisuallyHiddenInput = styled('input')({
+  clip: 'rect(0 0 0 0)',
+  clipPath: 'inset(50%)',
+  height: 1,
+  overflow: 'hidden',
+  position: 'absolute',
+  bottom: 0,
+  left: 0,
+  whiteSpace: 'nowrap',
+  width: 1
+});
