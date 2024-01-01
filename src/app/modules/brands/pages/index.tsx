@@ -9,11 +9,11 @@ import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import {useState} from 'react';
 import DialogBrand from '@/app/modules/brands/pages/components/DialogBrand.tsx';
-import {IBrands} from '@/app/modules/brands/core/model';
+import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
 import TableList from '@/core/components/table-list';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import {BrandTableHeader, initBrand} from '@/app/modules/brands/core/content';
+import {BrandTableHeader, initBrand} from '@/app/modules/brands/core/content/brand.ts';
 import TableRowsLoader from '@/core/components/table-skeleton';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
@@ -27,7 +27,7 @@ import DialogActions from '@mui/material/DialogActions';
 import {colors} from '@/core/theme/schemes/colors.ts';
 import {IPagination} from '@/core/models';
 import CustomPagination from '@/core/components/pagination';
-import useApiHook from '@/app/modules/brands/core/hook';
+import useApiHook from '@/app/modules/brands/core/hook/useBrandApiHook.ts';
 import {VisuallyHiddenInput} from '@/core/styled';
 
 const Brands = () => {
@@ -43,7 +43,7 @@ const Brands = () => {
     total: 0
   });
   const [pageCount, setPageCount] = useState<number>(1);
-  const [rows, setRows] = useState<IBrands[] | []>([]);
+  const [brands, setBrands] = useState<IBrands[] | []>([]);
   
   // ------------------------- useHook --------------------------------
   const {
@@ -62,7 +62,7 @@ const Brands = () => {
     paginationModel,
     setPaginationModel,
     setPageCount,
-    setRows
+    setBrands
   });
   // ------------------------- dom --------------------------------
   return (
@@ -81,8 +81,8 @@ const Brands = () => {
           </Stack>
           <CardContent>
             <TableList headerCells={BrandTableHeader}>
-              {rows ? (
-                rows?.map((item) => (
+              {brands ? (
+                brands?.map((item) => (
                   <TableRow key={item.pkId}>
                     <TableCell align="center">{item.itemCode}</TableCell>
                     <TableCell align="center">{item.title}</TableCell>
@@ -107,7 +107,7 @@ const Brands = () => {
                 <TableRowsLoader rowsNum={10} column={4}/>
               )}
             </TableList>
-            {rows.length > 0 &&
+            {brands.length > 0 &&
               <Box position={'relative'}>
                 <CustomPagination pageCount={pageCount} pagination={paginationModel}
                   onChangePage={(_event, page) => setPaginationModel({

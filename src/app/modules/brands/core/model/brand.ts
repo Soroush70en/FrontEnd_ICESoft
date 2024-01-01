@@ -12,6 +12,6 @@ export interface IBrands {
   title: string,
   description: string,
   state: boolean,
-  createAt: string,
-  createdAt: string,
+  createAt?: string,
+  createdAt?: string,
 }

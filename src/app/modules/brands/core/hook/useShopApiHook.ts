@@ -1,23 +1,25 @@
-import {ChangeEvent, Dispatch, SetStateAction, useContext, useEffect} from 'react';
-import {IBrands} from '@/app/modules/brands/core/model';
+import {ChangeEvent, Dispatch, SetStateAction, useContext, useEffect, useState} from 'react';
+import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
-import {apis} from '@/app/modules/shops/core/service';
+import {apis as apisShop} from '@/app/modules/brands/core/service';
+import {apis as apisBrand} from '@/app/modules/brands/core/service';
 import {toast} from 'react-toastify';
+import {IShops} from '@/app/modules/brands/core/model/shop.ts';
 
 type Props = {
   setOpenDialog: Dispatch<SetStateAction<boolean>>,
   setDeleteDialog: Dispatch<SetStateAction<boolean>>,
   setMode: Dispatch<SetStateAction<'Insert' | 'Update'>>,
-  selectedItem: Omit<IBrands, 'createAt' | 'createdAt'>,
-  setSelectedItem: Dispatch<SetStateAction<Omit<IBrands, 'createAt' | 'createdAt'>>>,
+  selectedItem: IShops,
+  setSelectedItem: Dispatch<SetStateAction<IShops>>,
   paginationModel: IPagination,
   setPaginationModel: Dispatch<SetStateAction<IPagination>>,
   setPageCount: Dispatch<SetStateAction<number>>,
-  setRows: Dispatch<SetStateAction<IBrands[] | []>>,
+  setSHops: Dispatch<SetStateAction<IShops[] | []>>,
 }
-const useApiHook = ({
+const useShopApiHook = ({
   setOpenDialog,
   setDeleteDialog,
   setMode,
@@ -26,22 +28,23 @@ const useApiHook = ({
   paginationModel,
   setPaginationModel,
   setPageCount,
-  setRows
+  setSHops
 }: Props) => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
-  
+  const [brands, setBrands] = useState<IBrands[] | []>([]);
   // ------------------------- mutation --------------------------------
-  const {mutate: getShop} = useMutation(apis.shops.get);
-  const {mutate: deleteShop} = useMutation(apis.shops.delete);
-  const {mutate: downloadExcel} = useMutation(apis.shops.downloadFileExcel);
-  const {mutate: uploadExcel} = useMutation(apis.shops.uploadFileExcel);
-  
+  const {mutate: getShop} = useMutation(apisShop.shops.get);
+  const {mutate: deleteShop} = useMutation(apisShop.shops.delete);
+  const {mutate: downloadExcel} = useMutation(apisShop.shops.downloadFileExcel);
+  const {mutate: uploadExcel} = useMutation(apisShop.shops.uploadFileExcel);
+  const {mutate: getBrand} = useMutation(apisBrand.brands.get);
   // ------------------------- methods --------------------------------
   const getShops = () => {
     setLoading(true);
     const payload = {
-      title: null,
+      name: null,
+      brandId: null,
       itemCode: null,
       state: true,
       page: paginationModel.page,
@@ -49,7 +52,7 @@ const useApiHook = ({
     };
     getShop({...payload}, {
       onSuccess: (response) => {
-        setRows(response.data?.data?.data);
+        setSHops(response.data?.data?.data);
         setPageCount(Math.ceil(response.data?.data?.paginate?.total / paginationModel.perPage));
         setPaginationModel({
           page: response.data?.data?.paginate?.page,
@@ -60,19 +63,31 @@ const useApiHook = ({
       }
     });
   };
-  const addBrand = () => {
+  
+  const getBrands = () => {
+    setLoading(true);
+    const payload = {
+      title: null,
+      itemCode: null,
+      state: true,
+      page: 1,
+      perPage: 1000
+    };
+    getBrand({...payload}, {
+      onSuccess: (response) => {
+        setBrands(response.data?.data?.data);
+        setLoading(false);
+      }
+    });
+  };
+  const addShop = () => {
     setMode('Insert');
     setOpenDialog(true);
   };
   
-  const updateBrand = (item: IBrands) => {
+  const updateShop = (item: IShops) => {
     setMode('Update');
-    setSelectedItem({
-      pkId: item.pkId,
-      title: item.title,
-      description: item.description,
-      state: item.state
-    });
+    setSelectedItem({...item});
     setOpenDialog(true);
   };
   
@@ -81,7 +96,7 @@ const useApiHook = ({
     getShops();
   };
   
-  const showDialogDelete = (item: IBrands) => {
+  const showDialogDelete = (item: IShops) => {
     setDeleteDialog(true);
     setSelectedItem(item);
   };
@@ -89,7 +104,7 @@ const useApiHook = ({
     if (selectedItem?.pkId) {
       deleteShop(selectedItem.pkId, {
         onSuccess: () => {
-          toast.success(`  برند${selectedItem.title}با موفقیت حذف شد  `);
+          toast.success(`  برند${selectedItem.name}با موفقیت حذف شد  `);
           setDeleteDialog(false);
           getShops();
         }
@@ -113,9 +128,10 @@ const useApiHook = ({
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     getShops();
+    getBrands();
   }, [paginationModel.page]);
   
-  return {deleteItem, showDialogDelete, onSubmit, updateBrand, addBrand, downloadExcelTemplate, changeFile};
+  return {brands, deleteItem, showDialogDelete, onSubmit, updateShop, addShop, downloadExcelTemplate, changeFile};
 };
 
-export default useApiHook;
+export default useShopApiHook;

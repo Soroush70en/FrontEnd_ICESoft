@@ -8,12 +8,15 @@ export interface IGetShops {
 }
 
 export interface IShops {
-  name: null | string,
-  Fk_Brand: null | string,
+  pkId?: number,
+  name?: string,
+  fk_Brand?: number,
   itemCode?: string,
   manager: string,
   address: string,
   phone: string,
   description: string,
   state: boolean,
+  createAt?: string,
+  createdAt?: string,
 }

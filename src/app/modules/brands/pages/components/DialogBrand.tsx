@@ -12,14 +12,17 @@ import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/brands/core/service';
 import {useFormik} from 'formik';
 import * as yup from 'yup';
-import {IBrands} from '@/app/modules/brands/core/model';
+import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
 import {toast} from 'react-toastify';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import CloseIcon from '@mui/icons-material/Close';
 
 type Props = {
   open: boolean,
   setOpenDialog: Dispatch<SetStateAction<boolean>>,
   mode: 'Insert' | 'Update',
-  selectedItem: Omit<IBrands, 'createAt' | 'createdAt'>,
+  selectedItem: IBrands,
   onChange: () => void,
 }
 
@@ -49,7 +52,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
     validationSchema: validationSchema,
     onSubmit: (values) => {
       if (mode === 'Insert') {
-        createBrand({...values} as Omit<IBrands, 'createAt' | 'createdAt'>, {
+        createBrand({...values} as IBrands, {
           onSuccess: (res) => {
             if (res) {
               toast.success(` برند${values.title} با موفقیت ثبت شد `);
@@ -58,7 +61,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
           }
         });
       } else {
-        editBrand({...values} as Omit<IBrands, 'createAt' | 'createdAt'>, {
+        editBrand({...values} as IBrands, {
           onSuccess: (res) => {
             if (res) {
               toast.success(` برند${values.title} با موفقیت بروزرسانی شد `);
@@ -83,7 +86,19 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
       onClose={() => setOpenDialog(false)}
       open={open}
     >
-      <DialogTitle>{mode === 'Insert' ? 'افزودن برند جدید' : 'ویرایش برند'}</DialogTitle>
+      <DialogTitle>
+        <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
+          <Typography variant={'button'}>
+            {mode === 'Insert' ? 'افزودن برند جدید' : 'ویرایش برند'}
+          </Typography>
+          <IconButton
+            sx={{width: '18px', height: '18px', marginLeft: '5px'}}
+            onClick={() => setOpenDialog(false)}
+          >
+            <CloseIcon/>
+          </IconButton>
+        </Box>
+      </DialogTitle>
       <form onSubmit={formik.handleSubmit}>
         <DialogContent dividers>
           {mode === 'Insert' && (
@@ -102,7 +117,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
           )}
           <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
             <TextField
-              id="itemCode"
+              id="title"
               color="secondary"
               variant="outlined"
               label="عنوان برند"
@@ -115,9 +130,10 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
           </Box>
           <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
             <TextField
-              id="itemCode"
+              id="description"
               color="secondary"
               variant="outlined"
+              multiline
               label="توضیحات"
               name="description"
               value={formik.values.description}
@@ -139,7 +155,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
           <Button autoFocus onClick={() => setOpenDialog(false)}>
             انصراف
           </Button>
-          <Button type="submit">{mode === 'Insert' ? 'ثبت برند' : 'ویرایش برند'}</Button>
+          <Button type="submit">{mode === 'Insert' ? 'ثبت' : 'ویرایش'}</Button>
         </DialogActions>
       </form>
     </Dialog>

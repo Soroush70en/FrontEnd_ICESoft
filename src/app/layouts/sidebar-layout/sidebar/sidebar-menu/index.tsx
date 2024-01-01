@@ -35,7 +35,7 @@ const SidebarMenu = () => {
                   disableRipple
                   component={RouterLink}
                   onClick={closeSidebar}
-                  to="/shops"
+                  to="/brands/shops"
                   startIcon={<StorefrontIcon/>}
                 >
                   فروشگاه ها
@@ -82,6 +82,6 @@ const SidebarMenu = () => {
       </MenuWrapper>
     </>
   );
-}
+};
 
 export default SidebarMenu;

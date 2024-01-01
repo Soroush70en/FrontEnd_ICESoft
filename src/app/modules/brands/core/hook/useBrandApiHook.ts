@@ -1,5 +1,5 @@
 import {ChangeEvent, Dispatch, SetStateAction, useContext, useEffect} from 'react';
-import {IBrands} from '@/app/modules/brands/core/model';
+import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
@@ -10,14 +10,14 @@ type Props = {
   setOpenDialog: Dispatch<SetStateAction<boolean>>,
   setDeleteDialog: Dispatch<SetStateAction<boolean>>,
   setMode: Dispatch<SetStateAction<'Insert' | 'Update'>>,
-  selectedItem: Omit<IBrands, 'createAt' | 'createdAt'>,
+  selectedItem: IBrands,
   setSelectedItem: Dispatch<SetStateAction<Omit<IBrands, 'createAt' | 'createdAt'>>>,
   paginationModel: IPagination,
   setPaginationModel: Dispatch<SetStateAction<IPagination>>,
   setPageCount: Dispatch<SetStateAction<number>>,
-  setRows: Dispatch<SetStateAction<IBrands[] | []>>,
+  setBrands: Dispatch<SetStateAction<IBrands[] | []>>,
 }
-const useApiHook = ({
+const useBrandApiHook = ({
   setOpenDialog,
   setDeleteDialog,
   setMode,
@@ -26,7 +26,7 @@ const useApiHook = ({
   paginationModel,
   setPaginationModel,
   setPageCount,
-  setRows
+  setBrands
 }: Props) => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
@@ -49,7 +49,7 @@ const useApiHook = ({
     };
     getBrand({...payload}, {
       onSuccess: (response) => {
-        setRows(response.data?.data?.data);
+        setBrands(response.data?.data?.data);
         setPageCount(Math.ceil(response.data?.data?.paginate?.total / paginationModel.perPage));
         setPaginationModel({
           page: response.data?.data?.paginate?.page,
@@ -118,4 +118,4 @@ const useApiHook = ({
   return {deleteItem, showDialogDelete, onSubmit, updateBrand, addBrand, downloadExcelTemplate, changeFile};
 };
 
-export default useApiHook;
+export default useBrandApiHook;

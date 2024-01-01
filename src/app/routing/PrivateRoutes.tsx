@@ -1,12 +1,11 @@
-import {FC, lazy, Suspense} from 'react'
-import {Navigate, Route, Routes} from 'react-router-dom'
+import {FC, lazy, Suspense} from 'react';
+import {Navigate, Route, Routes} from 'react-router-dom';
 import {WithChildren} from '@/core/models';
 import SidebarLayout from '@/app/layouts/sidebar-layout';
 import LoadingPage from '@/core/components/LoadingPage.tsx';
 
 const PrivateRoutes = () => {
-  const BrandsRoutes = lazy(() => import('../modules/brands/BrandsRoutes.tsx'))
-  const ShopsRoutes = lazy(() => import('../modules/shops/ShopsRoutes.tsx'))
+  const BrandsRoutes = lazy(() => import('../modules/brands/BrandsRoutes.tsx'));
   
   return (
     <Routes>
@@ -14,27 +13,22 @@ const PrivateRoutes = () => {
         {/* Redirect to Dashboard after success chat/registartion */}
         {/* <Route path='auth/*' element={<Navigate to='/room' />} />*/}
         {/* Pages */}
-        <Route path='brands/*' element={
+        <Route path="brands/*" element={
           <SuspenseView>
             <BrandsRoutes/>
           </SuspenseView>
         }/>
-        <Route path='shops/*' element={
-          <SuspenseView>
-            <ShopsRoutes/>
-          </SuspenseView>
-        }/>
         {/* <Route path='dashboard' element={<DashboardWrapper />} />*/}
         {/* Page Not Found */}
-        <Route path='*' element={<Navigate to='/error/404'/>}/>
+        <Route path="*" element={<Navigate to="/error/404"/>}/>
       </Route>
     </Routes>
-  )
-}
+  );
+};
 
 
 const SuspenseView: FC<WithChildren> = ({children}) => {
-  return <Suspense fallback={<LoadingPage/>}>{children}</Suspense>
-}
+  return <Suspense fallback={<LoadingPage/>}>{children}</Suspense>;
+};
 
-export {PrivateRoutes}
+export {PrivateRoutes};

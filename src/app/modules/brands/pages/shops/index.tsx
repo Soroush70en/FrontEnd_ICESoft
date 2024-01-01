@@ -8,27 +8,28 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import {useState} from 'react';
-import DialogBrand from '@/app/modules/brands/pages/components/DialogBrand.tsx';
-import {IShops} from '@/app/modules/shops/core/model';
-import TableList from '@/core/components/table-list';
+import {IShops} from '@/app/modules/brands/core/model/shop.ts';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import {BrandTableHeader, initBrand} from '@/app/modules/brands/core/content';
-import TableRowsLoader from '@/core/components/table-skeleton';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
-import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
 import DialogTitle from '@mui/material/DialogTitle';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import Typography from '@mui/material/Typography';
 import DialogActions from '@mui/material/DialogActions';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import {ShopTableHeader} from '@/app/modules/brands/core/content/shop.ts';
+import TableRowsLoader from '@/core/components/table-skeleton';
+import TableList from '@/core/components/table-list';
+import DialogShop from '@/app/modules/brands/pages/shops/components/DialogShop.tsx';
 import {colors} from '@/core/theme/schemes/colors.ts';
 import {IPagination} from '@/core/models';
 import CustomPagination from '@/core/components/pagination';
-import useApiHook from '@/app/modules/shops/core/hook';
+import useShopApiHook from '@/app/modules/brands/core/hook/useShopApiHook.ts';
 import {VisuallyHiddenInput} from '@/core/styled';
+import {initShop} from '@/app/modules/brands/core/content/shop.ts';
 
 const Shops = () => {
   
@@ -36,33 +37,35 @@ const Shops = () => {
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
-  const [selectedItem, setSelectedItem] = useState<Omit<IShops, 'createAt' | 'createdAt'>>(initBrand);
+  const [selectedItem, setSelectedItem] = useState<IShops>(initShop);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
     page: 0,
     perPage: 10,
     total: 0
   });
   const [pageCount, setPageCount] = useState<number>(1);
-  const [rows, setRows] = useState<IShops[] | []>([]);
+  const [shops, setSHops] = useState<IShops[] | []>([]);
   
   // ------------------------- useHook --------------------------------
   const {
-    addBrand,
-    updateBrand,
+    brands,
+    addShop,
+    updateShop,
     deleteItem,
     showDialogDelete,
     onSubmit,
     downloadExcelTemplate,
     changeFile
-  } = useApiHook({
+  } = useShopApiHook({
     setOpenDialog,
     setDeleteDialog,
-    setMode, selectedItem,
+    setMode,
+    selectedItem,
     setSelectedItem,
     paginationModel,
     setPaginationModel,
     setPageCount,
-    setRows
+    setSHops
   });
   // ------------------------- dom --------------------------------
   return (
@@ -71,7 +74,7 @@ const Shops = () => {
         <Card>
           <Stack padding={2}>
             <Box width={'100%'} display={'flex'} justifyContent={'flex-end'} gap={'1rem'}>
-              <Button variant="contained" startIcon={<AddIcon/>} onClick={addBrand}>
+              <Button variant="contained" startIcon={<AddIcon/>} onClick={addShop}>
                 افزودن فروشگاه جدید
               </Button>
               <Button variant="contained" color={'success'} startIcon={<DownloadIcon/>} onClick={downloadExcelTemplate}>
@@ -80,22 +83,24 @@ const Shops = () => {
             </Box>
           </Stack>
           <CardContent>
-            <TableList headerCells={BrandTableHeader}>
-              {rows ? (
-                rows?.map((item) => (
-                  <TableRow key={item.pkId}>
+            <TableList headerCells={ShopTableHeader}>
+              {shops ? (
+                shops?.map((item) => (
+                  <TableRow key={item.itemCode}>
+                    <TableCell align="center">{item.name}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
-                    <TableCell align="center">{item.title}</TableCell>
+                    <TableCell align="center">{item.manager}</TableCell>
+                    <TableCell align="center">{item.address}</TableCell>
+                    <TableCell align="center">{item.phone}</TableCell>
                     <TableCell align="center">{item.description}</TableCell>
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
-                    <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
-                      <Tooltip arrow title="ویرایش برند">
-                        <IconButton color="warning" onClick={() => updateBrand(item)}>
+                      <Tooltip arrow title="ویرایش فروشگاه">
+                        <IconButton color="warning" onClick={() => updateShop(item)}>
                           <EditIcon/>
                         </IconButton>
                       </Tooltip>
-                      <Tooltip arrow title="حذف برند">
+                      <Tooltip arrow title="حذف فروشگاه">
                         <IconButton color="error" onClick={() => showDialogDelete(item)}>
                           <DeleteIcon/>
                         </IconButton>
@@ -107,7 +112,7 @@ const Shops = () => {
                 <TableRowsLoader rowsNum={10} column={4}/>
               )}
             </TableList>
-            {rows.length > 0 &&
+            {shops.length > 0 &&
               <Box position={'relative'}>
                 <CustomPagination pageCount={pageCount} pagination={paginationModel}
                   onChangePage={(_event, page) => setPaginationModel({
@@ -125,8 +130,9 @@ const Shops = () => {
           </CardContent>
         </Card>
       </Box>
-      <DialogBrand open={openDialog} setOpenDialog={setOpenDialog} mode={mode}
-        selectedItem={mode === 'Insert' ? initBrand : selectedItem}
+      <DialogShop open={openDialog} setOpenDialog={setOpenDialog} mode={mode}
+        selectedItem={mode === 'Insert' ? initShop : selectedItem}
+        brands={brands}
         onChange={onSubmit}
       />
       
@@ -136,10 +142,10 @@ const Shops = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند${selectedItem.title}`}</DialogTitle>
+        <DialogTitle>{` حذف برند${selectedItem.name}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
-            آیا از حذف این برند اطمینان دارید؟
+            آیا از حذف این فروشگاه اطمینان دارید؟
           </Typography>
         </DialogContent>
         <DialogActions>
