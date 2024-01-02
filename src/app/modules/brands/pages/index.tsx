@@ -24,7 +24,7 @@ import Typography from '@mui/material/Typography';
 import DialogActions from '@mui/material/DialogActions';
 import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
-import useApiHook from '@/app/modules/brands/core/hook/useBrandApiHook.ts';
+import useBrandApiHook from '@/app/modules/brands/core/hook/useBrandApiHook.ts';
 import {VisuallyHiddenInput} from '@/core/styled';
 
 const Brands = () => {
@@ -48,7 +48,7 @@ const Brands = () => {
     onSubmit,
     downloadExcelTemplate,
     changeFile
-  } = useApiHook();
+  } = useBrandApiHook();
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
