@@ -1,6 +1,6 @@
 export interface IGetBrands {
-  title?: string,
-  itemCode?: string,
+  title: null | string,
+  itemCode: null | string,
   state: boolean,
   page: number,
   perPage: number
