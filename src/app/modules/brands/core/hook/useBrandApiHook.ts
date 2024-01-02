@@ -13,7 +13,7 @@ const useBrandApiHook = () => {
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
-  const [selectedItem, setSelectedItem] = useState<Omit<IBrands, 'createAt' | 'createdAt'>>(initBrand);
+  const [selectedItem, setSelectedItem] = useState<IBrands>(initBrand);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
     page: 0,
     perPage: 10,
