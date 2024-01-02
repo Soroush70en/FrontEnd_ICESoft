@@ -1,38 +1,29 @@
-import {ChangeEvent, Dispatch, SetStateAction, useContext, useEffect, useState} from 'react';
+import {ChangeEvent, useContext, useEffect, useState} from 'react';
 import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
-import {apis as apisShop} from '@/app/modules/brands/core/service';
-import {apis as apisBrand} from '@/app/modules/brands/core/service';
+import {apis as apisShop, apis as apisBrand} from '@/app/modules/brands/core/service';
 import {toast} from 'react-toastify';
 import {IShops} from '@/app/modules/brands/core/model/shop.ts';
+import {initShop} from '@/app/modules/brands/core/content/shop.ts';
 
-type Props = {
-  setOpenDialog: Dispatch<SetStateAction<boolean>>,
-  setDeleteDialog: Dispatch<SetStateAction<boolean>>,
-  setMode: Dispatch<SetStateAction<'Insert' | 'Update'>>,
-  selectedItem: IShops,
-  setSelectedItem: Dispatch<SetStateAction<IShops>>,
-  paginationModel: IPagination,
-  setPaginationModel: Dispatch<SetStateAction<IPagination>>,
-  setPageCount: Dispatch<SetStateAction<number>>,
-  setSHops: Dispatch<SetStateAction<IShops[] | []>>,
-}
-const useShopApiHook = ({
-  setOpenDialog,
-  setDeleteDialog,
-  setMode,
-  selectedItem,
-  setSelectedItem,
-  paginationModel,
-  setPaginationModel,
-  setPageCount,
-  setSHops
-}: Props) => {
+const useShopApiHook = () => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
   const [brands, setBrands] = useState<IBrands[] | []>([]);
+  const [openDialog, setOpenDialog] = useState<boolean>(false);
+  const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
+  const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
+  const [selectedItem, setSelectedItem] = useState<IShops>(initShop);
+  const [paginationModel, setPaginationModel] = useState<IPagination>({
+    page: 0,
+    perPage: 10,
+    total: 0
+  });
+  const [pageCount, setPageCount] = useState<number>(1);
+  const [shops, setSHops] = useState<IShops[] | []>([]);
+  
   // ------------------------- mutation --------------------------------
   const {mutate: getShop} = useMutation(apisShop.shops.get);
   const {mutate: deleteShop} = useMutation(apisShop.shops.delete);
@@ -131,7 +122,26 @@ const useShopApiHook = ({
     getBrands();
   }, [paginationModel.page]);
   
-  return {brands, deleteItem, showDialogDelete, onSubmit, updateShop, addShop, downloadExcelTemplate, changeFile};
+  return {
+    shops,
+    pageCount,
+    paginationModel,
+    setPaginationModel,
+    openDialog,
+    setOpenDialog,
+    mode,
+    selectedItem,
+    setDeleteDialog,
+    deleteDialog,
+    brands,
+    deleteItem,
+    showDialogDelete,
+    onSubmit,
+    updateShop,
+    addShop,
+    downloadExcelTemplate,
+    changeFile
+  };
 };
 
 export default useShopApiHook;

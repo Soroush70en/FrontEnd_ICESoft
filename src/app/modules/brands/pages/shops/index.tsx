@@ -7,8 +7,6 @@ import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
-import {useState} from 'react';
-import {IShops} from '@/app/modules/brands/core/model/shop.ts';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
@@ -20,34 +18,28 @@ import Typography from '@mui/material/Typography';
 import DialogActions from '@mui/material/DialogActions';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
-import {ShopTableHeader} from '@/app/modules/brands/core/content/shop.ts';
+import {initShop, ShopTableHeader} from '@/app/modules/brands/core/content/shop.ts';
 import TableRowsLoader from '@/core/components/table-skeleton';
 import TableList from '@/core/components/table-list';
 import DialogShop from '@/app/modules/brands/pages/shops/components/DialogShop.tsx';
 import {colors} from '@/core/theme/schemes/colors.ts';
-import {IPagination} from '@/core/models';
 import CustomPagination from '@/core/components/pagination';
 import useShopApiHook from '@/app/modules/brands/core/hook/useShopApiHook.ts';
 import {VisuallyHiddenInput} from '@/core/styled';
-import {initShop} from '@/app/modules/brands/core/content/shop.ts';
 
 const Shops = () => {
-  
-  // ------------------------- variables --------------------------------
-  const [openDialog, setOpenDialog] = useState<boolean>(false);
-  const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
-  const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
-  const [selectedItem, setSelectedItem] = useState<IShops>(initShop);
-  const [paginationModel, setPaginationModel] = useState<IPagination>({
-    page: 0,
-    perPage: 10,
-    total: 0
-  });
-  const [pageCount, setPageCount] = useState<number>(1);
-  const [shops, setSHops] = useState<IShops[] | []>([]);
-  
   // ------------------------- useHook --------------------------------
   const {
+    shops,
+    pageCount,
+    paginationModel,
+    setPaginationModel,
+    openDialog,
+    setOpenDialog,
+    mode,
+    selectedItem,
+    setDeleteDialog,
+    deleteDialog,
     brands,
     addShop,
     updateShop,
@@ -56,17 +48,7 @@ const Shops = () => {
     onSubmit,
     downloadExcelTemplate,
     changeFile
-  } = useShopApiHook({
-    setOpenDialog,
-    setDeleteDialog,
-    setMode,
-    selectedItem,
-    setSelectedItem,
-    paginationModel,
-    setPaginationModel,
-    setPageCount,
-    setSHops
-  });
+  } = useShopApiHook();
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">

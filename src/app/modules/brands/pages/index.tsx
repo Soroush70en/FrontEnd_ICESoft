@@ -7,9 +7,7 @@ import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
-import {useState} from 'react';
 import DialogBrand from '@/app/modules/brands/pages/components/DialogBrand.tsx';
-import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
 import TableList from '@/core/components/table-list';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
@@ -25,28 +23,24 @@ import DialogContent from '@mui/material/DialogContent';
 import Typography from '@mui/material/Typography';
 import DialogActions from '@mui/material/DialogActions';
 import {colors} from '@/core/theme/schemes/colors.ts';
-import {IPagination} from '@/core/models';
 import CustomPagination from '@/core/components/pagination';
 import useApiHook from '@/app/modules/brands/core/hook/useBrandApiHook.ts';
 import {VisuallyHiddenInput} from '@/core/styled';
 
 const Brands = () => {
   
-  // ------------------------- variables --------------------------------
-  const [openDialog, setOpenDialog] = useState<boolean>(false);
-  const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
-  const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
-  const [selectedItem, setSelectedItem] = useState<Omit<IBrands, 'createAt' | 'createdAt'>>(initBrand);
-  const [paginationModel, setPaginationModel] = useState<IPagination>({
-    page: 0,
-    perPage: 10,
-    total: 0
-  });
-  const [pageCount, setPageCount] = useState<number>(1);
-  const [brands, setBrands] = useState<IBrands[] | []>([]);
-  
   // ------------------------- useHook --------------------------------
   const {
+    openDialog,
+    deleteDialog,
+    mode,
+    pageCount,
+    brands,
+    paginationModel,
+    setPaginationModel,
+    setOpenDialog,
+    selectedItem,
+    setDeleteDialog,
     addBrand,
     updateBrand,
     deleteItem,
@@ -54,16 +48,7 @@ const Brands = () => {
     onSubmit,
     downloadExcelTemplate,
     changeFile
-  } = useApiHook({
-    setOpenDialog,
-    setDeleteDialog,
-    setMode, selectedItem,
-    setSelectedItem,
-    paginationModel,
-    setPaginationModel,
-    setPageCount,
-    setBrands
-  });
+  } = useApiHook();
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">

@@ -63,9 +63,6 @@ const validationSchema = yup.object({
 });
 const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands, onChange}) => {
   
-  // ------------------------- variables --------------------------------
-  
-  
   // ------------------------- mutation --------------------------------
   const {mutate: createShop} = useMutation(apis.shops.create);
   const {mutate: editShop} = useMutation(apis.shops.edit);

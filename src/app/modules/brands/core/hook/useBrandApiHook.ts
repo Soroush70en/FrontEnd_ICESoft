@@ -1,36 +1,26 @@
-import {ChangeEvent, Dispatch, SetStateAction, useContext, useEffect} from 'react';
+import {ChangeEvent, useContext, useEffect, useState} from 'react';
 import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/brands/core/service';
 import {toast} from 'react-toastify';
+import {initBrand} from '@/app/modules/brands/core/content/brand.ts';
 
-type Props = {
-  setOpenDialog: Dispatch<SetStateAction<boolean>>,
-  setDeleteDialog: Dispatch<SetStateAction<boolean>>,
-  setMode: Dispatch<SetStateAction<'Insert' | 'Update'>>,
-  selectedItem: IBrands,
-  setSelectedItem: Dispatch<SetStateAction<Omit<IBrands, 'createAt' | 'createdAt'>>>,
-  paginationModel: IPagination,
-  setPaginationModel: Dispatch<SetStateAction<IPagination>>,
-  setPageCount: Dispatch<SetStateAction<number>>,
-  setBrands: Dispatch<SetStateAction<IBrands[] | []>>,
-}
-const useBrandApiHook = ({
-  setOpenDialog,
-  setDeleteDialog,
-  setMode,
-  selectedItem,
-  setSelectedItem,
-  paginationModel,
-  setPaginationModel,
-  setPageCount,
-  setBrands
-}: Props) => {
+const useBrandApiHook = () => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
-  
+  const [openDialog, setOpenDialog] = useState<boolean>(false);
+  const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
+  const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
+  const [selectedItem, setSelectedItem] = useState<Omit<IBrands, 'createAt' | 'createdAt'>>(initBrand);
+  const [paginationModel, setPaginationModel] = useState<IPagination>({
+    page: 0,
+    perPage: 10,
+    total: 0
+  });
+  const [pageCount, setPageCount] = useState<number>(1);
+  const [brands, setBrands] = useState<IBrands[] | []>([]);
   // ------------------------- mutation --------------------------------
   const {mutate: getBrand} = useMutation(apis.brands.get);
   const {mutate: deleteBrand} = useMutation(apis.brands.delete);
@@ -115,7 +105,25 @@ const useBrandApiHook = ({
     getBrands();
   }, [paginationModel.page]);
   
-  return {deleteItem, showDialogDelete, onSubmit, updateBrand, addBrand, downloadExcelTemplate, changeFile};
+  return {
+    openDialog,
+    deleteDialog,
+    mode,
+    pageCount,
+    brands,
+    paginationModel,
+    setPaginationModel,
+    setOpenDialog,
+    selectedItem,
+    setDeleteDialog,
+    deleteItem,
+    showDialogDelete,
+    onSubmit,
+    updateBrand,
+    addBrand,
+    downloadExcelTemplate,
+    changeFile
+  };
 };
 
 export default useBrandApiHook;
