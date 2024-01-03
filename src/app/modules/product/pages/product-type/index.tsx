@@ -1,0 +1,139 @@
+// material
+import Container from '@mui/material/Container';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Stack from '@mui/material/Stack';
+import TableRow from '@mui/material/TableRow';
+import TableCell from '@mui/material/TableCell';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+import DialogTitle from '@mui/material/DialogTitle';
+import Dialog from '@mui/material/Dialog';
+import DialogContent from '@mui/material/DialogContent';
+import Typography from '@mui/material/Typography';
+import DialogActions from '@mui/material/DialogActions';
+// icons
+import AddIcon from '@mui/icons-material/Add';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+
+// in modules
+import DialogProductOption from '@/app/modules/product/core/component/DialogProductOption.tsx';
+import TableList from '@/core/components/table-list';
+import {initProductOption, ProductOptionTableHeader} from '@/app/modules/product/core/content/productOption.ts';
+import TableRowsLoader from '@/core/components/table-skeleton';
+import {colors} from '@/core/theme/schemes/colors.ts';
+import CustomPagination from '@/core/components/pagination';
+import useProductOptionApiHook from '@/app/modules/product/core/hook/useProductOptionApiHook.ts';
+
+const ProductType = () => {
+  
+  // ------------------------- useHook --------------------------------
+  const {
+    openDialog,
+    deleteDialog,
+    mode,
+    pageCount,
+    productsOption,
+    paginationModel,
+    setPaginationModel,
+    setOpenDialog,
+    selectedItem,
+    setDeleteDialog,
+    addProductOption,
+    updateProductOption,
+    deleteItem,
+    showDialogDelete,
+    onSubmit
+    // downloadExcelTemplate,
+    // changeFile
+  } = useProductOptionApiHook('productType');
+  // ------------------------- dom --------------------------------
+  return (
+    <Container maxWidth="xl">
+      <Box padding={'2rem 0'}>
+        <Card>
+          <Stack padding={2}>
+            <Box width={'100%'} display={'flex'} justifyContent={'flex-end'} gap={'1rem'}>
+              <Button variant="contained" startIcon={<AddIcon/>} onClick={addProductOption}>
+                افزودن نوع جدید محصول
+              </Button>
+              {/* <Button variant="contained" color={'success'} startIcon={<DownloadIcon/>} onClick={downloadExcelTemplate}>*/}
+              {/*  دانلود تمپلیت اکسل*/}
+              {/* </Button>*/}
+            </Box>
+          </Stack>
+          <CardContent>
+            <TableList headerCells={ProductOptionTableHeader}>
+              {productsOption ? (
+                productsOption?.map((item) => (
+                  <TableRow key={item.pkId}>
+                    <TableCell align="center">{item.itemCode}</TableCell>
+                    <TableCell align="center">{item.title}</TableCell>
+                    <TableCell align="center">{item.description}</TableCell>
+                    <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
+                    <TableCell align="center">{item.createAt}</TableCell>
+                    <TableCell align="center">
+                      <Tooltip arrow title="ویرایش نوع محصول">
+                        <IconButton color="warning" onClick={() => updateProductOption(item)}>
+                          <EditIcon/>
+                        </IconButton>
+                      </Tooltip>
+                      <Tooltip arrow title="حذف نوع محصول">
+                        <IconButton color="error" onClick={() => showDialogDelete(item)}>
+                          <DeleteIcon/>
+                        </IconButton>
+                      </Tooltip>
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRowsLoader rowsNum={10} column={4}/>
+              )}
+            </TableList>
+            {productsOption.length > 0 &&
+              <Box position={'relative'}>
+                <CustomPagination pageCount={pageCount} pagination={paginationModel}
+                  onChangePage={(_event, page) => setPaginationModel({
+                    ...paginationModel,
+                    page: page
+                  })}/>
+              </Box>}
+          </CardContent>
+        </Card>
+      </Box>
+      <DialogProductOption
+        open={openDialog}
+        setOpenDialog={setOpenDialog}
+        mode={mode}
+        pageName={'productType'}
+        selectedItem={mode === 'Insert' ? initProductOption : selectedItem}
+        onChange={onSubmit}
+      />
+      
+      <Dialog
+        sx={{'& .MuiDialog-paper': {width: '350px'}}}
+        maxWidth="sm"
+        onClose={() => setDeleteDialog(false)}
+        open={deleteDialog}
+      >
+        <DialogTitle>{` حذف برند محصول${selectedItem.title}`}</DialogTitle>
+        <DialogContent dividers>
+          <Typography variant={'h4'} color={colors.error.dark}>
+            آیا از حذف این نوع محصول اطمینان دارید؟
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button autoFocus onClick={() => setDeleteDialog(false)}>
+            خیر
+          </Button>
+          <Button onClick={deleteItem}>بله</Button>
+        </DialogActions>
+      </Dialog>
+    </Container>
+  );
+};
+
+export default ProductType;

@@ -8,7 +8,7 @@ import {SidebarContext} from '@/core/context/SidebarContext';
 import BusinessIcon from '@mui/icons-material/Business';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import {MenuWrapper, SubMenuWrapper} from '@/core/styled/sidebar.ts';
-
+import BrandingWatermarkIcon from '@mui/icons-material/BrandingWatermark';
 
 const SidebarMenu = () => {
   const {closeSidebar} = useContext(SidebarContext);
@@ -39,6 +39,28 @@ const SidebarMenu = () => {
                   startIcon={<StorefrontIcon/>}
                 >
                   فروشگاه ها
+                </Button>
+              </ListItem>
+              <ListItem>
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/products/brand"
+                  startIcon={<BrandingWatermarkIcon/>}
+                >
+                  محصولات برند
+                </Button>
+              </ListItem>
+              <ListItem>
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/products/type"
+                  startIcon={<BrandingWatermarkIcon/>}
+                >
+                  نوع محصولات
                 </Button>
               </ListItem>
             </List>
