@@ -24,7 +24,7 @@ const SidebarMenu = () => {
                   disableRipple
                   component={RouterLink}
                   onClick={closeSidebar}
-                  to="/brands"
+                  to="/brands/"
                   startIcon={<BusinessIcon/>}
                 >
                   برندها
@@ -61,6 +61,17 @@ const SidebarMenu = () => {
                   startIcon={<BrandingWatermarkIcon/>}
                 >
                   نوع محصولات
+                </Button>
+              </ListItem>
+              <ListItem>
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/products/"
+                  startIcon={<BrandingWatermarkIcon/>}
+                >
+                  محصولات
                 </Button>
               </ListItem>
             </List>
