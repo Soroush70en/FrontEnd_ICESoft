@@ -81,7 +81,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
   // ------------------------- dom --------------------------------
   return (
     <Dialog
-      sx={{'& .MuiDialog-paper': {width: '30%'}}}
+      sx={{'& .MuiDialog-paper': {width: '30%', minWidth: '400px'}}}
       maxWidth="sm"
       onClose={() => setOpenDialog(false)}
       open={open}
