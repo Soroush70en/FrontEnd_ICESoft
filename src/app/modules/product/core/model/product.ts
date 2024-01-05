@@ -1,0 +1,37 @@
+export interface IGetProduct {
+  brandId: null | number,
+  typeId: null | number,
+  tempId: null | number,
+  name: null | string,
+  barcode: null | string,
+  state: boolean,
+  page: number,
+  perPage: number
+}
+
+export interface IProduct {
+  pkId?: number,
+  fk_PBrand: number,
+  fk_PType: number,
+  fk_Temp: null | number
+  name: string,
+  itemCode?: string,
+  description: string,
+  barcode: string,
+  realCost: number,
+  discart: number,
+  weight: string,
+  item1: null | string,
+  item2: null | string,
+  item3: null | string,
+  item4: null | string,
+  item5: null | string,
+  item6: null | string,
+  item7: null | string,
+  item8: null | string,
+  item9: null | string,
+  item10: null | string,
+  state: boolean,
+  createAt?: string,
+  createdAt?: string,
+}
