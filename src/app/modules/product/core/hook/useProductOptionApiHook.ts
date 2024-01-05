@@ -16,7 +16,7 @@ const useProductOptionApiHook = (pageName: PageName) => {
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
   const [selectedItem, setSelectedItem] = useState<IProductOption>(initProductOption);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
-    page: 0,
+    page: 1,
     perPage: 10,
     total: 0
   });

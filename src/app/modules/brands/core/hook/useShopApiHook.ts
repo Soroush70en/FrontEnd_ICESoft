@@ -17,7 +17,7 @@ const useShopApiHook = () => {
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
   const [selectedItem, setSelectedItem] = useState<IShops>(initShop);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
-    page: 0,
+    page: 1,
     perPage: 10,
     total: 0
   });
