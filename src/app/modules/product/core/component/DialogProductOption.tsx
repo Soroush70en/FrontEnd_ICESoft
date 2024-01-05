@@ -44,8 +44,8 @@ const validationSchema = yup.object({
 const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, selectedItem, onChange}) => {
   
   // ------------------------- mutation --------------------------------
-  const {mutate: createBrand} = useMutation(pageName === 'productBrand' ? apis.productBrand.create : apis.productType.create);
-  const {mutate: editBrand} = useMutation(pageName === 'productBrand' ? apis.productBrand.edit : apis.productType.edit);
+  const {mutate: createProductOption} = useMutation(pageName === 'productBrand' ? apis.productBrand.create : apis.productType.create);
+  const {mutate: editProductOption} = useMutation(pageName === 'productBrand' ? apis.productBrand.edit : apis.productType.edit);
   
   // ------------------------- method --------------------------------
   const formik = useFormik({
@@ -53,7 +53,7 @@ const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, se
     validationSchema: validationSchema,
     onSubmit: (values) => {
       if (mode === 'Insert') {
-        createBrand({...values} as IProductOption, {
+        createProductOption({...values} as IProductOption, {
           onSuccess: (res) => {
             if (res) {
               toast.success(` برند${values.title} با موفقیت ثبت شد `);
@@ -62,7 +62,7 @@ const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, se
           }
         });
       } else {
-        editBrand({...values} as IProductOption, {
+        editProductOption({...values} as IProductOption, {
           onSuccess: (res) => {
             if (res) {
               toast.success(` برند${values.title} با موفقیت بروزرسانی شد `);
