@@ -1,31 +1,38 @@
+// material
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
-import AddIcon from '@mui/icons-material/Add';
-import DownloadIcon from '@mui/icons-material/Download';
-import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
-import DialogBrand from '@/app/modules/brands/pages/components/DialogBrand.tsx';
-import TableList from '@/core/components/table-list';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import {BrandTableHeader, initBrand} from '@/app/modules/brands/core/content/brand.ts';
-import TableRowsLoader from '@/core/components/table-skeleton';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
-import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
 import DialogTitle from '@mui/material/DialogTitle';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import Typography from '@mui/material/Typography';
 import DialogActions from '@mui/material/DialogActions';
+
+// icons
+import AddIcon from '@mui/icons-material/Add';
+import DownloadIcon from '@mui/icons-material/Download';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+
+// in base theme
+import TableList from '@/core/components/table-list';
+import TableRowsLoader from '@/core/components/table-skeleton';
 import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
-import useBrandApiHook from '@/app/modules/brands/core/hook/useBrandApiHook.ts';
 import {VisuallyHiddenInput} from '@/core/styled';
+
+// module
+import DialogBrand from '@/app/modules/brands/pages/components/DialogBrand.tsx';
+import {BrandTableHeader, initBrand} from '@/app/modules/brands/core/content/brand.ts';
+import useBrandApiHook from '@/app/modules/brands/core/hook/useBrandApiHook.ts';
 
 const Brands = () => {
   
