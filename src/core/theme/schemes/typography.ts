@@ -19,7 +19,7 @@ export type TypographyType = {
 }
 export const typography: TypographyType = {
   fontFamily:
-    '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"',
+    'Vazir',
   h1: {
     fontWeight: 700,
     fontSize: 35
@@ -70,7 +70,7 @@ export const typography: TypographyType = {
   },
   overline: {
     fontSize: 13,
-    fontWeight: 700,
+    fontWeight: 700
     // textTransform: 'uppercase'
   }
-}
+};
