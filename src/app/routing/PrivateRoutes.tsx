@@ -7,6 +7,7 @@ import LoadingPage from '@/core/components/LoadingPage.tsx';
 const PrivateRoutes = () => {
   const BrandsRoutes = lazy(() => import('../modules/brands/BrandsRoutes.tsx'));
   const ProductRoutes = lazy(() => import('../modules/product/ProductRoutes.tsx'));
+  const ApRoutes = lazy(() => import('../modules/access-points/ApRoutes.tsx'));
   
   return (
     <Routes>
@@ -23,6 +24,11 @@ const PrivateRoutes = () => {
         <Route path="products/*" element={
           <SuspenseView>
             <ProductRoutes/>
+          </SuspenseView>
+        }/>
+        <Route path="aps/*" element={
+          <SuspenseView>
+            <ApRoutes/>
           </SuspenseView>
         }/>
         {/* <Route path='dashboard' element={<DashboardWrapper />} />*/}

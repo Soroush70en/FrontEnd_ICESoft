@@ -74,6 +74,17 @@ const SidebarMenu = () => {
                   محصولات
                 </Button>
               </ListItem>
+              <ListItem>
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/aps/"
+                  startIcon={<BrandingWatermarkIcon/>}
+                >
+                  نقاط دسترسی
+                </Button>
+              </ListItem>
             </List>
           </SubMenuWrapper>
         </List>
