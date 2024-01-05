@@ -22,7 +22,7 @@ const useShopApiHook = () => {
     total: 0
   });
   const [pageCount, setPageCount] = useState<number>(1);
-  const [shops, setSHops] = useState<IShops[] | []>([]);
+  const [shops, setShops] = useState<IShops[] | []>([]);
   
   // ------------------------- mutation --------------------------------
   const {mutate: getShop} = useMutation(apisShop.shops.get);
@@ -43,7 +43,7 @@ const useShopApiHook = () => {
     };
     getShop({...payload}, {
       onSuccess: (response) => {
-        setSHops(response.data?.data?.data);
+        setShops(response.data?.data?.data);
         setPageCount(Math.ceil(response.data?.data?.paginate?.total / paginationModel.perPage));
         setPaginationModel({
           page: response.data?.data?.paginate?.page,
