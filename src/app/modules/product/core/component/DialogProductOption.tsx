@@ -151,6 +151,7 @@ const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, se
               multiline
               label="توضیحات"
               name="description"
+              rows={3}
               value={formik.values.description}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}

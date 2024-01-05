@@ -97,7 +97,6 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     formik.setValues(selectedItem);
-    console.log(selectedItem, 'log');
   }, [selectedItem]);
   
   // ------------------------- dom --------------------------------
@@ -216,6 +215,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
               multiline
               label="توضیحات"
               name="description"
+              rows={3}
               value={formik.values.description}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
