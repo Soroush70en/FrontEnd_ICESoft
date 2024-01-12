@@ -6,6 +6,7 @@ import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/brands/core/service';
 import {toast} from 'react-toastify';
 import {initBrand} from '@/app/modules/brands/core/content/brand.ts';
+import DataFilterFile from '@/core/content/fieldPagesForFilter.json';
 
 const useBrandApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -100,6 +101,8 @@ const useBrandApiHook = () => {
       });
     }
   };
+  
+  const filteredDataPage = DataFilterFile.find(item => item.page === 'brand');
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     getBrands();
@@ -111,6 +114,7 @@ const useBrandApiHook = () => {
     mode,
     pageCount,
     brands,
+    filteredDataPage,
     paginationModel,
     setPaginationModel,
     setOpenDialog,

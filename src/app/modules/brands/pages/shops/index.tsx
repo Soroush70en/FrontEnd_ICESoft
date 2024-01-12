@@ -26,6 +26,8 @@ import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
 import useShopApiHook from '@/app/modules/brands/core/hook/useShopApiHook.ts';
 import {VisuallyHiddenInput} from '@/core/styled';
+import Grid from '@mui/material/Grid';
+import Filter from '@/core/components/filter';
 
 const Shops = () => {
   // ------------------------- useHook --------------------------------
@@ -38,6 +40,7 @@ const Shops = () => {
     setOpenDialog,
     mode,
     selectedItem,
+    filteredDataPage,
     setDeleteDialog,
     deleteDialog,
     brands,
@@ -49,6 +52,11 @@ const Shops = () => {
     downloadExcelTemplate,
     changeFile
   } = useShopApiHook();
+  
+  // ------------------------- method --------------------------------
+  const onChangeFilter = (value: string, label: string) => {
+    console.log(value, label, 'on change value');
+  };
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
@@ -63,6 +71,20 @@ const Shops = () => {
                 دانلود تمپلیت اکسل
               </Button>
             </Box>
+            <Grid container my={'10px'} spacing={2} sx={{alignItems: 'center'}}>
+              {filteredDataPage?.list?.map((item, index) => (
+                <Grid item xs={3} key={index}>
+                  <Filter type={item.type} fieldName={item.fieldName} pageName={filteredDataPage.page}
+                    value={filteredDataPage.fields[item.fieldName]} params={item.params}
+                    onChangeValue={onChangeFilter}/>
+                </Grid>
+              ))}
+              <Grid item xs={1}>
+                <Button fullWidth variant="contained" color={'success'} size={'large'} onClick={addShop}>
+                  فیلتر
+                </Button>
+              </Grid>
+            </Grid>
           </Stack>
           <CardContent>
             <TableList headerCells={ShopTableHeader}>

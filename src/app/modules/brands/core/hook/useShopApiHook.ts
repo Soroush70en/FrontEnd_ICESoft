@@ -7,6 +7,7 @@ import {apis as apisShop, apis as apisBrand} from '@/app/modules/brands/core/ser
 import {toast} from 'react-toastify';
 import {IShops} from '@/app/modules/brands/core/model/shop.ts';
 import {initShop} from '@/app/modules/brands/core/content/shop.ts';
+import DataFilterFile from '@/core/content/fieldPagesForFilter.json';
 
 const useShopApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -116,6 +117,8 @@ const useShopApiHook = () => {
       });
     }
   };
+  
+  const filteredDataPage = DataFilterFile.find(item => item.page === 'shop');
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     getShops();
@@ -134,6 +137,7 @@ const useShopApiHook = () => {
     setDeleteDialog,
     deleteDialog,
     brands,
+    filteredDataPage,
     deleteItem,
     showDialogDelete,
     onSubmit,

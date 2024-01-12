@@ -3,6 +3,7 @@ import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
+import Grid from '@mui/material/Grid';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import TableRow from '@mui/material/TableRow';
@@ -33,6 +34,8 @@ import {VisuallyHiddenInput} from '@/core/styled';
 import DialogBrand from '@/app/modules/brands/pages/components/DialogBrand.tsx';
 import {BrandTableHeader, initBrand} from '@/app/modules/brands/core/content/brand.ts';
 import useBrandApiHook from '@/app/modules/brands/core/hook/useBrandApiHook.ts';
+import Filter from '@/core/components/filter';
+
 
 const Brands = () => {
   
@@ -43,6 +46,7 @@ const Brands = () => {
     mode,
     pageCount,
     brands,
+    filteredDataPage,
     paginationModel,
     setPaginationModel,
     setOpenDialog,
@@ -56,13 +60,18 @@ const Brands = () => {
     downloadExcelTemplate,
     changeFile
   } = useBrandApiHook();
+  
+  // ------------------------- method --------------------------------
+  const onChangeFilter = (value: string, label: string) => {
+    console.log(value, label, 'on change value');
+  };
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
       <Box padding={'2rem 0'}>
         <Card>
-          <Stack padding={2}>
-            <Box width={'100%'} display={'flex'} justifyContent={'flex-end'} gap={'1rem'}>
+          <Stack padding={2} gap={2}>
+            <Box width={'100%'} display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
               <Button variant="contained" startIcon={<AddIcon/>} onClick={addBrand}>
                 افزودن برند جدید
               </Button>
@@ -70,6 +79,20 @@ const Brands = () => {
                 دانلود تمپلیت اکسل
               </Button>
             </Box>
+            <Grid container my={'10px'} spacing={2} sx={{alignItems: 'center'}}>
+              {filteredDataPage?.list?.map((item, index) => (
+                <Grid item xs={3} key={index}>
+                  <Filter type={item.type} fieldName={item.fieldName} pageName={filteredDataPage.page}
+                    value={filteredDataPage.fields[item.fieldName]} params={item.params}
+                    onChangeValue={onChangeFilter}/>
+                </Grid>
+              ))}
+              <Grid item xs={1}>
+                <Button fullWidth variant="contained" color={'success'} size={'large'} onClick={addBrand}>
+                  فیلتر
+                </Button>
+              </Grid>
+            </Grid>
           </Stack>
           <CardContent>
             <TableList headerCells={BrandTableHeader}>
