@@ -1,0 +1,270 @@
+[
+  {
+    "page": "brand",
+    "fields": {
+      "title": "",
+      "itemCode": "",
+      "state": 1
+    },
+    "list": [
+      {
+        "fieldName": "title",
+        "type": "INPUT",
+        "params": {},
+        "order": 1
+      },
+      {
+        "fieldName": "itemCode",
+        "type": "INPUT",
+        "params": {},
+        "order": 2
+      },
+      {
+        "fieldName": "state",
+        "type": "SELECT",
+        "params": {},
+        "order": 3
+      }
+    ]
+  },
+  {
+    "page": "shop",
+    "fields": {
+      "name": "",
+      "brandId": "",
+      "itemCode": "",
+      "state": 1
+    },
+    "list": [
+      {
+        "fieldName": "name",
+        "type": "INPUT",
+        "params": {},
+        "order": 1
+      },
+      {
+        "fieldName": "brandId",
+        "type": "SELECT",
+        "params": {
+          "title": null,
+          "itemCode": null,
+          "state": true
+        },
+        "order": 2
+      },
+      {
+        "fieldName": "itemCode",
+        "type": "INPUT",
+        "params": {},
+        "order": 3
+      },
+      {
+        "fieldName": "state",
+        "type": "SELECT",
+        "params": {},
+        "order": 4
+      }
+    ]
+  },
+  {
+    "page": "oAuth",
+    "fields": {
+      "username": "",
+      "firstname": "",
+      "lastname": "",
+      "mobile": "",
+      "role": "",
+      "nationalCode": "",
+      "itemCode": "",
+      "state": 1
+    },
+    "list": [
+      {
+        "fieldName": "username",
+        "type": "INPUT",
+        "params": {},
+        "order": 1
+      },
+      {
+        "fieldName": "firstname",
+        "type": "INPUT",
+        "params": {},
+        "order": 2
+      },
+      {
+        "fieldName": "lastname",
+        "type": "INPUT",
+        "params": {},
+        "order": 3
+      },
+      {
+        "fieldName": "mobile",
+        "type": "INPUT",
+        "params": {},
+        "order": 4
+      },
+      {
+        "fieldName": "role",
+        "type": "INPUT",
+        "params": {},
+        "order": 5
+      },
+      {
+        "fieldName": "nationalCode",
+        "type": "INPUT",
+        "params": {},
+        "order": 6
+      },
+      {
+        "fieldName": "itemCode",
+        "type": "INPUT",
+        "params": {},
+        "order": 7
+      },
+      {
+        "fieldName": "state",
+        "type": "SELECT",
+        "params": {},
+        "order": 8
+      }
+    ]
+  },
+  {
+    "page": "productBrand",
+    "fields": {
+      "title": "",
+      "state": 1
+    },
+    "list": [
+      {
+        "fieldName": "title",
+        "type": "INPUT",
+        "params": {},
+        "order": 1
+      },
+      {
+        "fieldName": "state",
+        "type": "SELECT",
+        "params": {},
+        "order": 2
+      }
+    ]
+  },
+  {
+    "page": "productType",
+    "fields": {
+      "title": "",
+      "state": 1
+    },
+    "list": [
+      {
+        "fieldName": "title",
+        "type": "INPUT",
+        "params": {},
+        "order": 1
+      },
+      {
+        "fieldName": "state",
+        "type": "SELECT",
+        "params": {},
+        "order": 2
+      }
+    ]
+  },
+  {
+    "page": "product",
+    "fields": {
+      "name": "",
+      "barcode": "",
+      "brandId": "",
+      "typeId": "",
+      "tempId": "",
+      "state": 1
+    },
+    "list": [
+      {
+        "fieldName": "name",
+        "type": "INPUT",
+        "params": {},
+        "order": 1
+      },
+      {
+        "fieldName": "barcode",
+        "type": "INPUT",
+        "params": {},
+        "order": 2
+      },
+      {
+        "fieldName": "brandId",
+        "type": "SELECT",
+        "params": {
+          "title": null,
+          "itemCode": null,
+          "state": true
+        },
+        "order": 3
+      },
+      {
+        "fieldName": "typeId",
+        "type": "SELECT",
+        "params": {
+          "title": null,
+          "state": true
+        },
+        "order": 4
+      },
+      {
+        "fieldName": "tempId",
+        "type": "SELECT",
+        "params": {},
+        "order": 5
+      },
+      {
+        "fieldName": "state",
+        "type": "SELECT",
+        "params": {},
+        "order": 6
+      }
+    ]
+  },
+  {
+    "page": "AP",
+    "fields": {
+      "name": "",
+      "ip": "",
+      "shopId": "",
+      "state": 1
+    },
+    "list": [
+      {
+        "fieldName": "name",
+        "type": "INPUT",
+        "params": {},
+        "order": 1
+      },
+      {
+        "fieldName": "ip",
+        "type": "INPUT",
+        "params": {},
+        "order": 2
+      },
+      {
+        "fieldName": "shopId",
+        "type": "SELECT",
+        "params": {
+          "title": null,
+          "brandId": null,
+          "itemCode": null,
+          "state": true
+        },
+        "order": 3
+      },
+      {
+        "fieldName": "state",
+        "type": "SELECT",
+        "params": {},
+        "order": 4
+      }
+    ]
+  }
+]
