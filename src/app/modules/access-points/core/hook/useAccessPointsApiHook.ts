@@ -1,5 +1,4 @@
 import {useContext, useEffect, useState} from 'react';
-import {IBrands} from '@/app/modules/aps/core/model/brand.ts';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
@@ -16,7 +15,7 @@ const useAccessPointsApiHook = () => {
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
-  const [selectedItem, setSelectedItem] = useState<IBrands>(initAp);
+  const [selectedItem, setSelectedItem] = useState<IAP>(initAp);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
     page: 1,
     perPage: 10,
@@ -77,7 +76,7 @@ const useAccessPointsApiHook = () => {
     setOpenDialog(true);
   };
   
-  const updateAp = (item: IBrands) => {
+  const updateAp = (item: IAP) => {
     setMode('Update');
     setSelectedItem(item);
     setOpenDialog(true);
@@ -88,7 +87,7 @@ const useAccessPointsApiHook = () => {
     getAps();
   };
   
-  const showDialogDelete = (item: IBrands) => {
+  const showDialogDelete = (item: IAP) => {
     setDeleteDialog(true);
     setSelectedItem(item);
   };
@@ -96,7 +95,7 @@ const useAccessPointsApiHook = () => {
     if (selectedItem?.pkId) {
       deleteAp(selectedItem.pkId, {
         onSuccess: () => {
-          toast.success(`  برند${selectedItem.title}با موفقیت حذف شد  `);
+          toast.success(`  برند${selectedItem.name}با موفقیت حذف شد  `);
           setDeleteDialog(false);
           getAps();
         }

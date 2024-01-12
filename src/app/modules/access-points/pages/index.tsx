@@ -17,8 +17,6 @@ import DialogActions from '@mui/material/DialogActions';
 
 // icons
 import AddIcon from '@mui/icons-material/Add';
-import DownloadIcon from '@mui/icons-material/Download';
-import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 
@@ -27,13 +25,11 @@ import TableList from '@/core/components/table-list';
 import TableRowsLoader from '@/core/components/table-skeleton';
 import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
-import {VisuallyHiddenInput} from '@/core/styled';
 
 // module
 import DialogAP from '@/app/modules/access-points/pages/components/DialogAP.tsx';
-import {initAp} from '@/app/modules/access-points/core/content';
+import {ApTableHeader, initAp} from '@/app/modules/access-points/core/content';
 import useAccessPointsApiHook from '@/app/modules/access-points/core/hook/useAccessPointsApiHook.ts';
-import {ApTableHeader} from '@/app/modules/access-points/core/content';
 
 const AccessPoints = () => {
   
@@ -121,7 +117,7 @@ const AccessPoints = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند${selectedItem.title}`}</DialogTitle>
+        <DialogTitle>{` حذف برند${selectedItem.name}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
             آیا از حذف این برند اطمینان دارید؟

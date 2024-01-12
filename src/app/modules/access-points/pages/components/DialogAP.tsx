@@ -28,7 +28,7 @@ type Props = {
   setOpenDialog: Dispatch<SetStateAction<boolean>>,
   mode: 'Insert' | 'Update',
   selectedItem: IAP,
-  shops: IShops,
+  shops: IShops[],
   onChange: () => void,
 }
 
@@ -69,7 +69,7 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
         createAp({...values} as IAP, {
           onSuccess: (res) => {
             if (res) {
-              toast.success(` نقطه دسترسی${values.title} با موفقیت ثبت شد `);
+              toast.success(` نقطه دسترسی${values.name} با موفقیت ثبت شد `);
               onChange();
             }
           }
@@ -78,7 +78,7 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
         editAp({...values} as IAP, {
           onSuccess: (res) => {
             if (res) {
-              toast.success(` نقطه دسترسی${values.title} با موفقیت بروزرسانی شد `);
+              toast.success(` نقطه دسترسی${values.name} با موفقیت بروزرسانی شد `);
               onChange();
             }
           }
@@ -166,7 +166,7 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
               color="secondary"
               variant="outlined"
               label="آی پی"
-              ip="ip"
+              name="ip"
               value={formik.values.ip}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -179,7 +179,7 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
               color="secondary"
               variant="outlined"
               label="پورت"
-              port="port"
+              name="port"
               value={formik.values.port}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
