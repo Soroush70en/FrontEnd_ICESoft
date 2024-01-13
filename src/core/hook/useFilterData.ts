@@ -11,8 +11,6 @@ type Props = {
 }
 const useFilterData = ({fieldName, pageName, dataParams}: Props) => {
   const [response, setResponse] = useState<any>();
-  
-  
   const selectFunction = (value: string) => {
     switch (value) {
     case FieldNameType.FIRST_NAME:
@@ -40,11 +38,20 @@ const useFilterData = ({fieldName, pageName, dataParams}: Props) => {
     case FieldNameType.STATE:
       return {data: setDefaultSelectFilter('وضعیت', 'state', 'id', getState()), type: FunctionType.MANUAL};
     case FieldNameType.BRAND_ID:
-      return {data: setDefaultSelectApiFilter('نام برند', 'title', 'pkId'), type: FunctionType.API};
+      return {
+        data: setDefaultSelectApiFilter('نام برند', 'Brand/GetBrands', 'title', 'pkId'),
+        type: FunctionType.API
+      };
     case FieldNameType.SHOP_ID:
-      return {data: setDefaultSelectApiFilter('نام فروشگاه', 'name', 'pkId'), type: FunctionType.API};
+      return {
+        data: setDefaultSelectApiFilter('نام فروشگاه', 'Brand/GetBrands', 'name', 'pkId'),
+        type: FunctionType.API
+      };
     case FieldNameType.TYPE_ID:
-      return {data: setDefaultSelectApiFilter('نوع محصول', 'title', 'pkId'), type: FunctionType.API};
+      return {
+        data: setDefaultSelectApiFilter('نوع محصول', 'Brand/GetBrands', 'title', 'pkId'),
+        type: FunctionType.API
+      };
       // case FieldNameType.TEMP_ID:
       //   return {data: setDefaultSelectApiFilter('نام تمپلیت', ''), type: FunctionType.API};
     default:
@@ -54,10 +61,9 @@ const useFilterData = ({fieldName, pageName, dataParams}: Props) => {
   };
   
   const params: IParam = selectFunction(fieldName);
-  const getData = ({url, data}: { url: string, data: object }) => {
-    console.log(url, 'sdvksldkv');
-    return apiService.post(url, {
-      ...data,
+  const getData = (params) => {
+    return apiService.post(params.url, {
+      ...params.data,
       page: 1,
       perPage: 1000
     });
@@ -67,10 +73,14 @@ const useFilterData = ({fieldName, pageName, dataParams}: Props) => {
   
   const setProps = () => {
     if (params.type === FunctionType.API) {
-      if (params.data.url != null && dataParams) {
-        callApi({url: params.data.url, data: dataParams}, {
+      console.log(params.data.url, Object.keys(dataParams).length > 0);
+      if (params.data.url != null && Object.keys(dataParams).length > 0) {
+        const paramsApi = {
+          url: params.data.url,
+          data: dataParams
+        };
+        callApi({...paramsApi}, {
           onSuccess ({data}) {
-            console.log(data, 'response');
             if (data?.data) {
               setResponse({...params.data, data: data.data.data});
             }

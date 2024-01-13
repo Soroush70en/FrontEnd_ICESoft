@@ -15,9 +15,10 @@ export const setDefaultSelectFilter = (title: string, label: string, value: stri
   };
 };
 
-export const setDefaultSelectApiFilter = (title: string, label: string, value: string) => {
+export const setDefaultSelectApiFilter = (title: string, url: string, label: string, value: string) => {
   return {
     title: title,
+    url,
     data: null,
     label: label,
     value: value,
@@ -28,11 +29,11 @@ export const setDefaultSelectApiFilter = (title: string, label: string, value: s
 export const getState = () => {
   return [
     {
-      pkId: 0,
+      pkId: false,
       name: 'غیرفعال'
     },
     {
-      pkId: 1,
+      pkId: true,
       name: 'فعال'
     }
   ];
