@@ -20,3 +20,12 @@ export interface IShops {
   createAt?: string,
   createdAt?: string,
 }
+
+export interface IShopPayload {
+  name: string | null,
+  itemCode: string | null,
+  brandId: number | null,
+  state: boolean,
+  page: number,
+  perPage: number
+}

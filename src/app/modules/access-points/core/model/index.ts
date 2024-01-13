@@ -20,3 +20,13 @@ export interface IAP {
   createAt?: string,
   createdAt?: string,
 }
+
+export interface IApPayload {
+  pkId: number | null,
+  shopId: number | null,
+  name: string | null,
+  ip: string | null,
+  state: boolean,
+  page: number,
+  perPage: number
+}

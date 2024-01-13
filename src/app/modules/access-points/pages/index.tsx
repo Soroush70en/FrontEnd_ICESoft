@@ -30,6 +30,7 @@ import CustomPagination from '@/core/components/pagination';
 import DialogAP from '@/app/modules/access-points/pages/components/DialogAP.tsx';
 import {ApTableHeader, initAp} from '@/app/modules/access-points/core/content';
 import useAccessPointsApiHook from '@/app/modules/access-points/core/hook/useAccessPointsApiHook.ts';
+import FilterTable from '@/core/components/filter/FilterTable.tsx';
 
 const AccessPoints = () => {
   
@@ -41,17 +42,28 @@ const AccessPoints = () => {
     pageCount,
     aps,
     shops,
+    payload,
+    setPayload,
+    filteredDataPage,
     paginationModel,
     setPaginationModel,
     setOpenDialog,
     selectedItem,
     setDeleteDialog,
     addAp,
+    getAps,
     updateAp,
     deleteItem,
     showDialogDelete,
     onSubmit
   } = useAccessPointsApiHook();
+  
+  // ------------------------- method --------------------------------
+  const onChangeFilter = (value: string, label: string) => {
+    const params = {...payload};
+    params[label] = value;
+    setPayload({...params});
+  };
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
@@ -63,6 +75,7 @@ const AccessPoints = () => {
                 افزودن برند جدید
               </Button>
             </Box>
+            <FilterTable filteredDataPage={filteredDataPage} onChangeField={onChangeFilter} onSend={getAps}/>
           </Stack>
           <CardContent>
             <TableList headerCells={ApTableHeader}>

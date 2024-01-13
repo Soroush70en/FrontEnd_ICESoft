@@ -27,6 +27,7 @@ import TableRowsLoader from '@/core/components/table-skeleton';
 import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
 import useProductOptionApiHook from '@/app/modules/product/core/hook/useProductOptionApiHook.ts';
+import FilterTable from '@/core/components/filter/FilterTable.tsx';
 
 const ProductBrand = () => {
   
@@ -38,11 +39,15 @@ const ProductBrand = () => {
     pageCount,
     productsOption,
     paginationModel,
+    payload,
+    setPayload,
+    filteredDataPage,
     setPaginationModel,
     setOpenDialog,
     selectedItem,
     setDeleteDialog,
     addProductOption,
+    getProductsOption,
     updateProductOption,
     deleteItem,
     showDialogDelete,
@@ -50,6 +55,13 @@ const ProductBrand = () => {
     // downloadExcelTemplate,
     // changeFile
   } = useProductOptionApiHook('productBrand');
+  
+  // ------------------------- method --------------------------------
+  const onChangeFilter = (value: string, label: string) => {
+    const params = {...payload};
+    params[label] = value;
+    setPayload({...params});
+  };
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
@@ -64,6 +76,7 @@ const ProductBrand = () => {
               {/*  دانلود تمپلیت اکسل*/}
               {/* </Button>*/}
             </Box>
+            <FilterTable filteredDataPage={filteredDataPage} onChangeField={onChangeFilter} onSend={getProductsOption}/>
           </Stack>
           <CardContent>
             <TableList headerCells={ProductOptionTableHeader}>

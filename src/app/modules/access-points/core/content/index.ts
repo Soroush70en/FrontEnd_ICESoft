@@ -51,3 +51,11 @@ export const initAp = {
   description: '',
   state: true
 };
+
+export const initApPayload = {
+  pkId: null,
+  shopId: null,
+  name: null,
+  ip: null,
+  state: true
+};

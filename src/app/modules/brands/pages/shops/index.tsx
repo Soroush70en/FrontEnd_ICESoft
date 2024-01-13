@@ -28,6 +28,7 @@ import useShopApiHook from '@/app/modules/brands/core/hook/useShopApiHook.ts';
 import {VisuallyHiddenInput} from '@/core/styled';
 import Grid from '@mui/material/Grid';
 import Filter from '@/core/components/filter';
+import FilterTable from '@/core/components/filter/FilterTable.tsx';
 
 const Shops = () => {
   // ------------------------- useHook --------------------------------
@@ -39,12 +40,15 @@ const Shops = () => {
     openDialog,
     setOpenDialog,
     mode,
+    payload,
+    setPayload,
     selectedItem,
     filteredDataPage,
     setDeleteDialog,
     deleteDialog,
     brands,
     addShop,
+    getShops,
     updateShop,
     deleteItem,
     showDialogDelete,
@@ -55,7 +59,9 @@ const Shops = () => {
   
   // ------------------------- method --------------------------------
   const onChangeFilter = (value: string, label: string) => {
-    console.log(value, label, 'on change value');
+    const params = {...payload};
+    params[label] = value;
+    setPayload({...params});
   };
   // ------------------------- dom --------------------------------
   return (
@@ -71,20 +77,7 @@ const Shops = () => {
                 دانلود تمپلیت اکسل
               </Button>
             </Box>
-            <Grid container my={'10px'} spacing={2} sx={{alignItems: 'center'}}>
-              {filteredDataPage?.list?.map((item, index) => (
-                <Grid item xs={3} key={index}>
-                  <Filter type={item.type} fieldName={item.fieldName} pageName={filteredDataPage.page}
-                    value={filteredDataPage.fields[item.fieldName]} params={item.params}
-                    onChangeValue={onChangeFilter}/>
-                </Grid>
-              ))}
-              <Grid item xs={1}>
-                <Button fullWidth variant="contained" color={'success'} size={'large'} onClick={addShop}>
-                  فیلتر
-                </Button>
-              </Grid>
-            </Grid>
+            <FilterTable filteredDataPage={filteredDataPage} onChangeField={onChangeFilter} onSend={getShops}/>
           </Stack>
           <CardContent>
             <TableList headerCells={ShopTableHeader}>
