@@ -5,8 +5,9 @@ import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
 import {apis as apisShop, apis as apisBrand} from '@/app/modules/brands/core/service';
 import {toast} from 'react-toastify';
-import {IShops} from '@/app/modules/brands/core/model/shop.ts';
-import {initShop} from '@/app/modules/brands/core/content/shop.ts';
+import {IShopPayload, IShops} from '@/app/modules/brands/core/model/shop.ts';
+import {initShop, initShopPayload} from '@/app/modules/brands/core/content/shop.ts';
+import DataFilterFile from '@/core/content/fieldPagesForFilter.json';
 
 const useShopApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -23,6 +24,11 @@ const useShopApiHook = () => {
   });
   const [pageCount, setPageCount] = useState<number>(1);
   const [shops, setShops] = useState<IShops[] | []>([]);
+  const [payload, setPayload] = useState<IShopPayload>({
+    ...initShopPayload,
+    page: paginationModel.page,
+    perPage: paginationModel.perPage
+  });
   
   // ------------------------- mutation --------------------------------
   const {mutate: getShop} = useMutation(apisShop.shops.get);
@@ -33,14 +39,6 @@ const useShopApiHook = () => {
   // ------------------------- methods --------------------------------
   const getShops = () => {
     setLoading(true);
-    const payload = {
-      name: null,
-      brandId: null,
-      itemCode: null,
-      state: true,
-      page: paginationModel.page,
-      perPage: paginationModel.perPage
-    };
     getShop({...payload}, {
       onSuccess: (response) => {
         setShops(response.data?.data?.data);
@@ -116,6 +114,8 @@ const useShopApiHook = () => {
       });
     }
   };
+  
+  const filteredDataPage = DataFilterFile.find(item => item.page === 'shop');
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     getShops();
@@ -130,13 +130,17 @@ const useShopApiHook = () => {
     openDialog,
     setOpenDialog,
     mode,
+    payload,
+    setPayload,
     selectedItem,
     setDeleteDialog,
     deleteDialog,
     brands,
+    filteredDataPage,
     deleteItem,
     showDialogDelete,
     onSubmit,
+    getShops,
     updateShop,
     addShop,
     downloadExcelTemplate,

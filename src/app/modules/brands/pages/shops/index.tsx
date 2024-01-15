@@ -26,6 +26,7 @@ import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
 import useShopApiHook from '@/app/modules/brands/core/hook/useShopApiHook.ts';
 import {VisuallyHiddenInput} from '@/core/styled';
+import FilterTable from '@/core/components/filter/FilterTable.tsx';
 
 const Shops = () => {
   // ------------------------- useHook --------------------------------
@@ -37,11 +38,15 @@ const Shops = () => {
     openDialog,
     setOpenDialog,
     mode,
+    payload,
+    setPayload,
     selectedItem,
+    filteredDataPage,
     setDeleteDialog,
     deleteDialog,
     brands,
     addShop,
+    getShops,
     updateShop,
     deleteItem,
     showDialogDelete,
@@ -49,6 +54,15 @@ const Shops = () => {
     downloadExcelTemplate,
     changeFile
   } = useShopApiHook();
+  
+  // ------------------------- method --------------------------------
+  const onChangeFilter = (value: string, label: string) => {
+    const params = {...payload};
+    (params as any)[label] = value;
+    setPayload({...params});
+  };
+  
+  
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
@@ -63,6 +77,7 @@ const Shops = () => {
                 دانلود تمپلیت اکسل
               </Button>
             </Box>
+            <FilterTable filteredDataPage={filteredDataPage} onChangeField={onChangeFilter} onSend={getShops}/>
           </Stack>
           <CardContent>
             <TableList headerCells={ShopTableHeader}>

@@ -39,3 +39,8 @@ export const initProductOption = {
   description: '',
   state: true
 };
+
+export const initProductOptionPayload = {
+  title: null,
+  state: true
+};

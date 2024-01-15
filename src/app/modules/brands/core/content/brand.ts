@@ -39,3 +39,9 @@ export const initBrand = {
   description: '',
   state: true
 };
+
+export const initBrandPayload = {
+  title: null,
+  itemCode: null,
+  state: true
+};

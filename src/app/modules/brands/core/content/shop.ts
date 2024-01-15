@@ -55,3 +55,10 @@ export const initShop = {
   createAt: '',
   createdAt: ''
 };
+
+export const initShopPayload = {
+  name: null,
+  itemCode: null,
+  brandId: null,
+  state: true
+};

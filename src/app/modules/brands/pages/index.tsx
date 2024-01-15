@@ -33,6 +33,8 @@ import {VisuallyHiddenInput} from '@/core/styled';
 import DialogBrand from '@/app/modules/brands/pages/components/DialogBrand.tsx';
 import {BrandTableHeader, initBrand} from '@/app/modules/brands/core/content/brand.ts';
 import useBrandApiHook from '@/app/modules/brands/core/hook/useBrandApiHook.ts';
+import FilterTable from '@/core/components/filter/FilterTable.tsx';
+
 
 const Brands = () => {
   
@@ -43,12 +45,16 @@ const Brands = () => {
     mode,
     pageCount,
     brands,
+    payload,
+    setPayload,
+    filteredDataPage,
     paginationModel,
     setPaginationModel,
     setOpenDialog,
     selectedItem,
     setDeleteDialog,
     addBrand,
+    getBrands,
     updateBrand,
     deleteItem,
     showDialogDelete,
@@ -56,13 +62,20 @@ const Brands = () => {
     downloadExcelTemplate,
     changeFile
   } = useBrandApiHook();
+  
+  // ------------------------- method --------------------------------
+  const onChangeFilter = (value: string, label: string) => {
+    const params = {...payload};
+    (params as any)[label] = value;
+    setPayload({...params});
+  };
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
       <Box padding={'2rem 0'}>
         <Card>
-          <Stack padding={2}>
-            <Box width={'100%'} display={'flex'} justifyContent={'flex-end'} gap={'1rem'}>
+          <Stack padding={2} gap={2}>
+            <Box width={'100%'} display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
               <Button variant="contained" startIcon={<AddIcon/>} onClick={addBrand}>
                 افزودن برند جدید
               </Button>
@@ -70,6 +83,7 @@ const Brands = () => {
                 دانلود تمپلیت اکسل
               </Button>
             </Box>
+            <FilterTable filteredDataPage={filteredDataPage} onChangeField={onChangeFilter} onSend={getBrands}/>
           </Stack>
           <CardContent>
             <TableList headerCells={BrandTableHeader}>

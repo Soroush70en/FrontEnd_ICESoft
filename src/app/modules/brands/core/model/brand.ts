@@ -15,3 +15,11 @@ export interface IBrands {
   createAt?: string,
   createdAt?: string,
 }
+
+export interface IBrandPayload {
+  title: string | null,
+  itemCode: string | null,
+  state: boolean,
+  page: number,
+  perPage: number
+}

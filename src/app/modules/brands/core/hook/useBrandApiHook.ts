@@ -1,11 +1,12 @@
 import {ChangeEvent, useContext, useEffect, useState} from 'react';
-import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
+import {IBrandPayload, IBrands} from '@/app/modules/brands/core/model/brand.ts';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/brands/core/service';
 import {toast} from 'react-toastify';
-import {initBrand} from '@/app/modules/brands/core/content/brand.ts';
+import {initBrand, initBrandPayload} from '@/app/modules/brands/core/content/brand.ts';
+import DataFilterFile from '@/core/content/fieldPagesForFilter.json';
 
 const useBrandApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -21,6 +22,11 @@ const useBrandApiHook = () => {
   });
   const [pageCount, setPageCount] = useState<number>(1);
   const [brands, setBrands] = useState<IBrands[] | []>([]);
+  const [payload, setPayload] = useState<IBrandPayload>({
+    ...initBrandPayload,
+    page: paginationModel.page,
+    perPage: paginationModel.perPage
+  });
   // ------------------------- mutation --------------------------------
   const {mutate: getBrand} = useMutation(apis.brands.get);
   const {mutate: deleteBrand} = useMutation(apis.brands.delete);
@@ -30,13 +36,6 @@ const useBrandApiHook = () => {
   // ------------------------- methods --------------------------------
   const getBrands = () => {
     setLoading(true);
-    const payload = {
-      title: null,
-      itemCode: null,
-      state: true,
-      page: paginationModel.page,
-      perPage: paginationModel.perPage
-    };
     getBrand({...payload}, {
       onSuccess: (response) => {
         setBrands(response.data?.data?.data);
@@ -100,6 +99,9 @@ const useBrandApiHook = () => {
       });
     }
   };
+  
+  const filteredDataPage = DataFilterFile.find(item => item.page === 'brand');
+  
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     getBrands();
@@ -111,6 +113,9 @@ const useBrandApiHook = () => {
     mode,
     pageCount,
     brands,
+    payload,
+    setPayload,
+    filteredDataPage,
     paginationModel,
     setPaginationModel,
     setOpenDialog,
@@ -119,6 +124,7 @@ const useBrandApiHook = () => {
     deleteItem,
     showDialogDelete,
     onSubmit,
+    getBrands,
     updateBrand,
     addBrand,
     downloadExcelTemplate,

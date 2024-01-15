@@ -10,3 +10,46 @@ export interface IPagination {
   total: number
 }
 
+export enum FieldNameType {
+  USER_NAME = 'username',
+  FIRST_NAME = 'firstname',
+  LAST_NAME = 'lastname',
+  MOBILE = 'mobile',
+  ROLE = 'role',
+  NATIONAL_CODE = 'nationalCode',
+  NAME = 'name',
+  TITLE = 'title',
+  ITEM_CODE = 'itemCode',
+  BARCODE = 'barcode',
+  IP = 'ip',
+  BRAND_ID = 'brandId',
+  SHOP_ID = 'shopId',
+  TYPE_ID = 'typeId',
+  TEMP_ID = 'tempId',
+  STATE = 'state',
+}
+
+export enum FieldType {
+  INPUT,
+  SElECT
+}
+
+export enum FunctionType {
+  API,
+  MANUAL
+}
+
+export interface IData {
+  title: string,
+  type: FieldType,
+  url?: string | null,
+  data?: any,
+  label?: string,
+  value?: string,
+}
+
+export interface IParam {
+  data: IData,
+  type: FunctionType
+}
+

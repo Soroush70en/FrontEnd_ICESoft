@@ -4,10 +4,11 @@ import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/access-points/core/service';
 import {toast} from 'react-toastify';
-import {initAp} from '@/app/modules/access-points/core/content';
+import {initAp, initApPayload} from '@/app/modules/access-points/core/content';
 import {apis as apisShop} from '@/app/modules/brands/core/service';
 import {IShops} from '@/app/modules/brands/core/model/shop.ts';
-import {IAP} from '@/app/modules/access-points/core/model';
+import {IAP, IApPayload} from '@/app/modules/access-points/core/model';
+import DataFilterFile from '@/core/content/fieldPagesForFilter.json';
 
 const useAccessPointsApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -24,24 +25,19 @@ const useAccessPointsApiHook = () => {
   const [pageCount, setPageCount] = useState<number>(1);
   const [aps, setAps] = useState<IAP[] | []>([]);
   const [shops, setShops] = useState<IShops[] | []>([]);
-  
+  const [payload, setPayload] = useState<IApPayload>({
+    ...initApPayload,
+    page: paginationModel.page,
+    perPage: paginationModel.perPage
+  });
   // ------------------------- mutation --------------------------------
-  const {mutate: getAp} = useMutation(apis.ap.get);
+  const {mutate: getApsApi} = useMutation(apis.ap.get);
   const {mutate: deleteAp} = useMutation(apis.ap.delete);
   const {mutate: getShop} = useMutation(apisShop.shops.get);
   // ------------------------- methods --------------------------------
   const getAps = () => {
     setLoading(true);
-    const payload = {
-      pkId: null,
-      shopId: null,
-      name: null,
-      ip: null,
-      state: true,
-      page: paginationModel.page,
-      perPage: paginationModel.perPage
-    };
-    getAp({...payload}, {
+    getApsApi({...payload}, {
       onSuccess: (response) => {
         setAps(response.data?.data?.data);
         setPageCount(Math.ceil(response.data?.data?.paginate?.total / paginationModel.perPage));
@@ -102,6 +98,7 @@ const useAccessPointsApiHook = () => {
       });
     }
   };
+  const filteredDataPage = DataFilterFile.find(item => item.page === 'AP');
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     getAps();
@@ -115,6 +112,9 @@ const useAccessPointsApiHook = () => {
     pageCount,
     aps,
     shops,
+    payload,
+    setPayload,
+    filteredDataPage,
     paginationModel,
     setPaginationModel,
     setOpenDialog,
@@ -123,6 +123,7 @@ const useAccessPointsApiHook = () => {
     deleteItem,
     showDialogDelete,
     onSubmit,
+    getAps,
     updateAp,
     addAp
   };

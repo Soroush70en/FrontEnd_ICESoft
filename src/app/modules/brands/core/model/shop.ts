@@ -1,6 +1,6 @@
 export interface IGetShops {
   name: null | string,
-  brandId: null | string,
+  brandId: null | number,
   itemCode: null | string,
   state: boolean,
   page: number,
@@ -19,4 +19,13 @@ export interface IShops {
   state: boolean,
   createAt?: string,
   createdAt?: string,
+}
+
+export interface IShopPayload {
+  name: string | null,
+  itemCode: string | null,
+  brandId: number | null,
+  state: boolean,
+  page: number,
+  perPage: number
 }

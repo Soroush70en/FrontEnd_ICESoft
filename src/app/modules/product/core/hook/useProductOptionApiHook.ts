@@ -1,11 +1,12 @@
 import {useContext, useEffect, useState} from 'react';
-import {IProductOption} from '@/app/modules/product/core/model/productOption.ts';
+import {IProductOption, IProductOptionPayload} from '@/app/modules/product/core/model/productOption.ts';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/product/core/service';
 import {toast} from 'react-toastify';
-import {initProductOption} from '@/app/modules/product/core/content/productOption.ts';
+import {initProductOption, initProductOptionPayload} from '@/app/modules/product/core/content/productOption.ts';
+import DataFilterFile from '@/core/content/fieldPagesForFilter.json';
 
 type PageName = 'productType' | 'productBrand'
 const useProductOptionApiHook = (pageName: PageName) => {
@@ -22,6 +23,12 @@ const useProductOptionApiHook = (pageName: PageName) => {
   });
   const [pageCount, setPageCount] = useState<number>(1);
   const [productsOption, setProductsOption] = useState<IProductOption[] | []>([]);
+  const [payload, setPayload] = useState<IProductOptionPayload>({
+    ...initProductOptionPayload,
+    page: paginationModel.page,
+    perPage: paginationModel.perPage
+  });
+  
   // ------------------------- mutation --------------------------------
   const {mutate: getProductOption} = useMutation(pageName === 'productBrand' ? apis.productBrand.get : apis.productType.get);
   const {mutate: deleteOption} = useMutation(pageName === 'productType' ? apis.productBrand.delete : apis.productBrand.delete);
@@ -29,12 +36,6 @@ const useProductOptionApiHook = (pageName: PageName) => {
   // ------------------------- methods --------------------------------
   const getProductsOption = () => {
     setLoading(true);
-    const payload = {
-      title: null,
-      state: true,
-      page: paginationModel.page,
-      perPage: paginationModel.perPage
-    };
     getProductOption({...payload}, {
       onSuccess: (response) => {
         setProductsOption(response.data?.data?.data);
@@ -84,6 +85,8 @@ const useProductOptionApiHook = (pageName: PageName) => {
       });
     }
   };
+  
+  const filteredDataPage = DataFilterFile.find(item => item.page === 'productType');
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     getProductsOption();
@@ -95,6 +98,9 @@ const useProductOptionApiHook = (pageName: PageName) => {
     mode,
     pageCount,
     productsOption,
+    payload,
+    setPayload,
+    filteredDataPage,
     paginationModel,
     setPaginationModel,
     setOpenDialog,
@@ -103,6 +109,7 @@ const useProductOptionApiHook = (pageName: PageName) => {
     deleteItem,
     showDialogDelete,
     onSubmit,
+    getProductsOption,
     updateProductOption,
     addProductOption
   };
