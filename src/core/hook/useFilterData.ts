@@ -61,7 +61,7 @@ const useFilterData = ({fieldName, pageName, dataParams}: Props) => {
   };
   
   const params: IParam = selectFunction(fieldName);
-  const getData = (params) => {
+  const getData = (params: any) => {
     return apiService.post(params.url, {
       ...params.data,
       page: 1,

@@ -7,9 +7,6 @@ import {apis} from '@/app/modules/brands/core/service';
 import {toast} from 'react-toastify';
 import {initBrand, initBrandPayload} from '@/app/modules/brands/core/content/brand.ts';
 import DataFilterFile from '@/core/content/fieldPagesForFilter.json';
-import Grid from '@mui/material/Grid';
-import Filter from '@/core/components/filter';
-import Button from '@mui/material/Button';
 
 const useBrandApiHook = () => {
   // ------------------------- variables --------------------------------

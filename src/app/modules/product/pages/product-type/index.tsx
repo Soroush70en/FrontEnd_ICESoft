@@ -59,7 +59,7 @@ const ProductType = () => {
   // ------------------------- method --------------------------------
   const onChangeFilter = (value: string, label: string) => {
     const params = {...payload};
-    params[label] = value;
+    (params as any)[label] = value;
     setPayload({...params});
   };
   // ------------------------- dom --------------------------------

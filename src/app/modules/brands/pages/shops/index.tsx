@@ -26,8 +26,6 @@ import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
 import useShopApiHook from '@/app/modules/brands/core/hook/useShopApiHook.ts';
 import {VisuallyHiddenInput} from '@/core/styled';
-import Grid from '@mui/material/Grid';
-import Filter from '@/core/components/filter';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 
 const Shops = () => {
@@ -60,9 +58,11 @@ const Shops = () => {
   // ------------------------- method --------------------------------
   const onChangeFilter = (value: string, label: string) => {
     const params = {...payload};
-    params[label] = value;
+    (params as any)[label] = value;
     setPayload({...params});
   };
+  
+  
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">

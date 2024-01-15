@@ -6,8 +6,6 @@ import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/product/core/service';
 import {toast} from 'react-toastify';
 import {initProductOption, initProductOptionPayload} from '@/app/modules/product/core/content/productOption.ts';
-import {IApPayload} from '@/app/modules/access-points/core/model';
-import {initApPayload} from '@/app/modules/access-points/core/content';
 import DataFilterFile from '@/core/content/fieldPagesForFilter.json';
 
 type PageName = 'productType' | 'productBrand'

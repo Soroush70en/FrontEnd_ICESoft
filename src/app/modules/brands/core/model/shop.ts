@@ -1,6 +1,6 @@
 export interface IGetShops {
   name: null | string,
-  brandId: null | string,
+  brandId: null | number,
   itemCode: null | string,
   state: boolean,
   page: number,

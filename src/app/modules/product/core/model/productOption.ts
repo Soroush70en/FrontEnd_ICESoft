@@ -1,5 +1,3 @@
-import {string} from 'yup';
-
 export interface IGetProductOption {
   title: null | string,
   itemCode?: string,
