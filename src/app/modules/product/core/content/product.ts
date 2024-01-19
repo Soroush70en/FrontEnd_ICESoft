@@ -2,6 +2,11 @@ import {IHeaderCell} from '@/core/components/table-list/model.ts';
 
 export const ProductTableHeader: IHeaderCell[] = [
   {
+    id: 'row',
+    label: 'ردیف',
+    textAlign: 'center'
+  },
+  {
     id: 'itemCode',
     label: 'کدینگ',
     textAlign: 'center'

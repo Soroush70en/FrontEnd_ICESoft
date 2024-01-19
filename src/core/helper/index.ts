@@ -38,3 +38,14 @@ export const getState = () => {
     }
   ];
 };
+
+export const getRowPerItem = (index: number, currentPage: number, rowPerPage: number) => {
+  index += 1;
+  if (currentPage > 1) {
+    return (
+      ((currentPage * rowPerPage) + index) - rowPerPage
+    );
+  } else {
+    return index;
+  }
+};
