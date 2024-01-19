@@ -39,6 +39,14 @@ export enum FunctionType {
   MANUAL
 }
 
+export interface IListFilter {
+  fieldName: string,
+  type: string,
+  params: object,
+  size: number,
+  order: number
+}
+
 export interface IData {
   title: string,
   type: FieldType,

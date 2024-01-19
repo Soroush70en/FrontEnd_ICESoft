@@ -31,6 +31,8 @@ import DialogAP from '@/app/modules/access-points/pages/components/DialogAP.tsx'
 import {ApTableHeader, initAp} from '@/app/modules/access-points/core/content';
 import useAccessPointsApiHook from '@/app/modules/access-points/core/hook/useAccessPointsApiHook.ts';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
+import {ChangeEvent} from 'react';
+import {getRowPerItem} from '@/core/helper';
 
 const AccessPoints = () => {
   
@@ -44,7 +46,7 @@ const AccessPoints = () => {
     shops,
     payload,
     setPayload,
-    filteredDataPage,
+    dataFilter,
     paginationModel,
     setPaginationModel,
     setOpenDialog,
@@ -64,6 +66,11 @@ const AccessPoints = () => {
     (params as any)[label] = value;
     setPayload({...params});
   };
+  
+  const onchangePagination = (_event: ChangeEvent<unknown>, newPage: number) => {
+    setPaginationModel((perItem) => ({...perItem, page: newPage}));
+    setPayload((perItem) => ({...perItem, page: newPage}));
+  };
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
@@ -75,13 +82,15 @@ const AccessPoints = () => {
                 افزودن برند جدید
               </Button>
             </Box>
-            <FilterTable filteredDataPage={filteredDataPage} onChangeField={onChangeFilter} onSend={getAps}/>
+            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getAps}/>
           </Stack>
           <CardContent>
             <TableList headerCells={ApTableHeader}>
               {aps ? (
-                aps?.map((item) => (
+                aps?.map((item, index) => (
                   <TableRow key={item.pkId}>
+                    <TableCell
+                      align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
                     <TableCell align="center">{item.name}</TableCell>
                     <TableCell align="center">{item.ip}</TableCell>
@@ -110,10 +119,7 @@ const AccessPoints = () => {
             {aps.length > 0 &&
               <Box position={'relative'}>
                 <CustomPagination pageCount={pageCount} pagination={paginationModel}
-                  onChangePage={(_event, page) => setPaginationModel({
-                    ...paginationModel,
-                    page: page
-                  })}/>
+                  onChangePage={onchangePagination}/>
               </Box>}
           </CardContent>
         </Card>

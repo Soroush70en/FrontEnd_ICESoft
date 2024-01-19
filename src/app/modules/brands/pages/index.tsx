@@ -34,6 +34,8 @@ import DialogBrand from '@/app/modules/brands/pages/components/DialogBrand.tsx';
 import {BrandTableHeader, initBrand} from '@/app/modules/brands/core/content/brand.ts';
 import useBrandApiHook from '@/app/modules/brands/core/hook/useBrandApiHook.ts';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
+import {getRowPerItem} from '@/core/helper';
+import {ChangeEvent} from 'react';
 
 
 const Brands = () => {
@@ -47,7 +49,7 @@ const Brands = () => {
     brands,
     payload,
     setPayload,
-    filteredDataPage,
+    dataFilter,
     paginationModel,
     setPaginationModel,
     setOpenDialog,
@@ -69,6 +71,11 @@ const Brands = () => {
     (params as any)[label] = value;
     setPayload({...params});
   };
+  
+  const onchangePagination = (_event: ChangeEvent<unknown>, newPage: number) => {
+    setPaginationModel((perItem) => ({...perItem, page: newPage}));
+    setPayload((perItem) => ({...perItem, page: newPage}));
+  };
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
@@ -83,13 +90,15 @@ const Brands = () => {
                 دانلود تمپلیت اکسل
               </Button>
             </Box>
-            <FilterTable filteredDataPage={filteredDataPage} onChangeField={onChangeFilter} onSend={getBrands}/>
+            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getBrands}/>
           </Stack>
           <CardContent>
             <TableList headerCells={BrandTableHeader}>
               {brands ? (
-                brands?.map((item) => (
+                brands?.map((item, index) => (
                   <TableRow key={item.pkId}>
+                    <TableCell
+                      align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
                     <TableCell align="center">{item.title}</TableCell>
                     <TableCell align="center">{item.description}</TableCell>
@@ -116,10 +125,7 @@ const Brands = () => {
             {brands.length > 0 &&
               <Box position={'relative'}>
                 <CustomPagination pageCount={pageCount} pagination={paginationModel}
-                  onChangePage={(_event, page) => setPaginationModel({
-                    ...paginationModel,
-                    page: page
-                  })}/>
+                  onChangePage={onchangePagination}/>
                 <Box position={'absolute'} right={'1rem'} top={'50%'} sx={{transform: 'translateY(-50%)'}}>
                   <Button component="label" variant="contained" color={'error'} startIcon={<CloudUploadIcon/>}>
                     آپلود فایل اکسل

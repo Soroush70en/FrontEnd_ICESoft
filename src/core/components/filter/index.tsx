@@ -37,7 +37,7 @@ const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props
         return selectField();
     } else {
       return (
-        <Box>loading</Box>
+        <TextField size={'small'}/>
       );
     }
   };
@@ -47,6 +47,7 @@ const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props
         label={dataField.title}
         color="secondary"
         variant="outlined"
+        size={'small'}
         value={inputValue}
         onInput={(e) => onChangeData(FieldType.INPUT, (e.target as HTMLInputElement).value)}
       />
@@ -56,10 +57,11 @@ const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props
   const selectField = () => {
     return (
       <FormControl fullWidth>
-        <InputLabel id="Fk-Brand-label">{dataField.title}</InputLabel>
+        <InputLabel sx={{top: '-3px'}}>{dataField.title}</InputLabel>
         <Select
           label={dataField.title}
           value={selectValue}
+          size={'small'}
           onChange={(e) => onChangeData(FieldType.SElECT, (e.target as HTMLInputElement).value)}
         >
           {dataField?.data?.map((item: any, index: number) => (

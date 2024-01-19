@@ -27,6 +27,8 @@ import CustomPagination from '@/core/components/pagination';
 import useShopApiHook from '@/app/modules/brands/core/hook/useShopApiHook.ts';
 import {VisuallyHiddenInput} from '@/core/styled';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
+import {ChangeEvent} from 'react';
+import {getRowPerItem} from '@/core/helper';
 
 const Shops = () => {
   // ------------------------- useHook --------------------------------
@@ -41,7 +43,7 @@ const Shops = () => {
     payload,
     setPayload,
     selectedItem,
-    filteredDataPage,
+    dataFilter,
     setDeleteDialog,
     deleteDialog,
     brands,
@@ -61,7 +63,10 @@ const Shops = () => {
     (params as any)[label] = value;
     setPayload({...params});
   };
-  
+  const onchangePagination = (_event: ChangeEvent<unknown>, newPage: number) => {
+    setPaginationModel((perItem) => ({...perItem, page: newPage}));
+    setPayload((perItem) => ({...perItem, page: newPage}));
+  };
   
   // ------------------------- dom --------------------------------
   return (
@@ -71,33 +76,35 @@ const Shops = () => {
           <Stack padding={2}>
             <Box width={'100%'} display={'flex'} justifyContent={'flex-end'} gap={'1rem'}>
               <Button variant="contained" startIcon={<AddIcon/>} onClick={addShop}>
-                افزودن فروشگاه جدید
+                افزودن شعبه جدید
               </Button>
               <Button variant="contained" color={'success'} startIcon={<DownloadIcon/>} onClick={downloadExcelTemplate}>
                 دانلود تمپلیت اکسل
               </Button>
             </Box>
-            <FilterTable filteredDataPage={filteredDataPage} onChangeField={onChangeFilter} onSend={getShops}/>
+            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getShops}/>
           </Stack>
           <CardContent>
             <TableList headerCells={ShopTableHeader}>
               {shops ? (
-                shops?.map((item) => (
+                shops?.map((item, index) => (
                   <TableRow key={item.itemCode}>
-                    <TableCell align="center">{item.name}</TableCell>
+                    <TableCell
+                      align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
+                    <TableCell align="center">{item.name}</TableCell>
                     <TableCell align="center">{item.manager}</TableCell>
                     <TableCell align="center">{item.address}</TableCell>
                     <TableCell align="center">{item.phone}</TableCell>
                     <TableCell align="center">{item.description}</TableCell>
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
                     <TableCell align="center">
-                      <Tooltip arrow title="ویرایش فروشگاه">
+                      <Tooltip arrow title="ویرایش شعبه">
                         <IconButton color="warning" onClick={() => updateShop(item)}>
                           <EditIcon/>
                         </IconButton>
                       </Tooltip>
-                      <Tooltip arrow title="حذف فروشگاه">
+                      <Tooltip arrow title="حذف شعبه">
                         <IconButton color="error" onClick={() => showDialogDelete(item)}>
                           <DeleteIcon/>
                         </IconButton>
@@ -112,10 +119,7 @@ const Shops = () => {
             {shops.length > 0 &&
               <Box position={'relative'}>
                 <CustomPagination pageCount={pageCount} pagination={paginationModel}
-                  onChangePage={(_event, page) => setPaginationModel({
-                    ...paginationModel,
-                    page: page
-                  })}/>
+                  onChangePage={onchangePagination}/>
                 <Box position={'absolute'} right={'1rem'} top={'50%'} sx={{transform: 'translateY(-50%)'}}>
                   <Button component="label" variant="contained" color={'error'} startIcon={<CloudUploadIcon/>}>
                     آپلود فایل اکسل
@@ -142,7 +146,7 @@ const Shops = () => {
         <DialogTitle>{` حذف برند${selectedItem.name}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
-            آیا از حذف این فروشگاه اطمینان دارید؟
+            آیا از حذف این شعبه اطمینان دارید؟
           </Typography>
         </DialogContent>
         <DialogActions>

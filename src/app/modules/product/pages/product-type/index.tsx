@@ -28,6 +28,8 @@ import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
 import useProductOptionApiHook from '@/app/modules/product/core/hook/useProductOptionApiHook.ts';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
+import {ChangeEvent} from 'react';
+import {getRowPerItem} from '@/core/helper';
 
 const ProductType = () => {
   
@@ -40,7 +42,7 @@ const ProductType = () => {
     productsOption,
     payload,
     setPayload,
-    filteredDataPage,
+    dataFilter,
     paginationModel,
     setPaginationModel,
     setOpenDialog,
@@ -62,6 +64,11 @@ const ProductType = () => {
     (params as any)[label] = value;
     setPayload({...params});
   };
+  
+  const onchangePagination = (_event: ChangeEvent<unknown>, newPage: number) => {
+    setPaginationModel((perItem) => ({...perItem, page: newPage}));
+    setPayload((perItem) => ({...perItem, page: newPage}));
+  };
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
@@ -76,13 +83,15 @@ const ProductType = () => {
               {/*  دانلود تمپلیت اکسل*/}
               {/* </Button>*/}
             </Box>
-            <FilterTable filteredDataPage={filteredDataPage} onChangeField={onChangeFilter} onSend={getProductsOption}/>
+            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getProductsOption}/>
           </Stack>
           <CardContent>
             <TableList headerCells={ProductOptionTableHeader}>
               {productsOption ? (
-                productsOption?.map((item) => (
+                productsOption?.map((item, index) => (
                   <TableRow key={item.pkId}>
+                    <TableCell
+                      align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
                     <TableCell align="center">{item.title}</TableCell>
                     <TableCell align="center">{item.description}</TableCell>
@@ -109,10 +118,7 @@ const ProductType = () => {
             {productsOption.length > 0 &&
               <Box position={'relative'}>
                 <CustomPagination pageCount={pageCount} pagination={paginationModel}
-                  onChangePage={(_event, page) => setPaginationModel({
-                    ...paginationModel,
-                    page: page
-                  })}/>
+                  onChangePage={onchangePagination}/>
               </Box>}
           </CardContent>
         </Card>

@@ -28,6 +28,8 @@ import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
 import useProductOptionApiHook from '@/app/modules/product/core/hook/useProductOptionApiHook.ts';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
+import {ChangeEvent} from 'react';
+import {getRowPerItem} from '@/core/helper';
 
 const ProductBrand = () => {
   
@@ -41,7 +43,7 @@ const ProductBrand = () => {
     paginationModel,
     payload,
     setPayload,
-    filteredDataPage,
+    dataFilter,
     setPaginationModel,
     setOpenDialog,
     selectedItem,
@@ -62,6 +64,10 @@ const ProductBrand = () => {
     (params as any)[label] = value;
     setPayload({...params});
   };
+  const onchangePagination = (_event: ChangeEvent<unknown>, newPage: number) => {
+    setPaginationModel((perItem) => ({...perItem, page: newPage}));
+    setPayload((perItem) => ({...perItem, page: newPage}));
+  };
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
@@ -76,13 +82,15 @@ const ProductBrand = () => {
               {/*  دانلود تمپلیت اکسل*/}
               {/* </Button>*/}
             </Box>
-            <FilterTable filteredDataPage={filteredDataPage} onChangeField={onChangeFilter} onSend={getProductsOption}/>
+            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getProductsOption}/>
           </Stack>
           <CardContent>
             <TableList headerCells={ProductOptionTableHeader}>
               {productsOption ? (
-                productsOption?.map((item) => (
+                productsOption?.map((item, index) => (
                   <TableRow key={item.pkId}>
+                    <TableCell
+                      align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
                     <TableCell align="center">{item.title}</TableCell>
                     <TableCell align="center">{item.description}</TableCell>
@@ -109,10 +117,7 @@ const ProductBrand = () => {
             {productsOption.length > 0 &&
               <Box position={'relative'}>
                 <CustomPagination pageCount={pageCount} pagination={paginationModel}
-                  onChangePage={(_event, page) => setPaginationModel({
-                    ...paginationModel,
-                    page: page
-                  })}/>
+                  onChangePage={onchangePagination}/>
                 {/* <Box position={'absolute'} right={'1rem'} top={'50%'} sx={{transform: 'translateY(-50%)'}}>*/}
                 {/*  <Button component="label" variant="contained" color={'error'} startIcon={<CloudUploadIcon/>}>*/}
                 {/*    آپلود فایل اکسل*/}

@@ -11,18 +11,21 @@
         "fieldName": "title",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 1
       },
       {
         "fieldName": "itemCode",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 2
       },
       {
         "fieldName": "state",
         "type": "SELECT",
         "params": {},
+        "size": 2,
         "order": 3
       }
     ]
@@ -40,6 +43,7 @@
         "fieldName": "name",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 1
       },
       {
@@ -50,18 +54,21 @@
           "itemCode": null,
           "state": true
         },
+        "size": 2,
         "order": 2
       },
       {
         "fieldName": "itemCode",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 3
       },
       {
         "fieldName": "state",
         "type": "SELECT",
         "params": {},
+        "size": 2,
         "order": 4
       }
     ]
@@ -83,48 +90,56 @@
         "fieldName": "username",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 1
       },
       {
         "fieldName": "firstname",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 2
       },
       {
         "fieldName": "lastname",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 3
       },
       {
         "fieldName": "mobile",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 4
       },
       {
         "fieldName": "role",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 5
       },
       {
         "fieldName": "nationalCode",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 6
       },
       {
         "fieldName": "itemCode",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 7
       },
       {
         "fieldName": "state",
         "type": "SELECT",
         "params": {},
+        "size": 2,
         "order": 8
       }
     ]
@@ -140,12 +155,14 @@
         "fieldName": "title",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 1
       },
       {
         "fieldName": "state",
         "type": "SELECT",
         "params": {},
+        "size": 2,
         "order": 2
       }
     ]
@@ -161,12 +178,14 @@
         "fieldName": "title",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 1
       },
       {
         "fieldName": "state",
         "type": "SELECT",
         "params": {},
+        "size": 2,
         "order": 2
       }
     ]
@@ -186,12 +205,14 @@
         "fieldName": "name",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 1
       },
       {
         "fieldName": "barcode",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 2
       },
       {
@@ -202,6 +223,7 @@
           "itemCode": null,
           "state": true
         },
+        "size": 2,
         "order": 3
       },
       {
@@ -211,18 +233,21 @@
           "title": null,
           "state": true
         },
+        "size": 2,
         "order": 4
       },
       {
         "fieldName": "tempId",
         "type": "SELECT",
         "params": {},
+        "size": 2,
         "order": 5
       },
       {
         "fieldName": "state",
         "type": "SELECT",
         "params": {},
+        "size": 2,
         "order": 6
       }
     ]
@@ -240,12 +265,14 @@
         "fieldName": "name",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 1
       },
       {
         "fieldName": "ip",
         "type": "INPUT",
         "params": {},
+        "size": 2,
         "order": 2
       },
       {
@@ -257,12 +284,14 @@
           "itemCode": null,
           "state": true
         },
+        "size": 2,
         "order": 3
       },
       {
         "fieldName": "state",
         "type": "SELECT",
         "params": {},
+        "size": 2,
         "order": 4
       }
     ]

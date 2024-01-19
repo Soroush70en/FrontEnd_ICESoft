@@ -6,7 +6,7 @@ import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/product/core/service';
 import {toast} from 'react-toastify';
 import {initProductOption, initProductOptionPayload} from '@/app/modules/product/core/content/productOption.ts';
-import DataFilterFile from '@/core/content/fieldPagesForFilter.json';
+import DataFilterFile from '@/core/content/filterData.json';
 
 type PageName = 'productType' | 'productBrand'
 const useProductOptionApiHook = (pageName: PageName) => {
@@ -86,7 +86,7 @@ const useProductOptionApiHook = (pageName: PageName) => {
     }
   };
   
-  const filteredDataPage = DataFilterFile.find(item => item.page === 'productType');
+  const dataFilter = DataFilterFile.find(item => item.page === 'productType');
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     getProductsOption();
@@ -100,7 +100,7 @@ const useProductOptionApiHook = (pageName: PageName) => {
     productsOption,
     payload,
     setPayload,
-    filteredDataPage,
+    dataFilter,
     paginationModel,
     setPaginationModel,
     setOpenDialog,

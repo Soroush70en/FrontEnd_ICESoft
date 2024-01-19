@@ -20,6 +20,13 @@ export const components: Components = {
       }
     }
   },
+  MuiInputBase: {
+    styleOverrides: {
+      sizeSmall: {
+        height: '46px'
+      }
+    }
+  },
   MuiDialog: {
     styleOverrides: {
       paper: {

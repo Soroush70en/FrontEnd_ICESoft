@@ -8,7 +8,7 @@ import {initAp, initApPayload} from '@/app/modules/access-points/core/content';
 import {apis as apisShop} from '@/app/modules/brands/core/service';
 import {IShops} from '@/app/modules/brands/core/model/shop.ts';
 import {IAP, IApPayload} from '@/app/modules/access-points/core/model';
-import DataFilterFile from '@/core/content/fieldPagesForFilter.json';
+import DataFilterFile from '@/core/content/filterData.json';
 
 const useAccessPointsApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -98,7 +98,7 @@ const useAccessPointsApiHook = () => {
       });
     }
   };
-  const filteredDataPage = DataFilterFile.find(item => item.page === 'AP');
+  const dataFilter = DataFilterFile.find(item => item.page === 'AP');
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     getAps();
@@ -114,7 +114,7 @@ const useAccessPointsApiHook = () => {
     shops,
     payload,
     setPayload,
-    filteredDataPage,
+    dataFilter,
     paginationModel,
     setPaginationModel,
     setOpenDialog,
