@@ -38,7 +38,7 @@ const SidebarMenu = () => {
                   to="/brands/shops"
                   startIcon={<StorefrontIcon/>}
                 >
-                  فروشگاه ها
+                  شعب
                 </Button>
               </ListItem>
               <ListItem>

@@ -1,6 +1,7 @@
 import Box from '@mui/material/Box';
 import styled from '@mui/material/styles/styled';
 import {alpha} from '@mui/system/colorManipulator';
+import Drawer from '@mui/material/Drawer';
 
 export const MenuWrapper = styled(Box)(
   ({theme}) => `
@@ -152,6 +153,17 @@ export const SidebarWrapper = styled(Box)(
     color: theme.colors.alpha.trueWhite[70],
     position: 'relative',
     zIndex: 7,
-    paddingBottom: '68px',
+    paddingBottom: '68px'
   })
 );
+
+export const SidebarDrawer = styled(Drawer)(
+  ({theme}) => ({
+    boxShadow: `${theme.sidebar.boxShadow}`,
+    '& .MuiDrawer-paper': {
+      left: 0,
+      right: 'unset'
+    }
+  })
+);
+

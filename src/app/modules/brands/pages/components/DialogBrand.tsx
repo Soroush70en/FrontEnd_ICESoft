@@ -31,12 +31,10 @@ const validationSchema = yup.object({
     .string(),
   title: yup
     .string()
-    .min(5, 'عنوان باید حداقل 5 کاراکتر باشد')
     .required('وارد کردن عنوان الزامی است'),
   description: yup
     .string()
-    .min(5, 'توضیحات باید حداقل 5 کاراکتر باشد')
-    .required('وارد کردن توضیحات الزامی است'),
+    .min(5, 'حوزه خدمات باید حداقل 5 کاراکتر باشد'),
   state: yup
     .boolean()
 });
@@ -134,7 +132,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
               color="secondary"
               variant="outlined"
               multiline
-              label="توضیحات"
+              label="حوزه خدمات"
               name="description"
               rows={3}
               value={formik.values.description}

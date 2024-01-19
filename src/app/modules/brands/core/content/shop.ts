@@ -2,8 +2,8 @@ import {IHeaderCell} from '@/core/components/table-list/model.ts';
 
 export const ShopTableHeader: IHeaderCell[] = [
   {
-    id: 'name',
-    label: 'نام فروشگاه',
+    id: 'row',
+    label: 'ردیف',
     textAlign: 'center'
   },
   {
@@ -11,6 +11,12 @@ export const ShopTableHeader: IHeaderCell[] = [
     label: 'کدینگ',
     textAlign: 'center'
   },
+  {
+    id: 'name',
+    label: 'نام شعبه',
+    textAlign: 'center'
+  },
+  
   {
     id: 'manager',
     label: 'نام مدیر',

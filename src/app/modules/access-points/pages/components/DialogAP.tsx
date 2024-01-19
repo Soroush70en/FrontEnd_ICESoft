@@ -144,10 +144,10 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
           </Box>
           <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
             <FormControl fullWidth>
-              <InputLabel id="Fk-Brand-label">مشخصه فروشگاه</InputLabel>
+              <InputLabel id="Fk-Brand-label">مشخصه شعبه</InputLabel>
               <Select
                 id="fk_Shop"
-                label="مشخصه فروشگاه"
+                label="مشخصه شعبه"
                 name="fk_Shop"
                 value={formik.values.fk_Shop}
                 onChange={formik.handleChange}

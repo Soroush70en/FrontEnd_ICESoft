@@ -32,11 +32,11 @@ type Props = {
   onChange: () => void,
 }
 
+
 const validationSchema = yup.object({
   name: yup
     .string()
-    .min(5, 'نام فروشگاه باید حداقل 5 کاراکتر باشد')
-    .required('وارد کردن نام فروشگاه الزامی است'),
+    .required('وارد کردن نام شعبه الزامی است'),
   itemCode: yup
     .string(),
   fk_Brand: yup
@@ -48,16 +48,14 @@ const validationSchema = yup.object({
     .required('وارد کردن نام مدیر الزامی است'),
   address: yup
     .string()
-    .min(5, 'آدرس باید حداقل 5 کاراکتر باشد')
-    .required('وارد کردن آدرس الزامی است'),
+    .min(5, 'آدرس باید حداقل 5 کاراکتر باشد'),
   phone: yup
     .string()
     .min(11, 'تلفن همراه باید حداقل 11 کاراکتر باشد')
-    .required('وارد کردن تلفن همراه الزامی است'),
+    .matches(/(^09[0-9]{9}$)|(^\u06F0\u06F9[\u06F0-\u06F9]{9})$/, 'فرمت شماره تلفن همراه اشتباه است'),
   description: yup
     .string()
-    .min(5, 'توضیحات باید حداقل 5 کاراکتر باشد')
-    .required('وارد کردن توضیحات الزامی است'),
+    .min(5, 'توضیحات باید حداقل 5 کاراکتر باشد'),
   state: yup
     .boolean()
 });
@@ -110,7 +108,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
       <DialogTitle>
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
           <Typography variant={'button'}>
-            {mode === 'Insert' ? 'افزودن فروشگاه جدید' : 'ویرایش فروشگاه'}
+            {mode === 'Insert' ? 'افزودن شعبه جدید' : 'ویرایش شعبه'}
           </Typography>
           <IconButton
             sx={{width: '18px', height: '18px', marginLeft: '5px'}}
@@ -141,7 +139,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
               id="name"
               color="secondary"
               variant="outlined"
-              label="نام فروشگاه"
+              label="نام شعبه"
               name="name"
               value={formik.values.name}
               onChange={formik.handleChange}
