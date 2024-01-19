@@ -13,8 +13,9 @@ import CloseTwoToneIcon from '@mui/icons-material/CloseTwoTone';
 
 import HeaderButtons from '@/app/layouts/sidebar-layout/header/buttons';
 import HeaderUserBox from '@/app/layouts/sidebar-layout/header/user-box';
-import HeaderMenu from '@/app/layouts/sidebar-layout/header/menu';
+// import HeaderMenu from '@/app/layouts/sidebar-layout/header/menu';
 import {HeaderWrapper} from '@/core/styled/layout.ts';
+import Typography from '@mui/material/Typography';
 
 
 const Header = () => {
@@ -47,7 +48,8 @@ const Header = () => {
         alignItems="center"
         spacing={2}
       >
-        <HeaderMenu/>
+        {/* <HeaderMenu/>*/}
+        <Typography variant={'h3'} color={'primary'}>سایا برتر</Typography>
       </Stack>
       <Box display="flex" alignItems="center">
         <HeaderButtons/>
@@ -72,6 +74,6 @@ const Header = () => {
       </Box>
     </HeaderWrapper>
   );
-}
+};
 
 export default Header;

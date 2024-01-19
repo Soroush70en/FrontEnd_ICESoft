@@ -52,7 +52,7 @@ const SidebarLayout: FC<SidebarLayoutProps> = () => {
             zIndex: 5,
             display: 'block',
             flex: 1,
-            pt: `${theme.header.height}`,
+            pt: `${theme.header.height}`
           }}
         >
           <Box display="block">

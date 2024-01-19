@@ -4,13 +4,10 @@ import {SidebarContext} from '@/core/context/SidebarContext';
 import useTheme from '@mui/material/styles/useTheme';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
-import Drawer from '@mui/material/Drawer';
-import {lighten, darken} from '@mui/system/colorManipulator';
-import {alpha} from '@mui/system/colorManipulator';
-
+import {alpha, darken, lighten} from '@mui/system/colorManipulator';
 import SidebarMenu from '@/app/layouts/sidebar-layout/sidebar/sidebar-menu';
 import Logo from '@/core/components/logo-sign';
-import {SidebarWrapper} from '@/core/styled/sidebar.ts';
+import {SidebarDrawer, SidebarWrapper} from '@/core/styled/sidebar.ts';
 
 
 const Sidebar = () => {
@@ -63,11 +60,8 @@ const Sidebar = () => {
           }}
         />
       </SidebarWrapper>
-      <Drawer
-        sx={{
-          boxShadow: `${theme.sidebar.boxShadow}`
-        }}
-        anchor={theme.direction === 'rtl' ? 'right' : 'left'}
+      <SidebarDrawer
+        anchor={theme.direction === 'rtl' ? 'left' : 'right'}
         open={sidebarToggle}
         onClose={closeSidebar}
         variant="temporary"
@@ -102,9 +96,9 @@ const Sidebar = () => {
           <SidebarMenu/>
           {/* </Scrollbar>*/}
         </SidebarWrapper>
-      </Drawer>
+      </SidebarDrawer>
     </>
   );
-}
+};
 
 export default Sidebar;
