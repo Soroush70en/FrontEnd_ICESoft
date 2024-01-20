@@ -11,12 +11,12 @@ import {Dispatch, FC, SetStateAction, useEffect} from 'react';
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/brands/core/service';
 import {useFormik} from 'formik';
-import * as yup from 'yup';
 import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
 import {toast} from 'react-toastify';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import {validationSchemaBrand} from '@/app/modules/brands/core/content/brand.ts';
 
 type Props = {
   open: boolean,
@@ -25,19 +25,6 @@ type Props = {
   selectedItem: IBrands,
   onChange: () => void,
 }
-
-const validationSchema = yup.object({
-  itemCode: yup
-    .string(),
-  title: yup
-    .string()
-    .required('وارد کردن عنوان الزامی است'),
-  description: yup
-    .string()
-    .min(5, 'حوزه خدمات باید حداقل 5 کاراکتر باشد'),
-  state: yup
-    .boolean()
-});
 const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChange}) => {
   
   // ------------------------- mutation --------------------------------
@@ -47,7 +34,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
   // ------------------------- method --------------------------------
   const formik = useFormik({
     initialValues: {...selectedItem},
-    validationSchema: validationSchema,
+    validationSchema: validationSchemaBrand,
     onSubmit: (values) => {
       if (mode === 'Insert') {
         createBrand({...values} as IBrands, {

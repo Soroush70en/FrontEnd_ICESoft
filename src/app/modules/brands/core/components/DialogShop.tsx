@@ -15,13 +15,13 @@ import {Dispatch, FC, SetStateAction, useEffect} from 'react';
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/brands/core/service';
 import {useFormik} from 'formik';
-import * as yup from 'yup';
 import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
 import {toast} from 'react-toastify';
 import {IShops} from '@/app/modules/brands/core/model/shop.ts';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
+import {validationSchemaShop} from '@/app/modules/brands/core/content/shop.ts';
 
 type Props = {
   open: boolean,
@@ -32,33 +32,6 @@ type Props = {
   onChange: () => void,
 }
 
-
-const validationSchema = yup.object({
-  name: yup
-    .string()
-    .required('وارد کردن نام شعبه الزامی است'),
-  itemCode: yup
-    .string(),
-  fk_Brand: yup
-    .number()
-    .required('انتخاب کردن مشخصه برند الزامی است'),
-  manager: yup
-    .string()
-    .min(5, 'نام مدیر باید حداقل 5 کاراکتر باشد')
-    .required('وارد کردن نام مدیر الزامی است'),
-  address: yup
-    .string()
-    .min(5, 'آدرس باید حداقل 5 کاراکتر باشد'),
-  phone: yup
-    .string()
-    .min(11, 'تلفن همراه باید حداقل 11 کاراکتر باشد')
-    .matches(/(^09[0-9]{9}$)|(^\u06F0\u06F9[\u06F0-\u06F9]{9})$/, 'فرمت شماره تلفن همراه اشتباه است'),
-  description: yup
-    .string()
-    .min(5, 'توضیحات باید حداقل 5 کاراکتر باشد'),
-  state: yup
-    .boolean()
-});
 const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands, onChange}) => {
   
   // ------------------------- mutation --------------------------------
@@ -68,7 +41,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
   // ------------------------- method --------------------------------
   const formik = useFormik({
     initialValues: {...selectedItem},
-    validationSchema: validationSchema,
+    validationSchema: validationSchemaShop,
     onSubmit: (values) => {
       if (mode === 'Insert') {
         createShop({...values} as IShops, {
