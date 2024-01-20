@@ -74,7 +74,7 @@ const ProductBrand = () => {
       <Box padding={'2rem 0'}>
         <Card>
           <Stack padding={2}>
-            <Box width={'100%'} display={'flex'} justifyContent={'flex-end'} gap={'1rem'}>
+            <Box width={'100%'} display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
               <Button variant="contained" startIcon={<AddIcon/>} onClick={addProductOption}>
                 افزودن برند جدید محصول
               </Button>

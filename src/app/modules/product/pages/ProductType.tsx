@@ -75,7 +75,7 @@ const ProductType = () => {
       <Box padding={'2rem 0'}>
         <Card>
           <Stack padding={2}>
-            <Box width={'100%'} display={'flex'} justifyContent={'flex-end'} gap={'1rem'}>
+            <Box width={'100%'} display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
               <Button variant="contained" startIcon={<AddIcon/>} onClick={addProductOption}>
                 افزودن نوع جدید محصول
               </Button>
