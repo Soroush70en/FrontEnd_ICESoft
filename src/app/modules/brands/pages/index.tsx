@@ -30,7 +30,7 @@ import CustomPagination from '@/core/components/pagination';
 import {VisuallyHiddenInput} from '@/core/styled';
 
 // module
-import DialogBrand from '@/app/modules/brands/pages/components/DialogBrand.tsx';
+import DialogBrand from '@/app/modules/brands/core/components/DialogBrand.tsx';
 import {BrandTableHeader, initBrand} from '@/app/modules/brands/core/content/brand.ts';
 import useBrandApiHook from '@/app/modules/brands/core/hook/useBrandApiHook.ts';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';

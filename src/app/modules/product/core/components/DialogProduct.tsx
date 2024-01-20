@@ -11,7 +11,6 @@ import {Dispatch, FC, SetStateAction, SyntheticEvent, useEffect, useState} from 
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/product/core/service';
 import {useFormik} from 'formik';
-import * as yup from 'yup';
 import {toast} from 'react-toastify';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
@@ -24,8 +23,9 @@ import MenuItem from '@mui/material/MenuItem';
 import {IProductOption} from '@/app/modules/product/core/model/productOption.ts';
 import CloseIcon from '@mui/icons-material/Close';
 import Tab from '@mui/material/Tab';
-import ProductTab from '@/app/modules/product/pages/components/ProductTab.tsx';
+import ProductTab from '@/app/modules/product/core/components/ProductTab.tsx';
 import {TabList} from '@/app/modules/product/core/styled';
+import {validationSchemaProduct} from '@/app/modules/product/core/content/product.ts';
 
 type Props = {
   open: boolean,
@@ -36,59 +36,6 @@ type Props = {
   productsBrand: IProductOption[],
   onChange: () => void,
 }
-
-const validationSchema = yup.object({
-  itemCode: yup
-    .string(),
-  name: yup
-    .string()
-    .min(5, 'نام محصول باید حداقل 5 کاراکتر باشد')
-    .required('وارد کردن نام محصول الزامی است'),
-  fk_PBrand: yup
-    .number()
-    .required('انتخاب کردن مشخصه محصول برند الزامی است'),
-  fk_PType: yup
-    .number()
-    .required('انتخاب کردن مشخصه محصول برند الزامی است'),
-  fk_Temp: yup
-    .number(),
-  barcode: yup
-    .string()
-    .required('وارد کردن بارکد الزامی است'),
-  discart: yup
-    .number()
-    .nullable()
-    .required('مشخص کردن تخفیف الزامی است'),
-  realCost: yup
-    .number()
-    .required('مشخص کردن قیمت الزامی است'),
-  description: yup
-    .string()
-    .min(5, 'توضیحات باید حداقل 5 کاراکتر باشد')
-    .required('وارد کردن توضیحات الزامی است'),
-  item1: yup
-    .string(),
-  item2: yup
-    .string(),
-  item3: yup
-    .string(),
-  item4: yup
-    .string(),
-  item5: yup
-    .string(),
-  item6: yup
-    .string(),
-  item7: yup
-    .string(),
-  item8: yup
-    .string(),
-  item9: yup
-    .string(),
-  item10: yup
-    .string(),
-  state: yup
-    .boolean()
-});
 const DialogProduct: FC<Props> = ({open, setOpenDialog, mode, selectedItem, productsType, productsBrand, onChange}) => {
   const [indexTab, setIndexTab] = useState(0);
   
@@ -99,7 +46,7 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, mode, selectedItem, prod
   // ------------------------- method --------------------------------
   const formik = useFormik({
     initialValues: {...selectedItem},
-    validationSchema: validationSchema,
+    validationSchema: validationSchemaProduct,
     onSubmit: (values) => {
       if (mode === 'Insert') {
         createProduct({...values} as IProduct, {

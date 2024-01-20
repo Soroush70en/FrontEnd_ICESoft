@@ -14,7 +14,6 @@ import {useMutation} from '@tanstack/react-query';
 import CloseIcon from '@mui/icons-material/Close';
 import {apis} from '@/app/modules/access-points/core/service';
 import {useFormik} from 'formik';
-import * as yup from 'yup';
 import {toast} from 'react-toastify';
 import {IAP} from '@/app/modules/access-points/core/model';
 import FormControl from '@mui/material/FormControl';
@@ -22,6 +21,7 @@ import InputLabel from '@mui/material/InputLabel';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import {IShops} from '@/app/modules/brands/core/model/shop.ts';
+import {validationSchema} from '@/app/modules/access-points/core/content';
 
 type Props = {
   open: boolean,
@@ -32,28 +32,6 @@ type Props = {
   onChange: () => void,
 }
 
-const validationSchema = yup.object({
-  itemCode: yup
-    .string(),
-  name: yup
-    .string()
-    .min(5, 'نام باید حداقل 5 کاراکتر باشد')
-    .required('وارد کردن نام الزامی است'),
-  fk_Shop: yup
-    .number(),
-  ip: yup
-    .string()
-    .required('وارد کردن آی پی الزامی است'),
-  port: yup
-    .number()
-    .required('وارد کردن پورت الزامی است'),
-  description: yup
-    .string()
-    .min(5, 'توضیحات باید حداقل 5 کاراکتر باشد')
-    .required('وارد کردن توضیحات الزامی است'),
-  state: yup
-    .boolean()
-});
 const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, onChange}) => {
   
   // ------------------------- mutation --------------------------------

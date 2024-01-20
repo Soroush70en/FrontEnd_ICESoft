@@ -57,12 +57,13 @@ const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props
   const selectField = () => {
     return (
       <FormControl fullWidth>
-        <InputLabel sx={{top: '-3px'}}>{dataField.title}</InputLabel>
+        <InputLabel>{dataField.title}</InputLabel>
         <Select
           label={dataField.title}
           value={selectValue}
           size={'small'}
           onChange={(e) => onChangeData(FieldType.SElECT, (e.target as HTMLInputElement).value)}
+        
         >
           {dataField?.data?.map((item: any, index: number) => (
             <MenuItem

@@ -27,9 +27,10 @@ import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
 
 // module
-import DialogProduct from '@/app/modules/product/pages/components/DialogProduct.tsx';
+import DialogProduct from '@/app/modules/product/core/components/DialogProduct.tsx';
 import {initProduct, ProductTableHeader} from '@/app/modules/product/core/content/product.ts';
 import useProductApiHook from '@/app/modules/product/core/hook/useProductApiHook.ts';
+import {getRowPerItem} from '@/core/helper';
 
 const Product = () => {
   
@@ -68,8 +69,10 @@ const Product = () => {
           <CardContent>
             <TableList headerCells={ProductTableHeader}>
               {products ? (
-                products?.map((item) => (
+                products?.map((item, index) => (
                   <TableRow key={item.pkId}>
+                    <TableCell
+                      align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
                     <TableCell align="center">{item.name}</TableCell>
                     <TableCell align="center">{item.barcode}</TableCell>

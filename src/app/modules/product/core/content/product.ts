@@ -1,5 +1,58 @@
 import {IHeaderCell} from '@/core/components/table-list/model.ts';
+import * as yup from 'yup';
 
+export const validationSchemaProduct = yup.object({
+  itemCode: yup
+    .string(),
+  name: yup
+    .string()
+    .min(5, 'نام محصول باید حداقل 5 کاراکتر باشد')
+    .required('وارد کردن نام محصول الزامی است'),
+  fk_PBrand: yup
+    .number()
+    .required('انتخاب کردن مشخصه محصول برند الزامی است'),
+  fk_PType: yup
+    .number()
+    .required('انتخاب کردن مشخصه محصول برند الزامی است'),
+  fk_Temp: yup
+    .number(),
+  barcode: yup
+    .string()
+    .required('وارد کردن بارکد الزامی است'),
+  discart: yup
+    .number()
+    .nullable()
+    .required('مشخص کردن تخفیف الزامی است'),
+  realCost: yup
+    .number()
+    .required('مشخص کردن قیمت الزامی است'),
+  description: yup
+    .string()
+    .min(5, 'توضیحات باید حداقل 5 کاراکتر باشد')
+    .required('وارد کردن توضیحات الزامی است'),
+  item1: yup
+    .string(),
+  item2: yup
+    .string(),
+  item3: yup
+    .string(),
+  item4: yup
+    .string(),
+  item5: yup
+    .string(),
+  item6: yup
+    .string(),
+  item7: yup
+    .string(),
+  item8: yup
+    .string(),
+  item9: yup
+    .string(),
+  item10: yup
+    .string(),
+  state: yup
+    .boolean()
+});
 export const ProductTableHeader: IHeaderCell[] = [
   {
     id: 'row',

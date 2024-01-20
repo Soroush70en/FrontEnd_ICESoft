@@ -15,8 +15,8 @@ import {apis} from '@/app/modules/product/core/service';
 import {IProductOption} from '@/app/modules/product/core/model/productOption.ts';
 import {useMutation} from '@tanstack/react-query';
 import {useFormik} from 'formik';
-import * as yup from 'yup';
 import {toast} from 'react-toastify';
+import {validationSchemaProductOption} from '@/app/modules/product/core/content/productOption.ts';
 
 type Props = {
   open: boolean,
@@ -26,21 +26,6 @@ type Props = {
   selectedItem: IProductOption,
   onChange: () => void,
 }
-
-const validationSchema = yup.object({
-  itemCode: yup
-    .string(),
-  title: yup
-    .string()
-    .min(5, 'عنوان باید حداقل 5 کاراکتر باشد')
-    .required('وارد کردن عنوان الزامی است'),
-  description: yup
-    .string()
-    .min(5, 'توضیحات باید حداقل 5 کاراکتر باشد')
-    .required('وارد کردن توضیحات الزامی است'),
-  state: yup
-    .boolean()
-});
 const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, selectedItem, onChange}) => {
   
   // ------------------------- mutation --------------------------------
@@ -50,7 +35,7 @@ const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, se
   // ------------------------- method --------------------------------
   const formik = useFormik({
     initialValues: {...selectedItem},
-    validationSchema: validationSchema,
+    validationSchema: validationSchemaProductOption,
     onSubmit: (values) => {
       if (mode === 'Insert') {
         createProductOption({...values} as IProductOption, {

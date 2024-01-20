@@ -49,7 +49,7 @@ const SidebarMenu = () => {
                   to="/products/brand"
                   startIcon={<BrandingWatermarkIcon/>}
                 >
-                  محصولات برند
+                  برند محصول
                 </Button>
               </ListItem>
               <ListItem>
@@ -60,7 +60,7 @@ const SidebarMenu = () => {
                   to="/products/type"
                   startIcon={<BrandingWatermarkIcon/>}
                 >
-                  نوع محصولات
+                  نوع محصول
                 </Button>
               </ListItem>
               <ListItem>

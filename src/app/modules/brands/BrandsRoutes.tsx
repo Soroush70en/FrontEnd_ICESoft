@@ -1,6 +1,6 @@
 import {Route, Routes} from 'react-router-dom';
 import Brands from '@/app/modules/brands/pages';
-import Shops from '@/app/modules/brands/pages/shops';
+import Shops from '@/app/modules/brands/pages/Shops.tsx';
 
 const BrandsRoutes = () => {
   return (

@@ -1,8 +1,6 @@
+// material
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
-import AddIcon from '@mui/icons-material/Add';
-import DownloadIcon from '@mui/icons-material/Download';
-import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -16,46 +14,49 @@ import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import Typography from '@mui/material/Typography';
 import DialogActions from '@mui/material/DialogActions';
+// icons
+import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
-import {initShop, ShopTableHeader} from '@/app/modules/brands/core/content/shop.ts';
-import TableRowsLoader from '@/core/components/table-skeleton';
+
+// in modules
+import DialogProductOption from '@/app/modules/product/core/components/DialogProductOption.tsx';
 import TableList from '@/core/components/table-list';
-import DialogShop from '@/app/modules/brands/pages/shops/components/DialogShop.tsx';
+import {initProductOption, ProductOptionTableHeader} from '@/app/modules/product/core/content/productOption.ts';
+import TableRowsLoader from '@/core/components/table-skeleton';
 import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
-import useShopApiHook from '@/app/modules/brands/core/hook/useShopApiHook.ts';
-import {VisuallyHiddenInput} from '@/core/styled';
+import useProductOptionApiHook from '@/app/modules/product/core/hook/useProductOptionApiHook.ts';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {ChangeEvent} from 'react';
 import {getRowPerItem} from '@/core/helper';
 
-const Shops = () => {
+const ProductType = () => {
+  
   // ------------------------- useHook --------------------------------
   const {
-    shops,
-    pageCount,
-    paginationModel,
-    setPaginationModel,
     openDialog,
-    setOpenDialog,
+    deleteDialog,
     mode,
+    pageCount,
+    productsOption,
     payload,
     setPayload,
-    selectedItem,
     dataFilter,
+    paginationModel,
+    setPaginationModel,
+    setOpenDialog,
+    selectedItem,
     setDeleteDialog,
-    deleteDialog,
-    brands,
-    addShop,
-    getShops,
-    updateShop,
+    addProductOption,
+    getProductsOption,
+    updateProductOption,
     deleteItem,
     showDialogDelete,
-    onSubmit,
-    downloadExcelTemplate,
-    changeFile
-  } = useShopApiHook();
+    onSubmit
+    // downloadExcelTemplate,
+    // changeFile
+  } = useProductOptionApiHook('productType');
   
   // ------------------------- method --------------------------------
   const onChangeFilter = (value: string, label: string) => {
@@ -63,11 +64,11 @@ const Shops = () => {
     (params as any)[label] = value;
     setPayload({...params});
   };
+  
   const onchangePagination = (_event: ChangeEvent<unknown>, newPage: number) => {
     setPaginationModel((perItem) => ({...perItem, page: newPage}));
     setPayload((perItem) => ({...perItem, page: newPage}));
   };
-  
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
@@ -75,36 +76,34 @@ const Shops = () => {
         <Card>
           <Stack padding={2}>
             <Box width={'100%'} display={'flex'} justifyContent={'flex-end'} gap={'1rem'}>
-              <Button variant="contained" startIcon={<AddIcon/>} onClick={addShop}>
-                افزودن شعبه جدید
+              <Button variant="contained" startIcon={<AddIcon/>} onClick={addProductOption}>
+                افزودن نوع جدید محصول
               </Button>
-              <Button variant="contained" color={'success'} startIcon={<DownloadIcon/>} onClick={downloadExcelTemplate}>
-                دانلود تمپلیت اکسل
-              </Button>
+              {/* <Button variant="contained" color={'success'} startIcon={<DownloadIcon/>} onClick={downloadExcelTemplate}>*/}
+              {/*  دانلود تمپلیت اکسل*/}
+              {/* </Button>*/}
             </Box>
-            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getShops}/>
+            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getProductsOption}/>
           </Stack>
           <CardContent>
-            <TableList headerCells={ShopTableHeader}>
-              {shops ? (
-                shops?.map((item, index) => (
-                  <TableRow key={item.itemCode}>
+            <TableList headerCells={ProductOptionTableHeader}>
+              {productsOption ? (
+                productsOption?.map((item, index) => (
+                  <TableRow key={item.pkId}>
                     <TableCell
                       align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
-                    <TableCell align="center">{item.name}</TableCell>
-                    <TableCell align="center">{item.manager}</TableCell>
-                    <TableCell align="center">{item.address}</TableCell>
-                    <TableCell align="center">{item.phone}</TableCell>
+                    <TableCell align="center">{item.title}</TableCell>
                     <TableCell align="center">{item.description}</TableCell>
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
+                    <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
-                      <Tooltip arrow title="ویرایش شعبه">
-                        <IconButton color="warning" onClick={() => updateShop(item)}>
+                      <Tooltip arrow title="ویرایش نوع محصول">
+                        <IconButton color="warning" onClick={() => updateProductOption(item)}>
                           <EditIcon/>
                         </IconButton>
                       </Tooltip>
-                      <Tooltip arrow title="حذف شعبه">
+                      <Tooltip arrow title="حذف نوع محصول">
                         <IconButton color="error" onClick={() => showDialogDelete(item)}>
                           <DeleteIcon/>
                         </IconButton>
@@ -116,24 +115,20 @@ const Shops = () => {
                 <TableRowsLoader rowsNum={10} column={4}/>
               )}
             </TableList>
-            {shops.length > 0 &&
+            {productsOption.length > 0 &&
               <Box position={'relative'}>
                 <CustomPagination pageCount={pageCount} pagination={paginationModel}
                   onChangePage={onchangePagination}/>
-                <Box position={'absolute'} right={'1rem'} top={'50%'} sx={{transform: 'translateY(-50%)'}}>
-                  <Button component="label" variant="contained" color={'error'} startIcon={<CloudUploadIcon/>}>
-                    آپلود فایل اکسل
-                    <VisuallyHiddenInput type="file" onChange={changeFile}/>
-                  </Button>
-                </Box>
-              </Box>
-            }
+              </Box>}
           </CardContent>
         </Card>
       </Box>
-      <DialogShop open={openDialog} setOpenDialog={setOpenDialog} mode={mode}
-        selectedItem={mode === 'Insert' ? initShop : selectedItem}
-        brands={brands}
+      <DialogProductOption
+        open={openDialog}
+        setOpenDialog={setOpenDialog}
+        mode={mode}
+        pageName={'productType'}
+        selectedItem={mode === 'Insert' ? initProductOption : selectedItem}
         onChange={onSubmit}
       />
       
@@ -143,10 +138,10 @@ const Shops = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند${selectedItem.name}`}</DialogTitle>
+        <DialogTitle>{` حذف برند محصول${selectedItem.title}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
-            آیا از حذف این شعبه اطمینان دارید؟
+            آیا از حذف این نوع محصول اطمینان دارید؟
           </Typography>
         </DialogContent>
         <DialogActions>
@@ -160,4 +155,4 @@ const Shops = () => {
   );
 };
 
-export default Shops;
+export default ProductType;

@@ -1,6 +1,8 @@
-// material
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
+import AddIcon from '@mui/icons-material/Add';
+import DownloadIcon from '@mui/icons-material/Download';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -14,49 +16,46 @@ import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import Typography from '@mui/material/Typography';
 import DialogActions from '@mui/material/DialogActions';
-// icons
-import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
-
-// in modules
-import DialogProductOption from '@/app/modules/product/core/component/DialogProductOption.tsx';
-import TableList from '@/core/components/table-list';
-import {initProductOption, ProductOptionTableHeader} from '@/app/modules/product/core/content/productOption.ts';
+import {initShop, ShopTableHeader} from '@/app/modules/brands/core/content/shop.ts';
 import TableRowsLoader from '@/core/components/table-skeleton';
+import TableList from '@/core/components/table-list';
+import DialogShop from '@/app/modules/brands/core/components/DialogShop.tsx';
 import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
-import useProductOptionApiHook from '@/app/modules/product/core/hook/useProductOptionApiHook.ts';
+import useShopApiHook from '@/app/modules/brands/core/hook/useShopApiHook.ts';
+import {VisuallyHiddenInput} from '@/core/styled';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {ChangeEvent} from 'react';
 import {getRowPerItem} from '@/core/helper';
 
-const ProductBrand = () => {
-  
+const Shops = () => {
   // ------------------------- useHook --------------------------------
   const {
-    openDialog,
-    deleteDialog,
-    mode,
+    shops,
     pageCount,
-    productsOption,
     paginationModel,
+    setPaginationModel,
+    openDialog,
+    setOpenDialog,
+    mode,
     payload,
     setPayload,
-    dataFilter,
-    setPaginationModel,
-    setOpenDialog,
     selectedItem,
+    dataFilter,
     setDeleteDialog,
-    addProductOption,
-    getProductsOption,
-    updateProductOption,
+    deleteDialog,
+    brands,
+    addShop,
+    getShops,
+    updateShop,
     deleteItem,
     showDialogDelete,
-    onSubmit
-    // downloadExcelTemplate,
-    // changeFile
-  } = useProductOptionApiHook('productBrand');
+    onSubmit,
+    downloadExcelTemplate,
+    changeFile
+  } = useShopApiHook();
   
   // ------------------------- method --------------------------------
   const onChangeFilter = (value: string, label: string) => {
@@ -68,6 +67,7 @@ const ProductBrand = () => {
     setPaginationModel((perItem) => ({...perItem, page: newPage}));
     setPayload((perItem) => ({...perItem, page: newPage}));
   };
+  
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
@@ -75,34 +75,36 @@ const ProductBrand = () => {
         <Card>
           <Stack padding={2}>
             <Box width={'100%'} display={'flex'} justifyContent={'flex-end'} gap={'1rem'}>
-              <Button variant="contained" startIcon={<AddIcon/>} onClick={addProductOption}>
-                افزودن برند جدید محصول
+              <Button variant="contained" startIcon={<AddIcon/>} onClick={addShop}>
+                افزودن شعبه جدید
               </Button>
-              {/* <Button variant="contained" color={'success'} startIcon={<DownloadIcon/>} onClick={downloadExcelTemplate}>*/}
-              {/*  دانلود تمپلیت اکسل*/}
-              {/* </Button>*/}
+              <Button variant="contained" color={'success'} startIcon={<DownloadIcon/>} onClick={downloadExcelTemplate}>
+                دانلود تمپلیت اکسل
+              </Button>
             </Box>
-            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getProductsOption}/>
+            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getShops}/>
           </Stack>
           <CardContent>
-            <TableList headerCells={ProductOptionTableHeader}>
-              {productsOption ? (
-                productsOption?.map((item, index) => (
-                  <TableRow key={item.pkId}>
+            <TableList headerCells={ShopTableHeader}>
+              {shops ? (
+                shops?.map((item, index) => (
+                  <TableRow key={item.itemCode}>
                     <TableCell
                       align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
-                    <TableCell align="center">{item.title}</TableCell>
+                    <TableCell align="center">{item.name}</TableCell>
+                    <TableCell align="center">{item.manager}</TableCell>
+                    <TableCell align="center">{item.address}</TableCell>
+                    <TableCell align="center">{item.phone}</TableCell>
                     <TableCell align="center">{item.description}</TableCell>
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
-                    <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
-                      <Tooltip arrow title="ویرایش برند محصول">
-                        <IconButton color="warning" onClick={() => updateProductOption(item)}>
+                      <Tooltip arrow title="ویرایش شعبه">
+                        <IconButton color="warning" onClick={() => updateShop(item)}>
                           <EditIcon/>
                         </IconButton>
                       </Tooltip>
-                      <Tooltip arrow title="حذف برند محصول">
+                      <Tooltip arrow title="حذف شعبه">
                         <IconButton color="error" onClick={() => showDialogDelete(item)}>
                           <DeleteIcon/>
                         </IconButton>
@@ -114,26 +116,24 @@ const ProductBrand = () => {
                 <TableRowsLoader rowsNum={10} column={4}/>
               )}
             </TableList>
-            {productsOption.length > 0 &&
+            {shops.length > 0 &&
               <Box position={'relative'}>
                 <CustomPagination pageCount={pageCount} pagination={paginationModel}
                   onChangePage={onchangePagination}/>
-                {/* <Box position={'absolute'} right={'1rem'} top={'50%'} sx={{transform: 'translateY(-50%)'}}>*/}
-                {/*  <Button component="label" variant="contained" color={'error'} startIcon={<CloudUploadIcon/>}>*/}
-                {/*    آپلود فایل اکسل*/}
-                {/*    <VisuallyHiddenInput type="file" onChange={changeFile}/>*/}
-                {/*  </Button>*/}
-                {/* </Box>*/}
-              </Box>}
+                <Box position={'absolute'} right={'1rem'} top={'50%'} sx={{transform: 'translateY(-50%)'}}>
+                  <Button component="label" variant="contained" color={'error'} startIcon={<CloudUploadIcon/>}>
+                    آپلود فایل اکسل
+                    <VisuallyHiddenInput type="file" onChange={changeFile}/>
+                  </Button>
+                </Box>
+              </Box>
+            }
           </CardContent>
         </Card>
       </Box>
-      <DialogProductOption
-        open={openDialog}
-        setOpenDialog={setOpenDialog}
-        mode={mode}
-        pageName={'productBrand'}
-        selectedItem={mode === 'Insert' ? initProductOption : selectedItem}
+      <DialogShop open={openDialog} setOpenDialog={setOpenDialog} mode={mode}
+        selectedItem={mode === 'Insert' ? initShop : selectedItem}
+        brands={brands}
         onChange={onSubmit}
       />
       
@@ -143,10 +143,10 @@ const ProductBrand = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند محصول${selectedItem.title}`}</DialogTitle>
+        <DialogTitle>{` حذف برند${selectedItem.name}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
-            آیا از حذف این برند محصول اطمینان دارید؟
+            آیا از حذف این شعبه اطمینان دارید؟
           </Typography>
         </DialogContent>
         <DialogActions>
@@ -160,4 +160,4 @@ const ProductBrand = () => {
   );
 };
 
-export default ProductBrand;
+export default Shops;

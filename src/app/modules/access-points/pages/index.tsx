@@ -27,7 +27,7 @@ import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
 
 // module
-import DialogAP from '@/app/modules/access-points/pages/components/DialogAP.tsx';
+import DialogAP from '@/app/modules/access-points/core/components/DialogAP.tsx';
 import {ApTableHeader, initAp} from '@/app/modules/access-points/core/content';
 import useAccessPointsApiHook from '@/app/modules/access-points/core/hook/useAccessPointsApiHook.ts';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
@@ -79,7 +79,7 @@ const AccessPoints = () => {
           <Stack padding={2}>
             <Box width={'100%'} display={'flex'} justifyContent={'flex-end'} gap={'1rem'}>
               <Button variant="contained" startIcon={<AddIcon/>} onClick={addAp}>
-                افزودن برند جدید
+                افزودن نقطه دسترسی جدید
               </Button>
             </Box>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getAps}/>
@@ -99,12 +99,12 @@ const AccessPoints = () => {
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
                     <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
-                      <Tooltip arrow title="ویرایش برند">
+                      <Tooltip arrow title="ویرایش نقطه دسترسی">
                         <IconButton color="warning" onClick={() => updateAp(item)}>
                           <EditIcon/>
                         </IconButton>
                       </Tooltip>
-                      <Tooltip arrow title="حذف برند">
+                      <Tooltip arrow title="حذف نقطه دسترسی">
                         <IconButton color="error" onClick={() => showDialogDelete(item)}>
                           <DeleteIcon/>
                         </IconButton>
@@ -136,10 +136,10 @@ const AccessPoints = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند${selectedItem.name}`}</DialogTitle>
+        <DialogTitle>{` حذف نقطه دسترسی${selectedItem.name}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
-            آیا از حذف این برند اطمینان دارید؟
+            آیا از حذف این نقطه دسترسی اطمینان دارید؟
           </Typography>
         </DialogContent>
         <DialogActions>

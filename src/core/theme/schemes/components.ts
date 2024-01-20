@@ -27,6 +27,26 @@ export const components: Components = {
       }
     }
   },
+  MuiFormControl: {
+    styleOverrides: {
+      root: {
+        '& .MuiInputLabel-root': {
+          top: '-3px',
+          '&.Mui-focused': {
+            top: '0'
+          }
+        },
+        '&.MuiTextField-root': {
+          '& .MuiInputLabel-root': {
+            top: '4px',
+            '&.Mui-focused': {
+              top: '0'
+            }
+          }
+        }
+      }
+    }
+  },
   MuiDialog: {
     styleOverrides: {
       paper: {
