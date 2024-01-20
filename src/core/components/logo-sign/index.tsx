@@ -5,10 +5,10 @@ const Logo = () => {
   
   return (
     <TooltipWrapper
-      title="Tokyo Free Black React Typescript Admin Dashboard"
+      title="saya bartar"
       arrow
     >
-      <LogoWrapper to="/overview">
+      <LogoWrapper to="/brands">
         <LogoBadge
           overlap="circular"
           color="success"
@@ -23,6 +23,6 @@ const Logo = () => {
       </LogoWrapper>
     </TooltipWrapper>
   );
-}
+};
 
 export default Logo;
