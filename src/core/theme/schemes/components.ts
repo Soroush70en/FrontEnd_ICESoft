@@ -16,32 +16,23 @@ export const components: Components = {
   MuiTextField: {
     styleOverrides: {
       root: {
-        width: '100%'
+        width: '100%',
+        '& .MuiInputBase-root': {
+          height: '46px'
+        }
       }
     }
   },
-  MuiInputBase: {
-    styleOverrides: {
-      sizeSmall: {
-        height: '46px'
-      }
-    }
-  },
-  MuiFormControl: {
+  MuiFormLabel: {
     styleOverrides: {
       root: {
-        '& .MuiInputLabel-root': {
+        '&.MuiInputLabel-root': {
           top: '-3px',
           '&.Mui-focused': {
             top: '0'
-          }
-        },
-        '&.MuiTextField-root': {
-          '& .MuiInputLabel-root': {
-            top: '4px',
-            '&.Mui-focused': {
-              top: '0'
-            }
+          },
+          '&.MuiInputLabel-shrink': {
+            top: '0'
           }
         }
       }
@@ -134,6 +125,9 @@ export const components: Components = {
   },
   MuiSelect: {
     styleOverrides: {
+      root: {
+        height: '46px'
+      },
       iconOutlined: {
         color: colors.alpha.black[50]
       },

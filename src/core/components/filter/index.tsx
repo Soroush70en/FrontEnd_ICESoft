@@ -47,7 +47,6 @@ const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props
         label={dataField.title}
         color="secondary"
         variant="outlined"
-        size={'small'}
         value={inputValue}
         onInput={(e) => onChangeData(FieldType.INPUT, (e.target as HTMLInputElement).value)}
       />
@@ -61,7 +60,6 @@ const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props
         <Select
           label={dataField.title}
           value={selectValue}
-          size={'small'}
           onChange={(e) => onChangeData(FieldType.SElECT, (e.target as HTMLInputElement).value)}
         
         >
