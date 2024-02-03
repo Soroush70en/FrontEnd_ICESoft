@@ -1,19 +1,26 @@
-import {Outlet} from 'react-router-dom'
+import {MainContent} from '@/app/modules/errors/pages/error404/styled.ts';
+import Container from '@mui/material/Container';
+import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import {Outlet} from 'react-router-dom';
+
 const ErrorsLayout = () => {
-
+  
   return (
-    <div className='d-flex flex-column flex-root'>
-      <div className='d-flex flex-column flex-center flex-column-fluid'>
-        <div className='d-flex flex-column flex-center text-center p-10'>
-          <div className='card card-flush  w-lg-650px py-5'>
-            <div className='card-body py-15 py-lg-20'>
-              <Outlet />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
+    <MainContent>
+      <Container maxWidth="md">
+        <Stack textAlign="center" gap={5}>
+          <Outlet/>
+          <Box>
+            <Button href="/" variant="outlined">
+              بازگشت به صفحه اصلی
+            </Button>
+          </Box>
+        </Stack>
+      </Container>
+    </MainContent>
+  );
+};
 
-export {ErrorsLayout}
+export {ErrorsLayout};

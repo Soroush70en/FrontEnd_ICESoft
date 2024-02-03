@@ -5,12 +5,13 @@
  * components (e.g: `src/app/modules/Auth/pages/AuthPage`, `src/app/BasePage`).
  */
 
-import {FC} from 'react'
-import {Routes, Route, BrowserRouter, Navigate} from 'react-router-dom'
-import {PrivateRoutes} from './PrivateRoutes'
-import {ErrorsPage} from '../modules/errors/ErrorsPage'
+import {FC} from 'react';
+import {Routes, Route, BrowserRouter, Navigate} from 'react-router-dom';
+import {PrivateRoutes} from './PrivateRoutes';
+import ErrorsRoutes from '../modules/errors/ErrorsRoutes.tsx';
 // import {Logout, AuthPage, useAuth} from '../modules/auth'
-import App from '../App.tsx'
+import App from '../App.tsx';
+import AuthRoutes from '@/app/modules/auth/AuthRoutes.tsx';
 // import AuthRoutes from "@/app/modules/auth/AuthRoutes.tsx";
 
 /**
@@ -25,23 +26,15 @@ const AppRoutes: FC = () => {
     <BrowserRouter>
       <Routes>
         <Route element={<App/>}>
-          <Route path='error/*' element={<ErrorsPage/>}/>
-          {/* <Route path='logout' element={<Logout />} />*/}
-          {/* {currentUser ? (*/}
-          {/*  <>*/}
-          <Route path='/*' element={<PrivateRoutes/>}/>
-          <Route index element={<Navigate to='/brands'/>}/>
-          {/*  </>*/}
-          {/* ) : (*/}
-          {/*  <>*/}
-          {/*    <Route path='auth/*' element={<AuthRoutes />} />*/}
-          {/* <Route path='*' element={<Navigate to='/auth/login' />} />*/}
-          {/*  </>*/}
-          {/* )}*/}
+          <Route path="error/*" element={<ErrorsRoutes/>}/>
+          <Route path="/*" element={<PrivateRoutes/>}/>
+          <Route index element={<Navigate to="/brands"/>}/>
+          <Route path="auth/*" element={<AuthRoutes/>}/>
+          {/* <Route path="*" element={<Navigate to="/auth/login"/>}/>*/}
         </Route>
       </Routes>
     </BrowserRouter>
-  )
-}
+  );
+};
 
-export {AppRoutes}
+export {AppRoutes};
