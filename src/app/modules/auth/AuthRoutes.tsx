@@ -5,7 +5,7 @@ const AuthRoutes = () => {
   return (
     <Routes>
       <Route>
-        <Route path="/error" element={<Login/>}></Route>
+        <Route path="/login" element={<Login/>}></Route>
       </Route>
     </Routes>
   );
