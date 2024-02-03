@@ -127,3 +127,13 @@ export const VisuallyHiddenInput = styled('input')({
   whiteSpace: 'nowrap',
   width: 1
 });
+
+export const MainContent = styled(Box)({
+  height: '100vh',
+  display: 'flex',
+  flex: 1,
+  overflow: 'auto',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center'
+});

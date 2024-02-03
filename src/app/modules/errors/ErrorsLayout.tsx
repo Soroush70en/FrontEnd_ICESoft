@@ -1,4 +1,4 @@
-import {MainContent} from '@/app/modules/errors/pages/error404/styled.ts';
+import {MainContent} from '@/core/styled';
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import Box from '@mui/material/Box';
