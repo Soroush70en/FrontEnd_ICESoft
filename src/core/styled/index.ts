@@ -3,6 +3,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Pagination from '@mui/material/Pagination';
+import Stack from '@mui/material/Stack';
 
 
 export const FooterContainer = styled(Box)(({theme}) => ({
@@ -128,12 +129,10 @@ export const VisuallyHiddenInput = styled('input')({
   width: 1
 });
 
-export const MainContent = styled(Box)({
+export const MainContent = styled(Stack)({
   height: '100vh',
-  display: 'flex',
   flex: 1,
   overflow: 'auto',
-  flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center'
 });
