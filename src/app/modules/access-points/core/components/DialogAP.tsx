@@ -20,7 +20,7 @@ import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
-import {IShops} from '@/app/modules/brands/core/model/shop.ts';
+import {IShop} from '@/app/modules/brands/core/model/shop.ts';
 import {validationSchema} from '@/app/modules/access-points/core/content';
 
 type Props = {
@@ -28,7 +28,7 @@ type Props = {
   setOpenDialog: Dispatch<SetStateAction<boolean>>,
   mode: 'Insert' | 'Update',
   selectedItem: IAP,
-  shops: IShops[],
+  shops: IShop[],
   onChange: () => void,
 }
 

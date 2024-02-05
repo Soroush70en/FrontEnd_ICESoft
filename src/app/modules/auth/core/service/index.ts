@@ -1,5 +1,5 @@
 import apiService from '@/core/services';
-import {IGetShops, IShops} from '@/app/modules/brands/core/model/shop.ts';
+import {IGetShops, IShop} from '@/app/modules/brands/core/model/shop.ts';
 
 // brands api url
 const BRAND_PREFIX = 'Brand/';
@@ -15,10 +15,10 @@ export const apis = {
       return apiService.post(BRAND_PREFIX + GET_SHOPS, data);
     },
     
-    create: (payload: IShops) => {
+    create: (payload: IShop) => {
       return apiService.post(BRAND_PREFIX + INSERT_SHOP, [payload]);
     },
-    edit: (payload: IShops) => {
+    edit: (payload: IShop) => {
       return apiService.put(BRAND_PREFIX + UPDATE_SHOP, payload);
     }
   }

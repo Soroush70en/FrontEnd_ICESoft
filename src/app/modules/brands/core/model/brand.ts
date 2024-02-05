@@ -6,7 +6,7 @@ export interface IGetBrands {
   perPage: number
 }
 
-export interface IBrands {
+export interface IBrand {
   pkId?: number,
   itemCode?: string,
   title: string,

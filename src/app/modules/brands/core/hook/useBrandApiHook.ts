@@ -1,5 +1,5 @@
 import {ChangeEvent, useContext, useEffect, useState} from 'react';
-import {IBrandPayload, IBrands} from '@/app/modules/brands/core/model/brand.ts';
+import {IBrandPayload, IBrand} from '@/app/modules/brands/core/model/brand.ts';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
@@ -14,14 +14,14 @@ const useBrandApiHook = () => {
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
-  const [selectedItem, setSelectedItem] = useState<IBrands>(initBrand);
+  const [selectedItem, setSelectedItem] = useState<IBrand>(initBrand);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
     page: 1,
     perPage: 10,
     total: 0
   });
   const [pageCount, setPageCount] = useState<number>(1);
-  const [brands, setBrands] = useState<IBrands[] | []>([]);
+  const [brands, setBrands] = useState<IBrand[] | []>([]);
   const [payload, setPayload] = useState<IBrandPayload>({
     ...initBrandPayload,
     page: paginationModel.page,
@@ -54,7 +54,7 @@ const useBrandApiHook = () => {
     setOpenDialog(true);
   };
   
-  const updateBrand = (item: IBrands) => {
+  const updateBrand = (item: IBrand) => {
     setMode('Update');
     setSelectedItem({
       pkId: item.pkId,
@@ -70,7 +70,7 @@ const useBrandApiHook = () => {
     getBrands();
   };
   
-  const showDialogDelete = (item: IBrands) => {
+  const showDialogDelete = (item: IBrand) => {
     setDeleteDialog(true);
     setSelectedItem(item);
   };

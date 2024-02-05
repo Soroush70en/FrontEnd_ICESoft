@@ -6,7 +6,7 @@ import {apis} from '@/app/modules/access-points/core/service';
 import {toast} from 'react-toastify';
 import {initAp, initApPayload} from '@/app/modules/access-points/core/content';
 import {apis as apisShop} from '@/app/modules/brands/core/service';
-import {IShops} from '@/app/modules/brands/core/model/shop.ts';
+import {IShop} from '@/app/modules/brands/core/model/shop.ts';
 import {IAP, IApPayload} from '@/app/modules/access-points/core/model';
 import DataFilterFile from '@/core/content/filterData.json';
 
@@ -24,7 +24,7 @@ const useAccessPointsApiHook = () => {
   });
   const [pageCount, setPageCount] = useState<number>(1);
   const [aps, setAps] = useState<IAP[] | []>([]);
-  const [shops, setShops] = useState<IShops[] | []>([]);
+  const [shops, setShops] = useState<IShop[] | []>([]);
   const [payload, setPayload] = useState<IApPayload>({
     ...initApPayload,
     page: paginationModel.page,

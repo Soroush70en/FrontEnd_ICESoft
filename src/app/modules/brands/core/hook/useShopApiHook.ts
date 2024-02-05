@@ -1,29 +1,29 @@
 import {ChangeEvent, useContext, useEffect, useState} from 'react';
-import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
+import {IBrand} from '@/app/modules/brands/core/model/brand.ts';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
 import {apis as apisShop, apis as apisBrand} from '@/app/modules/brands/core/service';
 import {toast} from 'react-toastify';
-import {IShopPayload, IShops} from '@/app/modules/brands/core/model/shop.ts';
+import {IShopPayload, IShop} from '@/app/modules/brands/core/model/shop.ts';
 import {initShop, initShopPayload} from '@/app/modules/brands/core/content/shop.ts';
 import DataFilterFile from '@/core/content/filterData.json';
 
 const useShopApiHook = () => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
-  const [brands, setBrands] = useState<IBrands[] | []>([]);
+  const [brands, setBrands] = useState<IBrand[] | []>([]);
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
-  const [selectedItem, setSelectedItem] = useState<IShops>(initShop);
+  const [selectedItem, setSelectedItem] = useState<IShop>(initShop);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
     page: 1,
     perPage: 10,
     total: 0
   });
   const [pageCount, setPageCount] = useState<number>(1);
-  const [shops, setShops] = useState<IShops[] | []>([]);
+  const [shops, setShops] = useState<IShop[] | []>([]);
   const [payload, setPayload] = useState<IShopPayload>({
     ...initShopPayload,
     page: paginationModel.page,
@@ -74,7 +74,7 @@ const useShopApiHook = () => {
     setOpenDialog(true);
   };
   
-  const updateShop = (item: IShops) => {
+  const updateShop = (item: IShop) => {
     setMode('Update');
     setSelectedItem({...item});
     setOpenDialog(true);
@@ -85,7 +85,7 @@ const useShopApiHook = () => {
     getShops();
   };
   
-  const showDialogDelete = (item: IShops) => {
+  const showDialogDelete = (item: IShop) => {
     setDeleteDialog(true);
     setSelectedItem(item);
   };

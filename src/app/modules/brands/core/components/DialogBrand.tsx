@@ -11,7 +11,7 @@ import {Dispatch, FC, SetStateAction, useEffect} from 'react';
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/brands/core/service';
 import {useFormik} from 'formik';
-import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
+import {IBrand} from '@/app/modules/brands/core/model/brand.ts';
 import {toast} from 'react-toastify';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
@@ -22,7 +22,7 @@ type Props = {
   open: boolean,
   setOpenDialog: Dispatch<SetStateAction<boolean>>,
   mode: 'Insert' | 'Update',
-  selectedItem: IBrands,
+  selectedItem: IBrand,
   onChange: () => void,
 }
 const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChange}) => {
@@ -37,7 +37,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
     validationSchema: validationSchemaBrand,
     onSubmit: (values) => {
       if (mode === 'Insert') {
-        createBrand({...values} as IBrands, {
+        createBrand({...values} as IBrand, {
           onSuccess: (res) => {
             if (res) {
               toast.success(` برند${values.title} با موفقیت ثبت شد `);
@@ -46,7 +46,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
           }
         });
       } else {
-        editBrand({...values} as IBrands, {
+        editBrand({...values} as IBrand, {
           onSuccess: (res) => {
             if (res) {
               toast.success(` برند${values.title} با موفقیت بروزرسانی شد `);

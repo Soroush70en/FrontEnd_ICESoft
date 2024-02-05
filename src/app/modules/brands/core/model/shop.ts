@@ -7,7 +7,7 @@ export interface IGetShops {
   perPage: number
 }
 
-export interface IShops {
+export interface IShop {
   pkId?: number,
   name?: string,
   fk_Brand?: number,

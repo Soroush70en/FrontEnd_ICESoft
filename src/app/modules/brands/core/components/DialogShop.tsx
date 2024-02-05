@@ -15,9 +15,9 @@ import {Dispatch, FC, SetStateAction, useEffect} from 'react';
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/brands/core/service';
 import {useFormik} from 'formik';
-import {IBrands} from '@/app/modules/brands/core/model/brand.ts';
+import {IBrand} from '@/app/modules/brands/core/model/brand.ts';
 import {toast} from 'react-toastify';
-import {IShops} from '@/app/modules/brands/core/model/shop.ts';
+import {IShop} from '@/app/modules/brands/core/model/shop.ts';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
@@ -27,8 +27,8 @@ type Props = {
   open: boolean,
   setOpenDialog: Dispatch<SetStateAction<boolean>>,
   mode: 'Insert' | 'Update',
-  selectedItem: IShops,
-  brands: IBrands[]
+  selectedItem: IShop,
+  brands: IBrand[]
   onChange: () => void,
 }
 
@@ -44,7 +44,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
     validationSchema: validationSchemaShop,
     onSubmit: (values) => {
       if (mode === 'Insert') {
-        createShop({...values} as IShops, {
+        createShop({...values} as IShop, {
           onSuccess: (res) => {
             if (res) {
               toast.success(` برند${values.name} با موفقیت ثبت شد `);
@@ -53,7 +53,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
           }
         });
       } else {
-        editShop({...values} as IShops, {
+        editShop({...values} as IShop, {
           onSuccess: (res) => {
             if (res) {
               toast.success(` برند${values.name} با موفقیت بروزرسانی شد `);
