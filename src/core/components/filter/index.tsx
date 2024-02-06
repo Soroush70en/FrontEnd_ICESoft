@@ -17,8 +17,8 @@ type Props = {
   onChangeValue: (value: string, fieldName: string) => void
 }
 const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props) => {
-  const [inputValue, setInputValue] = useState<string>(value);
-  const [selectValue, setSelectValue] = useState<number>(value);
+  const [inputValue, setInputValue] = useState<string>(value ?? '');
+  const [selectValue, setSelectValue] = useState<number | boolean>(value ?? true);
   const dataField = useFilterData({fieldName, pageName, dataParams: params});
   
   const onChangeData = (type: FieldType, val: any) => {
@@ -48,7 +48,7 @@ const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props
         color="secondary"
         variant="outlined"
         value={inputValue}
-        onInput={(e) => onChangeData(FieldType.INPUT, (e.target as HTMLInputElement).value)}
+        onChange={(e) => onChangeData(FieldType.INPUT, (e.target as HTMLInputElement).value)}
       />
     );
   };

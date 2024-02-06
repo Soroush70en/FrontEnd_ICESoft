@@ -132,8 +132,8 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
                 onBlur={formik.handleBlur}
                 error={formik.touched.fk_Shop && Boolean(formik.errors.fk_Shop)}
               >
-                {shops.map((item) => (
-                  <MenuItem value={item.pkId} key={item.pkId}>{item.name}</MenuItem>
+                {shops.map((item, index) => (
+                  <MenuItem value={item.pkId} key={index}>{item.name}</MenuItem>
                 ))}
               </Select>
             </FormControl>

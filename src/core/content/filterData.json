@@ -4,7 +4,7 @@
     "fields": {
       "title": "",
       "itemCode": "",
-      "state": 1
+      "state": true
     },
     "list": [
       {
@@ -36,7 +36,7 @@
       "name": "",
       "brandId": "",
       "itemCode": "",
-      "state": 1
+      "state": true
     },
     "list": [
       {
@@ -83,7 +83,7 @@
       "role": "",
       "nationalCode": "",
       "itemCode": "",
-      "state": 1
+      "state": true
     },
     "list": [
       {
@@ -148,7 +148,7 @@
     "page": "productBrand",
     "fields": {
       "title": "",
-      "state": 1
+      "state": true
     },
     "list": [
       {
@@ -171,7 +171,7 @@
     "page": "productType",
     "fields": {
       "title": "",
-      "state": 1
+      "state": true
     },
     "list": [
       {
@@ -198,7 +198,7 @@
       "brandId": "",
       "typeId": "",
       "tempId": "",
-      "state": 1
+      "state": true
     },
     "list": [
       {
@@ -258,7 +258,7 @@
       "name": "",
       "ip": "",
       "shopId": "",
-      "state": 1
+      "state": true
     },
     "list": [
       {
