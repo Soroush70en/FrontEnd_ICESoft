@@ -1,6 +1,7 @@
 import axios, {AxiosError} from 'axios';
 import {toast} from 'react-toastify';
 
+
 const apiService = axios.create({
   baseURL: 'http://185.141.105.223:5010', // api base_url
   timeout: 120000 // request timeout,
@@ -8,7 +9,7 @@ const apiService = axios.create({
 
 apiService.interceptors.request.use(
   req => {
-    // req.headers['Authorization'] ='Bearer ' + store.state.user.user_token;
+    req.headers['Authorization'] = 'Bearer ' + localStorage.getItem('accessToken');
     return req;
   }
 );

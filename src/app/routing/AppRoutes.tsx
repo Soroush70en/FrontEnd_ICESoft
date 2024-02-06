@@ -5,13 +5,14 @@
  * components (e.g: `src/app/modules/Auth/pages/AuthPage`, `src/app/BasePage`).
  */
 
-import {FC} from 'react';
-import {Routes, Route, BrowserRouter, Navigate} from 'react-router-dom';
+import {FC, useContext} from 'react';
+import {BrowserRouter, Navigate, Route, Routes} from 'react-router-dom';
 import {PrivateRoutes} from './PrivateRoutes';
 import ErrorsRoutes from '../modules/errors/ErrorsRoutes.tsx';
 // import {Logout, AuthPage, useAuth} from '../modules/auth'
 import App from '../App.tsx';
 import AuthRoutes from '@/app/modules/auth/AuthRoutes.tsx';
+import {getToken, UserContext} from '@/core/context/UserContext.tsx';
 // import AuthRoutes from "@/app/modules/auth/AuthRoutes.tsx";
 
 /**
@@ -21,16 +22,27 @@ import AuthRoutes from '@/app/modules/auth/AuthRoutes.tsx';
  */
 
 const AppRoutes: FC = () => {
-  // const {currentUser} = useAuth()
+  const {user} = useContext(UserContext);
+  const token = user?.token || getToken();
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<App/>}>
-          <Route path="error/*" element={<ErrorsRoutes/>}/>
-          <Route path="/*" element={<PrivateRoutes/>}/>
-          <Route index element={<Navigate to="/brands"/>}/>
-          <Route path="auth/*" element={<AuthRoutes/>}/>
-          {/* <Route path="*" element={<Navigate to="/auth/login"/>}/>*/}
+          {token ?
+            <>
+              <Route path="error/*" element={<ErrorsRoutes/>}/>
+              <Route path="/*" element={<PrivateRoutes/>}/>
+              <Route index element={<Navigate to="/brands"/>}/>
+            </>
+            :
+            <>
+              <Route path="auth/*" element={<AuthRoutes/>}/>
+              <Route path="/*" element={<Navigate to="/auth/login"/>}/>
+              <Route index element={<Navigate to="/auth/login"/>}/>
+            </>
+          }
+        
+        
         </Route>
       </Routes>
     </BrowserRouter>

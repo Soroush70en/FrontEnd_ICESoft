@@ -1,25 +1,21 @@
 import apiService from '@/core/services';
-import {IGetShops, IShop} from '@/app/modules/brands/core/model/shop.ts';
+import {IShop} from '@/app/modules/brands/core/model/shop.ts';
 
 // brands api url
-const BRAND_PREFIX = 'Brand/';
+const AUTH_PREFIX = 'OAuth/';
 
 // shops api url
-export const GET_SHOPS = 'GetShops';
-export const INSERT_SHOP = 'InsertShops';
-export const UPDATE_SHOP = 'UpdateShops';
+export const LOGIN = 'Login';
+export const REGISTER = 'SignUp';
 
 export const apis = {
-  shops: {
-    get: (data: IGetShops) => {
-      return apiService.post(BRAND_PREFIX + GET_SHOPS, data);
+  auth: {
+    login: (payload: IShop) => {
+      return apiService.post(AUTH_PREFIX + LOGIN, payload);
     },
     
-    create: (payload: IShop) => {
-      return apiService.post(BRAND_PREFIX + INSERT_SHOP, [payload]);
-    },
-    edit: (payload: IShop) => {
-      return apiService.put(BRAND_PREFIX + UPDATE_SHOP, payload);
+    register: (payload: IShop) => {
+      return apiService.post(AUTH_PREFIX + REGISTER, payload);
     }
   }
 };
