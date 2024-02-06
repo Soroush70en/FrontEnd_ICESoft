@@ -12,6 +12,7 @@ import {prefixer} from 'stylis';
 import {ToastContainer} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import {LoadingProvider} from '@/core/context/Loading.tsx';
+import {UserProvider} from '@/core/context/UserContext.tsx';
 
 const cacheRtl = createCache({
   key: 'muirtl',
@@ -36,9 +37,11 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
             pauseOnHover
             theme="colored"
           />
-          <LoadingProvider>
-            <AppRoutes/>
-          </LoadingProvider>
+          <UserProvider>
+            <LoadingProvider>
+              <AppRoutes/>
+            </LoadingProvider>
+          </UserProvider>
         </ThemeProvider>
       </CacheProvider>
     </SidebarProvider>
