@@ -1,0 +1,71 @@
+import React, {createContext, ReactNode, useEffect, useState} from 'react';
+
+export const userKey = 'user';
+export const accessToken = 'accessToken';
+
+// define interface
+interface IRole {
+  roleId: string,
+  roleName: 'SuperAdmin' | 'Seller' | null,
+  shopName: string
+}
+
+interface IUser {
+  username: string,
+  fullname: string,
+  roles: IRole[],
+  loginId: string,
+  token: string
+}
+
+interface IUserContext {
+  user: IUser;
+  setUser: React.Dispatch<React.SetStateAction<IUser>>;
+}
+
+
+export const getDataFromLocalStorage = () => {
+  const user = localStorage.getItem(userKey);
+  return user ? JSON.parse(user) : {};
+};
+
+const setDataInLocalStorage = (user: IUser) => {
+  const {token, ...userVariable} = user;
+  const jsonData = JSON.stringify(userVariable);
+  localStorage.setItem(userKey, jsonData);
+  if (token)
+    localStorage.setItem(accessToken, token);
+};
+
+const initUserContext = {
+  user: getDataFromLocalStorage(),
+  setUser: () => {
+  }
+};
+// create context
+const UserContext = createContext<IUserContext>(initUserContext);
+export const getToken = () => {
+  return localStorage.getItem(accessToken);
+};
+// create user provider
+const UserProvider: React.FC<{ children: ReactNode }> = ({children}) => {
+  const [user, setUser] = useState<IUser>(getDataFromLocalStorage());
+  
+  
+  useEffect(() => {
+    const dataUser = getDataFromLocalStorage();
+    setUser(dataUser);
+  }, []);
+  
+  useEffect(() => {
+    setDataInLocalStorage(user);
+  }, [user]);
+  
+  return (
+    <UserContext.Provider value={{user, setUser}}>
+      {children}
+    </UserContext.Provider>
+  );
+};
+
+export {UserProvider, UserContext};
