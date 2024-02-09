@@ -5,7 +5,7 @@ import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
 import {apis as apisShop, apis as apisBrand} from '@/app/modules/brands/core/service';
 import {toast} from 'react-toastify';
-import {IShopPayload, IShop} from '@/app/modules/brands/core/model/shop.ts';
+import {IShop, IShopPayload} from '@/app/modules/brands/core/model/shop.ts';
 import {initShop, initShopPayload} from '@/app/modules/brands/core/content/shop.ts';
 import DataFilterFile from '@/core/content/filterData.json';
 
@@ -71,13 +71,18 @@ const useShopApiHook = () => {
   };
   const addShop = () => {
     setMode('Insert');
-    setOpenDialog(true);
+    setSelectedItem({...initShop, fk_Brand: brands[0].pkId});
+    setTimeout(() => {
+      setOpenDialog(true);
+    }, 500);
   };
   
   const updateShop = (item: IShop) => {
     setMode('Update');
     setSelectedItem({...item});
-    setOpenDialog(true);
+    setTimeout(() => {
+      setOpenDialog(true);
+    }, 500);
   };
   
   const onSubmit = () => {
@@ -90,8 +95,8 @@ const useShopApiHook = () => {
     setSelectedItem(item);
   };
   const deleteItem = () => {
-    if (selectedItem?.pkId) {
-      deleteShop(selectedItem.pkId, {
+    if (selectedItem?.shopId) {
+      deleteShop(selectedItem.shopId, {
         onSuccess: () => {
           toast.success(`  برند${selectedItem.name}با موفقیت حذف شد  `);
           setDeleteDialog(false);

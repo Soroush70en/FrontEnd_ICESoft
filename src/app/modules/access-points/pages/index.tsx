@@ -28,7 +28,7 @@ import CustomPagination from '@/core/components/pagination';
 
 // module
 import DialogAP from '@/app/modules/access-points/core/components/DialogAP.tsx';
-import {ApTableHeader, initAp} from '@/app/modules/access-points/core/content';
+import {ApTableHeader} from '@/app/modules/access-points/core/content';
 import useAccessPointsApiHook from '@/app/modules/access-points/core/hook/useAccessPointsApiHook.ts';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {ChangeEvent} from 'react';
@@ -53,7 +53,7 @@ const AccessPoints = () => {
     selectedItem,
     setDeleteDialog,
     addAp,
-    getAps,
+    getApsApi,
     updateAp,
     deleteItem,
     showDialogDelete,
@@ -82,7 +82,7 @@ const AccessPoints = () => {
                 افزودن نقطه دسترسی جدید
               </Button>
             </Box>
-            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getAps}/>
+            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getApsApi}/>
           </Stack>
           <CardContent>
             <TableList headerCells={ApTableHeader}>
@@ -125,7 +125,7 @@ const AccessPoints = () => {
         </Card>
       </Box>
       <DialogAP open={openDialog} setOpenDialog={setOpenDialog} mode={mode}
-        selectedItem={mode === 'Insert' ? initAp : selectedItem}
+        selectedItem={selectedItem}
         shops={shops}
         onChange={onSubmit}
       />

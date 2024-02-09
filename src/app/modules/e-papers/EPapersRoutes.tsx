@@ -5,7 +5,7 @@ const EPapersRoutes = () => {
   return (
     <Routes>
       <Route>
-        <Route path="" element={<EPapers/>}></Route>
+        <Route path="/" element={<EPapers/>}></Route>
       </Route>
     </Routes>
   );

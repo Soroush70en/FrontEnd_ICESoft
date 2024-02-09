@@ -1,11 +1,3 @@
-export interface IGetBrands {
-  title: null | string,
-  itemCode: null | string,
-  state: boolean,
-  page: number,
-  perPage: number
-}
-
 export interface IBrand {
   pkId?: number,
   itemCode?: string,

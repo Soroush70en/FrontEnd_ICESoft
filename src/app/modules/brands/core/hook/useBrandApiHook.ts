@@ -62,7 +62,9 @@ const useBrandApiHook = () => {
       description: item.description,
       state: item.state
     });
-    setOpenDialog(true);
+    setTimeout(() => {
+      setOpenDialog(true);
+    }, 500);
   };
   
   const onSubmit = () => {

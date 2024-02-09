@@ -79,7 +79,6 @@ export const ShopTableHeader: IHeaderCell[] = [
 export const initShop = {
   name: '',
   itemCode: '',
-  fk_Brand: 10,
   manager: '',
   address: '',
   phone: '',

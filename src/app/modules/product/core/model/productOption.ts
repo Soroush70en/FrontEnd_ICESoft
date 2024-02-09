@@ -1,11 +1,3 @@
-export interface IGetProductOption {
-  title: null | string,
-  itemCode?: string,
-  state: boolean,
-  page: number,
-  perPage: number
-}
-
 export interface IProductOption {
   pkId?: number,
   itemCode?: string,
@@ -18,6 +10,7 @@ export interface IProductOption {
 
 export interface IProductOptionPayload {
   title: string | null,
+  itemCode?: string,
   state: boolean,
   page: number,
   perPage: number

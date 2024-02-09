@@ -1,5 +1,5 @@
 import apiService from '@/core/services';
-import {IGetProductOption, IProductOption} from '@/app/modules/product/core/model/productOption.ts';
+import {IProductOptionPayload, IProductOption} from '@/app/modules/product/core/model/productOption.ts';
 import {IGetProduct, IProduct} from '@/app/modules/product/core/model/product.ts';
 
 // products brand api url
@@ -41,7 +41,7 @@ export const apis = {
     }
   },
   productBrand: {
-    get: (data: IGetProductOption) => {
+    get: (data: IProductOptionPayload) => {
       return apiService.post(PRODUCT_PREFIX + GET_PRODUCT_BRAND, data);
     },
     
@@ -56,7 +56,7 @@ export const apis = {
     }
   },
   productType: {
-    get: (data: IGetProductOption) => {
+    get: (data: IProductOptionPayload) => {
       return apiService.post(PRODUCT_PREFIX + GET_PRODUCT_TYPE, data);
     },
     

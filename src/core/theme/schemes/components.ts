@@ -18,7 +18,9 @@ export const components: Components = {
       root: {
         width: '100%',
         '& .MuiInputBase-root': {
-          height: '46px'
+          '& input': {
+            height: '13px'
+          }
         }
       }
     }

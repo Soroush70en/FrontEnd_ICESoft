@@ -1,5 +1,5 @@
 import apiService from '@/core/services';
-import {IGetAPs, IAP} from '@/app/modules/access-points/core/model';
+import {IApPayload, IAP} from '@/app/modules/access-points/core/model';
 
 // ap api url
 const AP_PREFIX = 'Device/';
@@ -11,7 +11,7 @@ export const DELETE_AP = (id: number) => `DeleteAPs?PkId=${id}`;
 
 export const apis = {
   ap: {
-    get: (data: IGetAPs) => {
+    get: (data: IApPayload) => {
       return apiService.post(AP_PREFIX + GET_APS, data);
     },
     

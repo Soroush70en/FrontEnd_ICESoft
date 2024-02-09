@@ -9,6 +9,7 @@ import {apis as apisShop} from '@/app/modules/brands/core/service';
 import {IShop} from '@/app/modules/brands/core/model/shop.ts';
 import {IAP, IApPayload} from '@/app/modules/access-points/core/model';
 import DataFilterFile from '@/core/content/filterData.json';
+import {initShopPayload} from '@/app/modules/brands/core/content/shop.ts';
 
 const useAccessPointsApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -31,13 +32,13 @@ const useAccessPointsApiHook = () => {
     perPage: paginationModel.perPage
   });
   // ------------------------- mutation --------------------------------
-  const {mutate: getApsApi} = useMutation(apis.ap.get);
+  const {mutate: getAps} = useMutation(apis.ap.get);
   const {mutate: deleteAp} = useMutation(apis.ap.delete);
-  const {mutate: getShop} = useMutation(apisShop.shops.get);
+  const {mutate: getShops} = useMutation(apisShop.shops.get);
   // ------------------------- methods --------------------------------
-  const getAps = () => {
+  const getApsApi = () => {
     setLoading(true);
-    getApsApi({...payload}, {
+    getAps({...payload}, {
       onSuccess: (response) => {
         setAps(response.data?.data?.data);
         setPageCount(Math.ceil(response.data?.data?.paginate?.total / paginationModel.perPage));
@@ -50,17 +51,14 @@ const useAccessPointsApiHook = () => {
       }
     });
   };
-  const getShops = () => {
+  const getShopsApi = () => {
     setLoading(true);
     const payload = {
-      name: null,
-      brandId: null,
-      itemCode: null,
-      state: true,
+      ...initShopPayload,
       page: paginationModel.page,
       perPage: paginationModel.perPage
     };
-    getShop({...payload}, {
+    getShops({...payload}, {
       onSuccess: (response) => {
         setShops(response.data?.data?.data);
         setLoading(false);
@@ -69,18 +67,23 @@ const useAccessPointsApiHook = () => {
   };
   const addAp = () => {
     setMode('Insert');
-    setOpenDialog(true);
+    setSelectedItem({...initAp, fk_Shop: shops[0].shopId});
+    setTimeout(() => {
+      setOpenDialog(true);
+    }, 500);
   };
   
   const updateAp = (item: IAP) => {
     setMode('Update');
-    setSelectedItem(item);
-    setOpenDialog(true);
+    setSelectedItem({...item});
+    setTimeout(() => {
+      setOpenDialog(true);
+    }, 500);
   };
   
   const onSubmit = () => {
     setOpenDialog(false);
-    getAps();
+    getApsApi();
   };
   
   const showDialogDelete = (item: IAP) => {
@@ -93,7 +96,7 @@ const useAccessPointsApiHook = () => {
         onSuccess: () => {
           toast.success(`  برند${selectedItem.name}با موفقیت حذف شد  `);
           setDeleteDialog(false);
-          getAps();
+          getApsApi();
         }
       });
     }
@@ -101,8 +104,8 @@ const useAccessPointsApiHook = () => {
   const dataFilter = DataFilterFile.find(item => item.page === 'AP');
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
-    getAps();
-    getShops();
+    getShopsApi();
+    getApsApi();
   }, [paginationModel.page]);
   
   return {
@@ -123,7 +126,7 @@ const useAccessPointsApiHook = () => {
     deleteItem,
     showDialogDelete,
     onSubmit,
-    getAps,
+    getApsApi,
     updateAp,
     addAp
   };

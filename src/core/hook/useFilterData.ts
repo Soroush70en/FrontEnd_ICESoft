@@ -73,7 +73,6 @@ const useFilterData = ({fieldName, pageName, dataParams}: Props) => {
   
   const setProps = () => {
     if (params.type === FunctionType.API) {
-      console.log(params.data.url, Object.keys(dataParams).length > 0);
       if (params.data.url != null && Object.keys(dataParams).length > 0) {
         const paramsApi = {
           url: params.data.url,

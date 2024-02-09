@@ -1,6 +1,6 @@
 import apiService from '@/core/services';
-import {IBrand, IGetBrands} from '@/app/modules/brands/core/model/brand.ts';
-import {IGetShops, IShop} from '@/app/modules/brands/core/model/shop.ts';
+import {IBrand, IBrandPayload} from '@/app/modules/brands/core/model/brand.ts';
+import {IShopPayload, IShop} from '@/app/modules/brands/core/model/shop.ts';
 
 // brands api url
 const BRAND_PREFIX = 'Brand/';
@@ -21,7 +21,7 @@ export const UPLOAD_SHOPS_EXCEL = 'AcceptBrandExcel';
 
 export const apis = {
   brands: {
-    get: (data: IGetBrands) => {
+    get: (data: IBrandPayload) => {
       return apiService.post(BRAND_PREFIX + GET_BRANDS, data);
     },
     
@@ -46,7 +46,7 @@ export const apis = {
     }
   },
   shops: {
-    get: (data: IGetShops) => {
+    get: (data: IShopPayload) => {
       return apiService.post(BRAND_PREFIX + GET_SHOPS, data);
     },
     

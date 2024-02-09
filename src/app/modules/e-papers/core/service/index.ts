@@ -1,5 +1,5 @@
 import apiService from '@/core/services';
-import {IEPaper, IGetEPapers} from '@/app/modules/e-papers/core/model';
+import {IEPaper, IEPaperPayload} from '@/app/modules/e-papers/core/model';
 
 // brands api url
 const E_PAPER_PREFIX = 'Device/';
@@ -10,7 +10,7 @@ export const DELETE_E_PAPER = (id: number) => `DeleteEPaper?PkId=${id}`;
 
 export const apis = {
   ePapers: {
-    get: (data: IGetEPapers) => {
+    get: (data: IEPaperPayload) => {
       return apiService.post(E_PAPER_PREFIX + GET_E_PAPERS, data);
     },
     

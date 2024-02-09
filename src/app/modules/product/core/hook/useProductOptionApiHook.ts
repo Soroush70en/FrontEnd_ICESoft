@@ -62,7 +62,9 @@ const useProductOptionApiHook = (pageName: PageName) => {
       description: item.description,
       state: item.state
     });
-    setOpenDialog(true);
+    setTimeout(() => {
+      setOpenDialog(true);
+    }, 500);
   };
   
   const onSubmit = () => {

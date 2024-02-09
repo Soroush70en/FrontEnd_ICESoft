@@ -1,14 +1,5 @@
-export interface IGetShops {
-  name: null | string,
-  brandId: null | number,
-  itemCode: null | string,
-  state: boolean,
-  page: number,
-  perPage: number
-}
-
 export interface IShop {
-  pkId?: number,
+  shopId?: number,
   name?: string,
   fk_Brand?: number,
   itemCode?: string,

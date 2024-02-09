@@ -18,7 +18,7 @@ import Typography from '@mui/material/Typography';
 import DialogActions from '@mui/material/DialogActions';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
-import {initShop, ShopTableHeader} from '@/app/modules/brands/core/content/shop.ts';
+import {ShopTableHeader} from '@/app/modules/brands/core/content/shop.ts';
 import TableRowsLoader from '@/core/components/table-skeleton';
 import TableList from '@/core/components/table-list';
 import DialogShop from '@/app/modules/brands/core/components/DialogShop.tsx';
@@ -132,7 +132,7 @@ const Shops = () => {
         </Card>
       </Box>
       <DialogShop open={openDialog} setOpenDialog={setOpenDialog} mode={mode}
-        selectedItem={mode === 'Insert' ? initShop : selectedItem}
+        selectedItem={selectedItem}
         brands={brands}
         onChange={onSubmit}
       />
