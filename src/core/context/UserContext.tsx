@@ -4,7 +4,7 @@ export const userKey = 'user';
 export const accessToken = 'accessToken';
 
 // define interface
-interface IRole {
+export interface IRole {
   roleId: string,
   roleName: 'SuperAdmin' | 'Seller' | null,
   shopName: string
