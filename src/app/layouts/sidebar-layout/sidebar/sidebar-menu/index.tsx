@@ -85,6 +85,17 @@ const SidebarMenu = () => {
                   نقاط دسترسی
                 </Button>
               </ListItem>
+              <ListItem>
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/EPapers/"
+                  startIcon={<BrandingWatermarkIcon/>}
+                >
+                  دستگاه ها
+                </Button>
+              </ListItem>
             </List>
           </SubMenuWrapper>
         </List>

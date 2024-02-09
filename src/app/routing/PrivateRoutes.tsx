@@ -8,6 +8,7 @@ const PrivateRoutes = () => {
   const BrandsRoutes = lazy(() => import('../modules/brands/BrandsRoutes.tsx'));
   const ProductRoutes = lazy(() => import('../modules/product/ProductRoutes.tsx'));
   const ApRoutes = lazy(() => import('../modules/access-points/ApRoutes.tsx'));
+  const EPapersRoutes = lazy(() => import('../modules/e-papers/EPapersRoutes.tsx'));
   
   return (
     <Routes>
@@ -29,6 +30,11 @@ const PrivateRoutes = () => {
         <Route path="aps/*" element={
           <SuspenseView>
             <ApRoutes/>
+          </SuspenseView>
+        }/>
+        <Route path="EPapers/*" element={
+          <SuspenseView>
+            <EPapersRoutes/>
           </SuspenseView>
         }/>
         {/* <Route path='dashboard' element={<DashboardWrapper />} />*/}
