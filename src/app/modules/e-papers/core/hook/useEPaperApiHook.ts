@@ -7,6 +7,11 @@ import {toast} from 'react-toastify';
 import {initEPaper, initEPaperPayload} from '@/app/modules/e-papers/core/content';
 import DataFilterFile from '@/core/content/filterData.json';
 import {IEPaper, IEPaperPayload} from '@/app/modules/e-papers/core/model';
+import {initApPayload} from '@/app/modules/access-points/core/content';
+import {apis as productsApi} from '@/app/modules/product/core/service';
+import {apis as apApis} from '@/app/modules/access-points/core/service';
+import {IProduct} from '@/app/modules/product/core/model/product.ts';
+import {IAP} from '@/app/modules/access-points/core/model';
 
 const useEPaperApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -22,6 +27,8 @@ const useEPaperApiHook = () => {
   });
   const [pageCount, setPageCount] = useState<number>(1);
   const [ePapers, setEPapers] = useState<IEPaper[] | []>([]);
+  const [products, setProducts] = useState<IProduct[] | []>([]);
+  const [aps, setAps] = useState<IAP[] | []>([]);
   const [payload, setPayload] = useState<IEPaperPayload>({
     ...initEPaperPayload,
     page: paginationModel.page,
@@ -30,6 +37,8 @@ const useEPaperApiHook = () => {
   // ------------------------- mutation --------------------------------
   const {mutate: getEPaper} = useMutation(apis.ePapers.get);
   const {mutate: deleteEPaper} = useMutation(apis.ePapers.delete);
+  const {mutate: getProducts} = useMutation(productsApi.products.get);
+  const {mutate: getAps} = useMutation(apApis.ap.get);
   
   // ------------------------- methods --------------------------------
   const getEPapers = () => {
@@ -47,20 +56,49 @@ const useEPaperApiHook = () => {
       }
     });
   };
+  const getProductsApi = () => {
+    setLoading(true);
+    const payload = {
+      brandId: null,
+      typeId: null,
+      tempId: null,
+      name: null,
+      barcode: null,
+      state: true,
+      page: 1,
+      perPage: 10000
+    };
+    getProducts({...payload}, {
+      onSuccess: (response) => {
+        setProducts(response.data?.data?.data);
+        setLoading(false);
+      }
+    });
+  };
+  const getApsApi = () => {
+    setLoading(true);
+    getAps({...initApPayload, page: 1, perPage: 1000}, {
+      onSuccess: (response) => {
+        setAps(response.data?.data?.data);
+        setLoading(false);
+      }
+    });
+  };
   const addEPaper = () => {
     setMode('Insert');
-    setOpenDialog(true);
+    setSelectedItem({...initEPaper, fk_Product: products[0].pkId, fk_AP: aps[0].pkId});
+    console.log({...initEPaper, fk_Product: products[0].pkId, fk_AP: aps[0].pkId}, 'init');
+    setTimeout(() => {
+      setOpenDialog(true);
+    }, 500);
   };
   
-  const updateBrand = (item: IEPaper) => {
+  const updateEPaper = (item: IEPaper) => {
     setMode('Update');
-    setSelectedItem({
-      pkId: item.pkId,
-      title: item.title,
-      description: item.description,
-      state: item.state
-    });
-    setOpenDialog(true);
+    setSelectedItem({...item});
+    setTimeout(() => {
+      setOpenDialog(true);
+    }, 500);
   };
   
   const onSubmit = () => {
@@ -76,7 +114,7 @@ const useEPaperApiHook = () => {
     if (selectedItem?.pkId) {
       deleteEPaper(selectedItem.pkId, {
         onSuccess: () => {
-          toast.success(`  برند${selectedItem.title}با موفقیت حذف شد  `);
+          toast.success(`  برند${selectedItem.name}با موفقیت حذف شد  `);
           setDeleteDialog(false);
           getEPapers();
         }
@@ -88,6 +126,8 @@ const useEPaperApiHook = () => {
   
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
+    getProductsApi();
+    getApsApi();
     getEPapers();
   }, [paginationModel.page]);
   
@@ -104,12 +144,14 @@ const useEPaperApiHook = () => {
     setPaginationModel,
     setOpenDialog,
     selectedItem,
+    products,
+    aps,
     setDeleteDialog,
     deleteItem,
     showDialogDelete,
     onSubmit,
     getEPapers,
-    updateBrand,
+    updateEPaper,
     addEPaper
   };
 };

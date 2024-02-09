@@ -76,7 +76,8 @@ export const initAp = {
   itemCode: '',
   name: '',
   ip: '',
-  port: null,
+  fk_Shop: 0,
+  port: 0,
   description: '',
   state: true
 };

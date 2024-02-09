@@ -2,16 +2,29 @@ import {IHeaderCell} from '@/core/components/table-list/model.ts';
 import * as yup from 'yup';
 
 export const validationSchemaEPaper = yup.object({
+  tagId: yup
+    .string()
+    .required('وارد کردن تگ دستگاه الزامی است'),
   itemCode: yup
-    .string(),
-  title: yup
     .string()
-    .required('وارد کردن عنوان الزامی است'),
-  description: yup
+    .required('وارد کردن کدینگ الزامی است'),
+  name: yup
     .string()
-    .min(5, 'حوزه خدمات باید حداقل 5 کاراکتر باشد'),
+    .required('وارد کردن نام الزامی است'),
+  location: yup
+    .string()
+    .required('وارد کردن موقعیت دستگاه الزامی است'),
   state: yup
-    .boolean()
+    .boolean(),
+  fk_Product: yup
+    .string()
+    .required('وارد کردن مشخصه کالا الزامی است'),
+  fk_Ap: yup
+    .string()
+    .required('وارد کردن مشخصه نقطه دسترسی الزامی است')
+  // fk_Template: yup
+  //   .string()
+  //   .required('وارد کردن مشخصه تمپلیت الزامی است')
 });
 export const EPaperTableHeader: IHeaderCell[] = [
   {
@@ -25,13 +38,13 @@ export const EPaperTableHeader: IHeaderCell[] = [
     textAlign: 'center'
   },
   {
-    id: 'title',
-    label: 'عنوان',
+    id: 'name',
+    label: 'نام',
     textAlign: 'center'
   },
   {
-    id: 'description',
-    label: 'توضیحات',
+    id: 'location',
+    label: 'موقعیت',
     textAlign: 'center'
   },
   {
@@ -52,14 +65,22 @@ export const EPaperTableHeader: IHeaderCell[] = [
 ];
 
 export const initEPaper = {
+  tagId: '',
+  name: '',
+  productId: 0,
+  apId: 0,
+  location: '',
   itemCode: '',
-  title: '',
-  description: '',
   state: true
 };
 
 export const initEPaperPayload = {
-  title: null,
-  itemCode: null,
+  pkId: null,
+  productId: 1,
+  tempId: 10,
+  apId: null,
+  barcode: null,
+  name: null,
+  ip: null,
   state: true
 };

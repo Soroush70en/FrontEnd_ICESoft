@@ -28,7 +28,7 @@ import CustomPagination from '@/core/components/pagination';
 
 // module
 import DialogEPaper from '@/app/modules/e-papers/core/components/DialogEPaper.tsx';
-import {EPaperTableHeader, initEPaper} from '@/app/modules/e-papers/core/content';
+import {EPaperTableHeader} from '@/app/modules/e-papers/core/content';
 import useEPaperApiHook from '@/app/modules/e-papers/core/hook/useEPaperApiHook.ts';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {getRowPerItem} from '@/core/helper';
@@ -51,10 +51,12 @@ const EPapers = () => {
     setPaginationModel,
     setOpenDialog,
     selectedItem,
+    products,
+    aps,
     setDeleteDialog,
     addEPaper,
     getEPapers,
-    updateBrand,
+    updateEPaper,
     deleteItem,
     showDialogDelete,
     onSubmit
@@ -92,13 +94,13 @@ const EPapers = () => {
                     <TableCell
                       align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
-                    <TableCell align="center">{item.title}</TableCell>
-                    <TableCell align="center">{item.description}</TableCell>
+                    <TableCell align="center">{item.name}</TableCell>
+                    <TableCell align="center">{item.location}</TableCell>
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
                     <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
                       <Tooltip arrow title="ویرایش برند">
-                        <IconButton color="warning" onClick={() => updateBrand(item)}>
+                        <IconButton color="warning" onClick={() => updateEPaper(item)}>
                           <EditIcon/>
                         </IconButton>
                       </Tooltip>
@@ -123,7 +125,9 @@ const EPapers = () => {
         </Card>
       </Box>
       <DialogEPaper open={openDialog} setOpenDialog={setOpenDialog} mode={mode}
-        selectedItem={mode === 'Insert' ? initEPaper : selectedItem}
+        selectedItem={selectedItem}
+        products={products}
+        aps={aps}
         onChange={onSubmit}
       />
       
@@ -133,7 +137,7 @@ const EPapers = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند${selectedItem.title}`}</DialogTitle>
+        <DialogTitle>{` حذف برند${selectedItem.name}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
             آیا از حذف این برند اطمینان دارید؟
