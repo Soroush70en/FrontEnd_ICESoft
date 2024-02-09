@@ -1,4 +1,3 @@
-import {FieldType} from '@/core/models';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import {useState} from 'react';
@@ -17,15 +16,11 @@ type Props = {
   onChangeValue: (value: string, fieldName: string) => void
 }
 const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props) => {
-  const [inputValue, setInputValue] = useState<string>(value ?? '');
-  const [selectValue, setSelectValue] = useState<number | boolean>(value ?? true);
+  const [selectValue, setSelectValue] = useState(value ?? true);
   const dataField = useFilterData({fieldName, pageName, dataParams: params});
   
-  const onChangeData = (type: FieldType, val: any) => {
-    if (type === FieldType.INPUT)
-      setInputValue(val);
-    else
-      setSelectValue(val);
+  const onChangeData = (val: any) => {
+    setSelectValue(val);
     onChangeValue(val, fieldName);
   };
   
@@ -37,7 +32,7 @@ const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props
         return selectField();
     } else {
       return (
-        <TextField size={'small'}/>
+        <TextField/>
       );
     }
   };
@@ -47,8 +42,7 @@ const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props
         label={dataField.title}
         color="secondary"
         variant="outlined"
-        value={inputValue}
-        onChange={(e) => onChangeData(FieldType.INPUT, (e.target as HTMLInputElement).value)}
+        onInput={(e) => onChangeValue((e.target as HTMLInputElement).value, fieldName)}
       />
     );
   };
@@ -60,7 +54,7 @@ const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props
         <Select
           label={dataField.title}
           value={selectValue}
-          onChange={(e) => onChangeData(FieldType.SElECT, (e.target as HTMLInputElement).value)}
+          onChange={(e) => onChangeData((e.target as HTMLInputElement).value)}
         
         >
           {dataField?.data?.map((item: any, index: number) => (
