@@ -1,27 +1,21 @@
-import {LogoBadge, LogoSign, LogoSignInner, LogoSignWrapper, LogoWrapper, TooltipWrapper} from '@/core/styled/logo.tsx';
+import {LogoSignWrapper, LogoWrapper} from '@/core/styled/logo.tsx';
+// @ts-ignore
+import LogoImage from '@/core/assets/images/logo.png';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
 
 
 const Logo = () => {
   
   return (
-    <TooltipWrapper
-      title="saya bartar"
-      arrow
-    >
-      <LogoWrapper to="/brands">
-        <LogoBadge
-          overlap="circular"
-          color="success"
-          badgeContent="2.0"
-        >
-          <LogoSignWrapper>
-            <LogoSign>
-              <LogoSignInner/>
-            </LogoSign>
-          </LogoSignWrapper>
-        </LogoBadge>
-      </LogoWrapper>
-    </TooltipWrapper>
+    <LogoWrapper to="/brands">
+      <LogoSignWrapper>
+        <Box width={'60px'}>
+          <img src={LogoImage} width={'100%'} alt="logo"/>
+        </Box>
+        <Typography variant={'h3'} color={'#ccc'}>سایابرتر</Typography>
+      </LogoSignWrapper>
+    </LogoWrapper>
   );
 };
 

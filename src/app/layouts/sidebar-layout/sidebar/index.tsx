@@ -38,9 +38,6 @@ const Sidebar = () => {
         <Box mt={3}>
           <Box
             mx={2}
-            sx={{
-              width: 52
-            }}
           >
             <Logo/>
           </Box>
@@ -79,9 +76,6 @@ const Sidebar = () => {
           <Box mt={3}>
             <Box
               mx={2}
-              sx={{
-                width: 52
-              }}
             >
               <Logo/>
             </Box>

@@ -22,21 +22,22 @@ export const TooltipWrapper = styled(({className, ...props}: TooltipProps) => (
   }
 }));
 export const LogoWrapper = styled(Link)(
-  ({theme}) => `
-        color: ${theme.palette.text.primary};
-        display: flex;
-        text-decoration: none;
-        width: 53px;
-        margin: 0 auto;
-        font-weight: ${theme.typography.fontWeightBold};
-`
+  ({theme}) => ({
+    display: 'block',
+    width: '100%',
+    color: theme.palette.text.primary,
+    textDecoration: 'none',
+    fontWeight: theme.typography.fontWeightBold
+  })
 );
 
-export const LogoSignWrapper = styled(Box)(
-  () => `
-        width: 52px;
-        height: 38px;
-`
+export const LogoSignWrapper = styled(Box)({
+  display: 'flex',
+  alignItems: 'center',
+  width: '100%',
+  gap: '30px',
+  margin: '0 20px'
+}
 );
 
 export const LogoSign = styled(Box)(
@@ -95,4 +96,4 @@ export const LogoBadge = styled(Badge)(({theme}) => ({
     right: -2,
     top: 8
   }
-}))
+}));
