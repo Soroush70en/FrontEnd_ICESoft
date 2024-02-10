@@ -28,7 +28,7 @@ import CustomPagination from '@/core/components/pagination';
 
 // module
 import DialogProduct from '@/app/modules/product/core/components/DialogProduct.tsx';
-import {initProduct, ProductTableHeader} from '@/app/modules/product/core/content/product.ts';
+import {ProductTableHeader} from '@/app/modules/product/core/content/product.ts';
 import useProductApiHook from '@/app/modules/product/core/hook/useProductApiHook.ts';
 import {getRowPerItem} from '@/core/helper';
 
@@ -38,7 +38,6 @@ const Product = () => {
   const {
     openDialog,
     deleteDialog,
-    mode,
     pageCount,
     products,
     productsBrand,
@@ -76,8 +75,8 @@ const Product = () => {
                     <TableCell align="center">{item.itemCode}</TableCell>
                     <TableCell align="center">{item.name}</TableCell>
                     <TableCell align="center">{item.barcode}</TableCell>
-                    <TableCell align="center">{item.discart.toLocaleString()}</TableCell>
-                    <TableCell align="center">{item.realCost.toLocaleString()}</TableCell>
+                    {/* <TableCell align="center">{item.discart?.toLocaleString()}</TableCell>*/}
+                    {/* <TableCell align="center">{item.realCost?.toLocaleString()}</TableCell>*/}
                     <TableCell align="center">{item.description}</TableCell>
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
                     <TableCell align="center">{item.createAt}</TableCell>
@@ -110,8 +109,8 @@ const Product = () => {
           </CardContent>
         </Card>
       </Box>
-      <DialogProduct open={openDialog} setOpenDialog={setOpenDialog} mode={mode}
-        selectedItem={mode === 'Insert' ? initProduct : selectedItem}
+      <DialogProduct open={openDialog} setOpenDialog={setOpenDialog}
+        selectedItem={selectedItem}
         productsType={productsType}
         productsBrand={productsBrand}
         onChange={onSubmit}

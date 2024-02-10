@@ -3,7 +3,8 @@ import * as yup from 'yup';
 
 export const validationSchemaProduct = yup.object({
   itemCode: yup
-    .string(),
+    .string()
+    .required('وارد کردن کدینگ کالا الزامی است'),
   name: yup
     .string()
     .min(5, 'نام محصول باید حداقل 5 کاراکتر باشد')
@@ -19,13 +20,6 @@ export const validationSchemaProduct = yup.object({
   barcode: yup
     .string()
     .required('وارد کردن بارکد الزامی است'),
-  discart: yup
-    .number()
-    .nullable()
-    .required('مشخص کردن تخفیف الزامی است'),
-  realCost: yup
-    .number()
-    .required('مشخص کردن قیمت الزامی است'),
   description: yup
     .string()
     .min(5, 'توضیحات باید حداقل 5 کاراکتر باشد')
@@ -74,16 +68,16 @@ export const ProductTableHeader: IHeaderCell[] = [
     label: 'بارکد',
     textAlign: 'center'
   },
-  {
-    id: 'discart',
-    label: 'تخفیف',
-    textAlign: 'center'
-  },
-  {
-    id: 'realCost',
-    label: 'قیمت واقعی',
-    textAlign: 'center'
-  },
+  // {
+  //   id: 'discart',
+  //   label: 'تخفیف',
+  //   textAlign: 'center'
+  // },
+  // {
+  //   id: 'realCost',
+  //   label: 'قیمت واقعی',
+  //   textAlign: 'center'
+  // },
   {
     id: 'description',
     label: 'توضیحات',
@@ -126,5 +120,14 @@ export const initProduct = {
   item8: '',
   item9: '',
   item10: '',
+  state: true
+};
+
+export const initProductPayload = {
+  brandId: null,
+  typeId: null,
+  tempId: null,
+  name: null,
+  barcode: null,
   state: true
 };

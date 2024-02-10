@@ -5,7 +5,7 @@ import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/product/core/service';
 import {toast} from 'react-toastify';
 import {IProduct} from '@/app/modules/product/core/model/product.ts';
-import {initProduct} from '@/app/modules/product/core/content/product.ts';
+import {initProduct, initProductPayload} from '@/app/modules/product/core/content/product.ts';
 import {IProductOption} from '@/app/modules/product/core/model/productOption.ts';
 
 const useProductApiHook = () => {
@@ -13,7 +13,6 @@ const useProductApiHook = () => {
   const {setLoading} = useContext(LoadingContext);
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
-  const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
   const [selectedItem, setSelectedItem] = useState<IProduct>(initProduct);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
     page: 1,
@@ -33,12 +32,7 @@ const useProductApiHook = () => {
   const getProductsApi = () => {
     setLoading(true);
     const payload = {
-      brandId: null,
-      typeId: null,
-      tempId: null,
-      name: null,
-      barcode: null,
-      state: true,
+      ...initProductPayload,
       page: paginationModel.page,
       perPage: paginationModel.perPage
     };
@@ -77,12 +71,13 @@ const useProductApiHook = () => {
     });
   };
   const addProduct = () => {
-    setMode('Insert');
-    setOpenDialog(true);
+    setSelectedItem({...initProduct, fk_PBrand: productsBrand[0]?.pkId, fk_PType: productsType[0]?.pkId});
+    setTimeout(() => {
+      setOpenDialog(true);
+    }, 500);
   };
   
   const updateProduct = (item: IProduct) => {
-    setMode('Update');
     setSelectedItem(item);
     setOpenDialog(true);
   };
@@ -116,7 +111,6 @@ const useProductApiHook = () => {
   return {
     openDialog,
     deleteDialog,
-    mode,
     pageCount,
     products,
     productsBrand,
