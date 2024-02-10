@@ -1,5 +1,6 @@
 import axios, {AxiosError} from 'axios';
 import {toast} from 'react-toastify';
+import {accessToken, userKey} from '@/core/context/UserContext.tsx';
 
 
 const apiService = axios.create({
@@ -33,6 +34,8 @@ export const catcherServerApi = (error: unknown) =>
     {
     case 401:
     case 403:
+      localStorage.removeItem(userKey);
+      localStorage.removeItem(accessToken);
       return window.location.href = 'login';
       
     case 400:
