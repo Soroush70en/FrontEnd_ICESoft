@@ -8,11 +8,11 @@ import {initEPaper, initEPaperPayload} from '@/app/modules/e-papers/core/content
 import DataFilterFile from '@/core/content/filterData.json';
 import {IEPaper, IEPaperPayload} from '@/app/modules/e-papers/core/model';
 import {initApPayload} from '@/app/modules/access-points/core/content';
-import {apis as productsApi} from '@/app/modules/product/core/service';
+import {apis as productsApi} from '@/app/modules/products/core/service';
 import {apis as apApis} from '@/app/modules/access-points/core/service';
-import {IProduct} from '@/app/modules/product/core/model/product.ts';
+import {IProduct} from '@/app/modules/products/core/model/product.ts';
 import {IAP} from '@/app/modules/access-points/core/model';
-import {initProductPayload} from '@/app/modules/product/core/content/product.ts';
+import {initProductPayload} from '@/app/modules/products/core/content/product.ts';
 
 const useEPaperApiHook = () => {
   // ------------------------- variables --------------------------------

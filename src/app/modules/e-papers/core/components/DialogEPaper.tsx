@@ -23,7 +23,7 @@ import InputLabel from '@mui/material/InputLabel';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import {LoadingContext} from '@/core/context/Loading.tsx';
-import {IProduct} from '@/app/modules/product/core/model/product.ts';
+import {IProduct} from '@/app/modules/products/core/model/product.ts';
 import {IAP} from '@/app/modules/access-points/core/model';
 
 type Props = {
