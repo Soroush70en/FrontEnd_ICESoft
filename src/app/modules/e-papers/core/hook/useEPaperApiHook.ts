@@ -12,6 +12,7 @@ import {apis as productsApi} from '@/app/modules/product/core/service';
 import {apis as apApis} from '@/app/modules/access-points/core/service';
 import {IProduct} from '@/app/modules/product/core/model/product.ts';
 import {IAP} from '@/app/modules/access-points/core/model';
+import {initProductPayload} from '@/app/modules/product/core/content/product.ts';
 
 const useEPaperApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -59,12 +60,7 @@ const useEPaperApiHook = () => {
   const getProductsApi = () => {
     setLoading(true);
     const payload = {
-      brandId: null,
-      typeId: null,
-      tempId: null,
-      name: null,
-      barcode: null,
-      state: true,
+      ...initProductPayload,
       page: 1,
       perPage: 10000
     };
