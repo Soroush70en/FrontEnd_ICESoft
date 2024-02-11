@@ -4,7 +4,12 @@ import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/product/core/service';
 import {toast} from 'react-toastify';
-import {IProduct} from '@/app/modules/product/core/model/product.ts';
+import {
+  IFeatureProduct,
+  IProduct,
+  IProductPayload,
+  IUpdateProductProfile
+} from '@/app/modules/product/core/model/product.ts';
 import {initProduct, initProductPayload} from '@/app/modules/product/core/content/product.ts';
 import {IProductOption} from '@/app/modules/product/core/model/productOption.ts';
 
@@ -12,8 +17,10 @@ const useProductApiHook = () => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
   const [openDialog, setOpenDialog] = useState<boolean>(false);
+  const [openUpdateDialog, setOpenUpdateDialog] = useState<boolean>(false);
+  const [openFeatureDialog, setOpenFeatureDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
-  const [selectedItem, setSelectedItem] = useState<IProduct>(initProduct);
+  const [selectedItem, setSelectedItem] = useState<IProduct | IUpdateProductProfile | IFeatureProduct>(initProduct);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
     page: 1,
     perPage: 10,
@@ -31,7 +38,7 @@ const useProductApiHook = () => {
   // ------------------------- methods --------------------------------
   const getProductsApi = () => {
     setLoading(true);
-    const payload = {
+    const payload: IProductPayload = {
       ...initProductPayload,
       page: paginationModel.page,
       perPage: paginationModel.perPage
@@ -77,13 +84,41 @@ const useProductApiHook = () => {
     }, 500);
   };
   
-  const updateProduct = (item: IProduct) => {
-    setSelectedItem(item);
-    setOpenDialog(true);
+  const showUpdateDialog = (item: IProduct) => {
+    setSelectedItem({
+      pkId: item.pkId ?? 0,
+      name: item.name,
+      barcode: item.barcode,
+      description: item.description,
+      state: item.state
+    });
+    setTimeout(() => {
+      setOpenUpdateDialog(true);
+    }, 500);
+  };
+  
+  const showDialogFeature = (item: IProduct) => {
+    setSelectedItem({
+      barcode: item.barcode,
+      item1: item.item1 ?? '',
+      item2: item.item2 ?? '',
+      item3: item.item3 ?? '',
+      item4: item.item4 ?? '',
+      item5: item.item5 ?? '',
+      item6: item.item6 ?? '',
+      item7: item.item7 ?? '',
+      item8: item.item8 ?? '',
+      item9: item.item9 ?? '',
+      item10: item.item10 ?? ''
+    });
+    setTimeout(() => {
+      setOpenFeatureDialog(true);
+    }, 500);
   };
   
   const onSubmit = () => {
     setOpenDialog(false);
+    setOpenUpdateDialog(false);
     getProductsApi();
   };
   
@@ -92,10 +127,10 @@ const useProductApiHook = () => {
     setSelectedItem(item);
   };
   const deleteItem = () => {
-    if (selectedItem?.pkId) {
-      deleteProduct(selectedItem.pkId, {
+    if ((selectedItem as IProduct)?.pkId) {
+      deleteProduct((selectedItem as IProduct)?.pkId ?? 0, {
         onSuccess: () => {
-          toast.success(`  محصول${selectedItem.name}با موفقیت حذف شد  `);
+          toast.success(`  محصول${(selectedItem as IProduct).name}با موفقیت حذف شد  `);
           setDeleteDialog(false);
           getProductsApi();
         }
@@ -110,6 +145,8 @@ const useProductApiHook = () => {
   
   return {
     openDialog,
+    openUpdateDialog,
+    openFeatureDialog,
     deleteDialog,
     pageCount,
     products,
@@ -118,12 +155,15 @@ const useProductApiHook = () => {
     paginationModel,
     setPaginationModel,
     setOpenDialog,
+    setOpenUpdateDialog,
+    setOpenFeatureDialog,
     selectedItem,
     setDeleteDialog,
     deleteItem,
     showDialogDelete,
     onSubmit,
-    updateProduct,
+    showUpdateDialog,
+    showDialogFeature,
     addProduct
   };
 };

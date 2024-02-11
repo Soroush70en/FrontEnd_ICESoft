@@ -7,7 +7,6 @@ export const validationSchemaProduct = yup.object({
     .required('وارد کردن کدینگ کالا الزامی است'),
   name: yup
     .string()
-    .min(5, 'نام محصول باید حداقل 5 کاراکتر باشد')
     .required('وارد کردن نام محصول الزامی است'),
   fk_PBrand: yup
     .number()
@@ -22,7 +21,6 @@ export const validationSchemaProduct = yup.object({
     .required('وارد کردن بارکد الزامی است'),
   description: yup
     .string()
-    .min(5, 'توضیحات باید حداقل 5 کاراکتر باشد')
     .required('وارد کردن توضیحات الزامی است'),
   item1: yup
     .string(),
@@ -47,6 +45,47 @@ export const validationSchemaProduct = yup.object({
   state: yup
     .boolean()
 });
+
+export const validationSchemaFeatureProduct = yup.object({
+  barcode: yup
+    .string()
+    .required('وارد کردن بارکد الزامی است'),
+  item1: yup
+    .string(),
+  item2: yup
+    .string(),
+  item3: yup
+    .string(),
+  item4: yup
+    .string(),
+  item5: yup
+    .string(),
+  item6: yup
+    .string(),
+  item7: yup
+    .string(),
+  item8: yup
+    .string(),
+  item9: yup
+    .string(),
+  item10: yup
+    .string()
+});
+export const validationSchemaUpdateProduct = yup.object({
+  pkId: yup
+    .number(),
+  name: yup
+    .string()
+    .required('وارد کردن نام محصول الزامی است'),
+  barcode: yup
+    .string()
+    .required('وارد کردن بارکد الزامی است'),
+  description: yup
+    .string()
+    .required('وارد کردن توضیحات الزامی است'),
+  state: yup
+    .boolean()
+});
 export const ProductTableHeader: IHeaderCell[] = [
   {
     id: 'row',
@@ -68,16 +107,6 @@ export const ProductTableHeader: IHeaderCell[] = [
     label: 'بارکد',
     textAlign: 'center'
   },
-  // {
-  //   id: 'discart',
-  //   label: 'تخفیف',
-  //   textAlign: 'center'
-  // },
-  // {
-  //   id: 'realCost',
-  //   label: 'قیمت واقعی',
-  //   textAlign: 'center'
-  // },
   {
     id: 'description',
     label: 'توضیحات',
@@ -125,6 +154,7 @@ export const initProduct = {
 
 export const initProductPayload = {
   brandId: null,
+  itemCode: null,
   typeId: null,
   tempId: null,
   name: null,

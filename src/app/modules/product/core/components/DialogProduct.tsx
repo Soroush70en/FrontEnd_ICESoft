@@ -55,16 +55,6 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
           }
         }
       });
-      // else {
-      //   editProduct({...values} as IProduct, {
-      //     onSuccess: (res) => {
-      //       if (res) {
-      //         toast.success(` برند${values.name} با موفقیت بروزرسانی شد `);
-      //         onChange();
-      //       }
-      //     }
-      //   });
-      // }
     }
   });
   const handleChange = (_event: SyntheticEvent, newValue: number) => {
@@ -265,10 +255,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       variant="outlined"
                       label="آپشن اضافه 1"
                       name="item1"
+                      value={formik.values.item1}
                       onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={formik.touched.item1 && Boolean(formik.errors.item1)}
-                      helperText={formik.touched.item1 && formik.errors.item1}/>
+                      onBlur={formik.handleBlur}/>
                   </Box>
                 </Grid>
                 <Grid item xs={6}>
@@ -279,10 +268,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       variant="outlined"
                       label="آپشن اضافه 2"
                       name="item2"
+                      value={formik.values.item2}
                       onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={formik.touched.item2 && Boolean(formik.errors.item2)}
-                      helperText={formik.touched.item2 && formik.errors.item2}/>
+                      onBlur={formik.handleBlur}/>
                   </Box>
                 </Grid>
                 <Grid item xs={6}>
@@ -293,10 +281,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       variant="outlined"
                       label="آپشن اضافه 3"
                       name="item3"
+                      value={formik.values.item3}
                       onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={formik.touched.item3 && Boolean(formik.errors.item3)}
-                      helperText={formik.touched.item3 && formik.errors.item3}/>
+                      onBlur={formik.handleBlur}/>
                   </Box>
                 </Grid>
                 <Grid item xs={6}>
@@ -307,10 +294,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       variant="outlined"
                       label="آپشن اضافه 4"
                       name="item4"
+                      value={formik.values.item4}
                       onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={formik.touched.item4 && Boolean(formik.errors.item4)}
-                      helperText={formik.touched.item4 && formik.errors.item4}/>
+                      onBlur={formik.handleBlur}/>
                   </Box>
                 </Grid>
                 <Grid item xs={6}>
@@ -321,10 +307,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       variant="outlined"
                       label="آپشن اضافه 5"
                       name="item5"
+                      value={formik.values.item5}
                       onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={formik.touched.item5 && Boolean(formik.errors.item5)}
-                      helperText={formik.touched.item5 && formik.errors.item5}/>
+                      onBlur={formik.handleBlur}/>
                   </Box>
                 </Grid>
                 <Grid item xs={6}>
@@ -335,10 +320,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       variant="outlined"
                       label="آپشن اضافه 6"
                       name="item6"
+                      value={formik.values.item6}
                       onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={formik.touched.item6 && Boolean(formik.errors.item6)}
-                      helperText={formik.touched.item6 && formik.errors.item6}/>
+                      onBlur={formik.handleBlur}/>
                   </Box>
                 </Grid>
                 <Grid item xs={6}>
@@ -349,10 +333,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       variant="outlined"
                       label="آپشن اضافه 7"
                       name="item7"
+                      value={formik.values.item7}
                       onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={formik.touched.item7 && Boolean(formik.errors.item7)}
-                      helperText={formik.touched.item7 && formik.errors.item7}/>
+                      onBlur={formik.handleBlur}/>
                   </Box>
                 </Grid>
                 <Grid item xs={6}>
@@ -363,10 +346,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       variant="outlined"
                       label="آپشن اضافه 8"
                       name="item8"
+                      value={formik.values.item8}
                       onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={formik.touched.item8 && Boolean(formik.errors.item8)}
-                      helperText={formik.touched.item8 && formik.errors.item8}/>
+                      onBlur={formik.handleBlur}/>
                   </Box>
                 </Grid>
                 <Grid item xs={6}>
@@ -377,10 +359,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       variant="outlined"
                       label="آپشن اضافه 9"
                       name="item9"
+                      value={formik.values.item9}
                       onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={formik.touched.item9 && Boolean(formik.errors.item9)}
-                      helperText={formik.touched.item9 && formik.errors.item9}/>
+                      onBlur={formik.handleBlur}/>
                   </Box>
                 </Grid>
                 <Grid item xs={6}>
@@ -391,10 +372,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       variant="outlined"
                       label="آپشن اضافه 10"
                       name="item10"
+                      value={formik.values.item10}
                       onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      error={formik.touched.item10 && Boolean(formik.errors.item10)}
-                      helperText={formik.touched.item10 && formik.errors.item10}/>
+                      onBlur={formik.handleBlur}/>
                   </Box>
                 </Grid>
               </Grid>

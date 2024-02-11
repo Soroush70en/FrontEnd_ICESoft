@@ -1,6 +1,11 @@
 import apiService from '@/core/services';
-import {IProductOptionPayload, IProductOption} from '@/app/modules/product/core/model/productOption.ts';
-import {IGetProduct, IProduct} from '@/app/modules/product/core/model/product.ts';
+import {IProductOption, IProductOptionPayload} from '@/app/modules/product/core/model/productOption.ts';
+import {
+  IProduct,
+  IProductPayload,
+  IUpdateFeatureProduct,
+  IUpdateProductProfile
+} from '@/app/modules/product/core/model/product.ts';
 
 // products brand api url
 const PRODUCT_PREFIX = 'Product/';
@@ -8,8 +13,8 @@ const PRODUCT_PREFIX = 'Product/';
 // product
 export const GET_PRODUCTS = 'GetProducts';
 export const INSERT_PRODUCT = 'InsertProducts';
-export const UPDATE_PRODUCT = 'UpdateProduct';
-export const UPDATE_PRODUCT_VARIABLES = 'UpdateProductVariables';
+export const UPDATE_PRODUCT_PROFILE = 'UpdateProductProfile';
+export const UPDATE_PRODUCT_FEATURE = 'UpdateProductOptions';
 export const DELETE_PRODUCT = (id: number) => `DeleteProducts?PkId=${id}`;
 // product brands
 export const GET_PRODUCT_BRAND = 'GetProductBrand';
@@ -26,15 +31,17 @@ export const DELETE_PRODUCT_TYPE = (id: number) => `DeleteProductType?PkId=${id}
 
 export const apis = {
   products: {
-    get: (data: IGetProduct) => {
+    get: (data: IProductPayload) => {
       return apiService.post(PRODUCT_PREFIX + GET_PRODUCTS, data);
     },
-    
     create: (payload: IProduct) => {
       return apiService.post(PRODUCT_PREFIX + INSERT_PRODUCT, [payload]);
     },
-    edit: (payload: IProduct) => {
-      return apiService.put(PRODUCT_PREFIX + UPDATE_PRODUCT, payload);
+    edit: (payload: IUpdateProductProfile) => {
+      return apiService.put(PRODUCT_PREFIX + UPDATE_PRODUCT_PROFILE, payload);
+    },
+    editFeature: (payload: IUpdateFeatureProduct) => {
+      return apiService.put(PRODUCT_PREFIX + UPDATE_PRODUCT_FEATURE, payload);
     },
     delete: (id: number) => {
       return apiService.delete(PRODUCT_PREFIX + DELETE_PRODUCT(id));

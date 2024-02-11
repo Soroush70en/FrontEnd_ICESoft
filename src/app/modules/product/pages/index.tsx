@@ -19,6 +19,9 @@ import DialogActions from '@mui/material/DialogActions';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
+import DiscountIcon from '@mui/icons-material/Discount';
+import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
 
 // in base theme
 import TableList from '@/core/components/table-list';
@@ -31,12 +34,18 @@ import DialogProduct from '@/app/modules/product/core/components/DialogProduct.t
 import {ProductTableHeader} from '@/app/modules/product/core/content/product.ts';
 import useProductApiHook from '@/app/modules/product/core/hook/useProductApiHook.ts';
 import {getRowPerItem} from '@/core/helper';
+import Grid from '@mui/material/Grid';
+import {IFeatureProduct, IProduct, IUpdateProductProfile} from '@/app/modules/product/core/model/product.ts';
+import DialogUpdateProduct from '@/app/modules/product/core/components/DialogUpdateProduct.tsx';
+import DialogUpdateFeature from '@/app/modules/product/core/components/DialogUpdateFeature.tsx';
 
 const Product = () => {
   
   // ------------------------- useHook --------------------------------
   const {
     openDialog,
+    openUpdateDialog,
+    openFeatureDialog,
     deleteDialog,
     pageCount,
     products,
@@ -45,10 +54,13 @@ const Product = () => {
     paginationModel,
     setPaginationModel,
     setOpenDialog,
+    setOpenUpdateDialog,
+    setOpenFeatureDialog,
     selectedItem,
     setDeleteDialog,
     addProduct,
-    updateProduct,
+    showUpdateDialog,
+    showDialogFeature,
     deleteItem,
     showDialogDelete,
     onSubmit
@@ -75,22 +87,47 @@ const Product = () => {
                     <TableCell align="center">{item.itemCode}</TableCell>
                     <TableCell align="center">{item.name}</TableCell>
                     <TableCell align="center">{item.barcode}</TableCell>
-                    {/* <TableCell align="center">{item.discart?.toLocaleString()}</TableCell>*/}
-                    {/* <TableCell align="center">{item.realCost?.toLocaleString()}</TableCell>*/}
                     <TableCell align="center">{item.description}</TableCell>
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
                     <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
-                      <Tooltip arrow title="ویرایش محصول">
-                        <IconButton color="warning" onClick={() => updateProduct(item)}>
-                          <EditIcon/>
-                        </IconButton>
-                      </Tooltip>
-                      <Tooltip arrow title="حذف محصول">
-                        <IconButton color="error" onClick={() => showDialogDelete(item)}>
-                          <DeleteIcon/>
-                        </IconButton>
-                      </Tooltip>
+                      <Grid container spacing={'10px'}>
+                        <Grid item sm={6} lg={4}>
+                          <Tooltip arrow title="ویرایش محصول">
+                            <IconButton color="warning" onClick={() => showUpdateDialog(item)}>
+                              <EditIcon/>
+                            </IconButton>
+                          </Tooltip>
+                        </Grid>
+                        {/* <Grid item sm={6} lg={4}>*/}
+                        {/*  <Tooltip arrow title="تعیین قیمت">*/}
+                        {/*    <IconButton color="success" onClick={() => showDialogDelete(item)}>*/}
+                        {/*      <AttachMoneyIcon/>*/}
+                        {/*    </IconButton>*/}
+                        {/*  </Tooltip>*/}
+                        {/* </Grid>*/}
+                        {/* <Grid item sm={6} lg={4}>*/}
+                        {/*  <Tooltip arrow title="تعیین تخفیف">*/}
+                        {/*    <IconButton color="info" onClick={() => showDialogDelete(item)}>*/}
+                        {/*      <DiscountIcon/>*/}
+                        {/*    </IconButton>*/}
+                        {/*  </Tooltip>*/}
+                        {/* </Grid>*/}
+                        <Grid item sm={6} lg={4}>
+                          <Tooltip arrow title="اضافه کردن ویژگی">
+                            <IconButton color="secondary" onClick={() => showDialogFeature(item)}>
+                              <AutoFixHighIcon/>
+                            </IconButton>
+                          </Tooltip>
+                        </Grid>
+                        <Grid item sm={6} lg={4}>
+                          <Tooltip arrow title="حذف محصول">
+                            <IconButton color="error" onClick={() => showDialogDelete(item)}>
+                              <DeleteIcon/>
+                            </IconButton>
+                          </Tooltip>
+                        </Grid>
+                      </Grid>
                     </TableCell>
                   </TableRow>
                 ))
@@ -110,11 +147,16 @@ const Product = () => {
         </Card>
       </Box>
       <DialogProduct open={openDialog} setOpenDialog={setOpenDialog}
-        selectedItem={selectedItem}
+        selectedItem={selectedItem as IProduct}
         productsType={productsType}
         productsBrand={productsBrand}
         onChange={onSubmit}
       />
+      <DialogUpdateProduct open={openUpdateDialog} setOpenDialog={setOpenUpdateDialog}
+        selectedItem={selectedItem as IUpdateProductProfile} onChange={onSubmit}/>
+      
+      <DialogUpdateFeature open={openFeatureDialog} setOpenDialog={setOpenFeatureDialog}
+        selectedItem={selectedItem as IFeatureProduct} onChange={onSubmit}/>
       
       <Dialog
         sx={{'& .MuiDialog-paper': {width: '350px'}}}
@@ -122,7 +164,7 @@ const Product = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف محصول${selectedItem.name}`}</DialogTitle>
+        <DialogTitle>{` حذف محصول${(selectedItem as IProduct).name}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
             آیا از حذف این محصول اطمینان دارید؟

@@ -35,3 +35,29 @@ export interface IProductPayload {
   page: number,
   perPage: number
 }
+
+export interface IUpdateProductProfile {
+  pkId: number,
+  name: string,
+  barcode: string,
+  description: string,
+  state: boolean
+}
+
+export interface IFeatureProduct {
+  barcode: string,
+  item1: null | string,
+  item2: null | string,
+  item3: null | string,
+  item4: null | string,
+  item5: null | string,
+  item6: null | string,
+  item7: null | string,
+  item8: null | string,
+  item9: null | string,
+  item10: null | string,
+}
+
+export interface IUpdateFeatureProduct {
+  products: IFeatureProduct[];
+}
