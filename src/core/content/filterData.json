@@ -195,9 +195,9 @@
     "fields": {
       "name": "",
       "barcode": "",
+      "itemCode": "",
       "brandId": "",
       "typeId": "",
-      "tempId": "",
       "state": true
     },
     "list": [
@@ -205,15 +205,22 @@
         "fieldName": "name",
         "type": "INPUT",
         "params": {},
-        "size": 2,
+        "size": 3,
         "order": 1
+      },
+      {
+        "fieldName": "itemCode",
+        "type": "INPUT",
+        "params": {},
+        "size": 3,
+        "order": 2
       },
       {
         "fieldName": "barcode",
         "type": "INPUT",
         "params": {},
-        "size": 2,
-        "order": 2
+        "size": 3,
+        "order": 3
       },
       {
         "fieldName": "brandId",
@@ -223,8 +230,8 @@
           "itemCode": null,
           "state": true
         },
-        "size": 2,
-        "order": 3
+        "size": 3,
+        "order": 4
       },
       {
         "fieldName": "typeId",
@@ -233,22 +240,15 @@
           "title": null,
           "state": true
         },
-        "size": 2,
-        "order": 4
-      },
-      {
-        "fieldName": "tempId",
-        "type": "SELECT",
-        "params": {},
-        "size": 2,
+        "size": 3,
         "order": 5
       },
       {
         "fieldName": "state",
         "type": "SELECT",
         "params": {},
-        "size": 2,
-        "order": 6
+        "size": 3,
+        "order": 7
       }
     ]
   },
@@ -286,6 +286,29 @@
         },
         "size": 2,
         "order": 3
+      },
+      {
+        "fieldName": "state",
+        "type": "SELECT",
+        "params": {},
+        "size": 2,
+        "order": 4
+      }
+    ]
+  },
+  {
+    "page": "template",
+    "fields": {
+      "name": "",
+      "state": true
+    },
+    "list": [
+      {
+        "fieldName": "name",
+        "type": "INPUT",
+        "params": {},
+        "size": 2,
+        "order": 1
       },
       {
         "fieldName": "state",
