@@ -2,16 +2,17 @@ import {useContext, useEffect, useState} from 'react';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
-import {apis} from '@/app/modules/product/core/service';
+import {apis} from '@/app/modules/products/core/service';
 import {toast} from 'react-toastify';
 import {
   IFeatureProduct,
   IProduct,
   IProductPayload,
   IUpdateProductProfile
-} from '@/app/modules/product/core/model/product.ts';
-import {initProduct, initProductPayload} from '@/app/modules/product/core/content/product.ts';
-import {IProductOption} from '@/app/modules/product/core/model/productOption.ts';
+} from '@/app/modules/products/core/model/product.ts';
+import {initProduct, initProductPayload} from '@/app/modules/products/core/content/product.ts';
+import {IProductOption} from '@/app/modules/products/core/model/productOption.ts';
+import DataFilterFile from '@/core/content/filterData.json';
 
 const useProductApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -30,6 +31,11 @@ const useProductApiHook = () => {
   const [products, setProducts] = useState<IProduct[] | []>([]);
   const [productsType, setProductsType] = useState<IProductOption[] | []>([]);
   const [productsBrand, setProductsBrand] = useState<IProductOption[] | []>([]);
+  const [payload, setPayload] = useState<IProductPayload>({
+    ...initProductPayload,
+    page: paginationModel.page,
+    perPage: paginationModel.perPage
+  });
   // ------------------------- mutation --------------------------------
   const {mutate: getProducts} = useMutation(apis.products.get);
   const {mutate: deleteProduct} = useMutation(apis.products.delete);
@@ -38,11 +44,6 @@ const useProductApiHook = () => {
   // ------------------------- methods --------------------------------
   const getProductsApi = () => {
     setLoading(true);
-    const payload: IProductPayload = {
-      ...initProductPayload,
-      page: paginationModel.page,
-      perPage: paginationModel.perPage
-    };
     getProducts({...payload}, {
       onSuccess: (response) => {
         setProducts(response.data?.data?.data);
@@ -137,6 +138,8 @@ const useProductApiHook = () => {
       });
     }
   };
+  const dataFilter = DataFilterFile.find(item => item.page === 'product');
+  
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     getProductsApi();
@@ -149,10 +152,13 @@ const useProductApiHook = () => {
     openFeatureDialog,
     deleteDialog,
     pageCount,
+    payload,
+    dataFilter,
     products,
     productsBrand,
     productsType,
     paginationModel,
+    setPayload,
     setPaginationModel,
     setOpenDialog,
     setOpenUpdateDialog,
@@ -164,7 +170,8 @@ const useProductApiHook = () => {
     onSubmit,
     showUpdateDialog,
     showDialogFeature,
-    addProduct
+    addProduct,
+    getProductsApi
   };
 };
 

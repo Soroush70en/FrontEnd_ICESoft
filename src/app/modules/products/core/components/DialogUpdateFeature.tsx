@@ -9,12 +9,12 @@ import {Dispatch, FC, SetStateAction, useEffect} from 'react';
 import {useFormik} from 'formik';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
-import {IFeatureProduct, IUpdateFeatureProduct} from '@/app/modules/product/core/model/product.ts';
+import {IFeatureProduct, IUpdateFeatureProduct} from '@/app/modules/products/core/model/product.ts';
 import Grid from '@mui/material/Grid';
 import CloseIcon from '@mui/icons-material/Close';
-import {validationSchemaFeatureProduct} from '@/app/modules/product/core/content/product.ts';
+import {validationSchemaFeatureProduct} from '@/app/modules/products/core/content/product.ts';
 import {toast} from 'react-toastify';
-import {apis} from '@/app/modules/product/core/service';
+import {apis} from '@/app/modules/products/core/service';
 import {useMutation} from '@tanstack/react-query';
 
 type Props = {

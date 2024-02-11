@@ -9,15 +9,15 @@ import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import {Dispatch, FC, SetStateAction, useEffect} from 'react';
 import {useMutation} from '@tanstack/react-query';
-import {apis} from '@/app/modules/product/core/service';
+import {apis} from '@/app/modules/products/core/service';
 import {useFormik} from 'formik';
 import {toast} from 'react-toastify';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
-import {IUpdateProductProfile} from '@/app/modules/product/core/model/product.ts';
+import {IUpdateProductProfile} from '@/app/modules/products/core/model/product.ts';
 import Grid from '@mui/material/Grid';
 import CloseIcon from '@mui/icons-material/Close';
-import {validationSchemaUpdateProduct} from '@/app/modules/product/core/content/product.ts';
+import {validationSchemaUpdateProduct} from '@/app/modules/products/core/content/product.ts';
 
 type Props = {
   open: boolean,

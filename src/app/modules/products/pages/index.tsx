@@ -19,8 +19,6 @@ import DialogActions from '@mui/material/DialogActions';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
-import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
-import DiscountIcon from '@mui/icons-material/Discount';
 import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
 
 // in base theme
@@ -30,14 +28,16 @@ import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
 
 // module
-import DialogProduct from '@/app/modules/product/core/components/DialogProduct.tsx';
-import {ProductTableHeader} from '@/app/modules/product/core/content/product.ts';
-import useProductApiHook from '@/app/modules/product/core/hook/useProductApiHook.ts';
+import DialogProduct from '@/app/modules/products/core/components/DialogProduct.tsx';
+import {ProductTableHeader} from '@/app/modules/products/core/content/product.ts';
+import useProductApiHook from '@/app/modules/products/core/hook/useProductApiHook.ts';
 import {getRowPerItem} from '@/core/helper';
 import Grid from '@mui/material/Grid';
-import {IFeatureProduct, IProduct, IUpdateProductProfile} from '@/app/modules/product/core/model/product.ts';
-import DialogUpdateProduct from '@/app/modules/product/core/components/DialogUpdateProduct.tsx';
-import DialogUpdateFeature from '@/app/modules/product/core/components/DialogUpdateFeature.tsx';
+import {IFeatureProduct, IProduct, IUpdateProductProfile} from '@/app/modules/products/core/model/product.ts';
+import DialogUpdateProduct from '@/app/modules/products/core/components/DialogUpdateProduct.tsx';
+import DialogUpdateFeature from '@/app/modules/products/core/components/DialogUpdateFeature.tsx';
+import {ChangeEvent} from 'react';
+import FilterTable from '@/core/components/filter/FilterTable.tsx';
 
 const Product = () => {
   
@@ -48,16 +48,20 @@ const Product = () => {
     openFeatureDialog,
     deleteDialog,
     pageCount,
+    payload,
+    dataFilter,
     products,
     productsBrand,
     productsType,
     paginationModel,
+    setPayload,
     setPaginationModel,
     setOpenDialog,
     setOpenUpdateDialog,
     setOpenFeatureDialog,
     selectedItem,
     setDeleteDialog,
+    getProductsApi,
     addProduct,
     showUpdateDialog,
     showDialogFeature,
@@ -65,6 +69,18 @@ const Product = () => {
     showDialogDelete,
     onSubmit
   } = useProductApiHook();
+  
+  // ------------------- methods --------------------
+  const onChangeFilter = (value: string, label: string) => {
+    const params = {...payload};
+    (params as any)[label] = value;
+    setPayload({...params});
+  };
+  
+  const onchangePagination = (_event: ChangeEvent<unknown>, newPage: number) => {
+    setPaginationModel((perItem) => ({...perItem, page: newPage}));
+    setPayload((perItem) => ({...perItem, page: newPage}));
+  };
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
@@ -76,6 +92,7 @@ const Product = () => {
                 افزودن محصول جدید
               </Button>
             </Box>
+            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getProductsApi}/>
           </Stack>
           <CardContent>
             <TableList headerCells={ProductTableHeader}>
@@ -137,11 +154,11 @@ const Product = () => {
             </TableList>
             {products.length > 0 &&
               <Box position={'relative'}>
-                <CustomPagination pageCount={pageCount} pagination={paginationModel}
-                  onChangePage={(_event, page) => setPaginationModel({
-                    ...paginationModel,
-                    page: page
-                  })}/>
+                {products.length > 0 &&
+                  <Box position={'relative'}>
+                    <CustomPagination pageCount={pageCount} pagination={paginationModel}
+                      onChangePage={onchangePagination}/>
+                  </Box>}
               </Box>}
           </CardContent>
         </Card>

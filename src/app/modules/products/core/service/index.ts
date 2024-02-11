@@ -1,11 +1,11 @@
 import apiService from '@/core/services';
-import {IProductOption, IProductOptionPayload} from '@/app/modules/product/core/model/productOption.ts';
+import {IProductOption, IProductOptionPayload} from '@/app/modules/products/core/model/productOption.ts';
 import {
   IProduct,
   IProductPayload,
   IUpdateFeatureProduct,
   IUpdateProductProfile
-} from '@/app/modules/product/core/model/product.ts';
+} from '@/app/modules/products/core/model/product.ts';
 
 // products brand api url
 const PRODUCT_PREFIX = 'Product/';

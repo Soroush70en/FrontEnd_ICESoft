@@ -9,23 +9,23 @@ import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import {Dispatch, FC, SetStateAction, SyntheticEvent, useEffect, useState} from 'react';
 import {useMutation} from '@tanstack/react-query';
-import {apis} from '@/app/modules/product/core/service';
+import {apis} from '@/app/modules/products/core/service';
 import {useFormik} from 'formik';
 import {toast} from 'react-toastify';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
-import {IProduct} from '@/app/modules/product/core/model/product.ts';
+import {IProduct} from '@/app/modules/products/core/model/product.ts';
 import Grid from '@mui/material/Grid';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
-import {IProductOption} from '@/app/modules/product/core/model/productOption.ts';
+import {IProductOption} from '@/app/modules/products/core/model/productOption.ts';
 import CloseIcon from '@mui/icons-material/Close';
 import Tab from '@mui/material/Tab';
-import ProductTab from '@/app/modules/product/core/components/ProductTab.tsx';
-import {TabList} from '@/app/modules/product/core/styled';
-import {validationSchemaProduct} from '@/app/modules/product/core/content/product.ts';
+import ProductTab from '@/app/modules/products/core/components/ProductTab.tsx';
+import {TabList} from '@/app/modules/products/core/styled';
+import {validationSchemaProduct} from '@/app/modules/products/core/content/product.ts';
 
 type Props = {
   open: boolean,

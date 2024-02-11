@@ -20,13 +20,13 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 
 // in modules
-import DialogProductOption from '@/app/modules/product/core/components/DialogProductOption.tsx';
+import DialogProductOption from '@/app/modules/products/core/components/DialogProductOption.tsx';
 import TableList from '@/core/components/table-list';
-import {initProductOption, ProductOptionTableHeader} from '@/app/modules/product/core/content/productOption.ts';
+import {initProductOption, ProductOptionTableHeader} from '@/app/modules/products/core/content/productOption.ts';
 import TableRowsLoader from '@/core/components/table-skeleton';
 import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
-import useProductOptionApiHook from '@/app/modules/product/core/hook/useProductOptionApiHook.ts';
+import useProductOptionApiHook from '@/app/modules/products/core/hook/useProductOptionApiHook.ts';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {ChangeEvent} from 'react';
 import {getRowPerItem} from '@/core/helper';

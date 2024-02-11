@@ -11,12 +11,12 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
-import {apis} from '@/app/modules/product/core/service';
-import {IProductOption} from '@/app/modules/product/core/model/productOption.ts';
+import {apis} from '@/app/modules/products/core/service';
+import {IProductOption} from '@/app/modules/products/core/model/productOption.ts';
 import {useMutation} from '@tanstack/react-query';
 import {useFormik} from 'formik';
 import {toast} from 'react-toastify';
-import {validationSchemaProductOption} from '@/app/modules/product/core/content/productOption.ts';
+import {validationSchemaProductOption} from '@/app/modules/products/core/content/productOption.ts';
 
 type Props = {
   open: boolean,

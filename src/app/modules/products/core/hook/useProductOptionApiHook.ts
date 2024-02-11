@@ -1,11 +1,11 @@
 import {useContext, useEffect, useState} from 'react';
-import {IProductOption, IProductOptionPayload} from '@/app/modules/product/core/model/productOption.ts';
+import {IProductOption, IProductOptionPayload} from '@/app/modules/products/core/model/productOption.ts';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
-import {apis} from '@/app/modules/product/core/service';
+import {apis} from '@/app/modules/products/core/service';
 import {toast} from 'react-toastify';
-import {initProductOption, initProductOptionPayload} from '@/app/modules/product/core/content/productOption.ts';
+import {initProductOption, initProductOptionPayload} from '@/app/modules/products/core/content/productOption.ts';
 import DataFilterFile from '@/core/content/filterData.json';
 
 type PageName = 'productType' | 'productBrand'
