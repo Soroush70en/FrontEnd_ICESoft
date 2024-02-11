@@ -3,8 +3,7 @@ import * as yup from 'yup';
 
 export const validationSchemaEPaper = yup.object({
   tagId: yup
-    .string()
-    .required('وارد کردن تگ دستگاه الزامی است'),
+    .string(),
   itemCode: yup
     .string()
     .required('وارد کردن کدینگ الزامی است'),
@@ -17,14 +16,14 @@ export const validationSchemaEPaper = yup.object({
   state: yup
     .boolean(),
   fk_Product: yup
-    .string()
+    .number()
     .required('وارد کردن مشخصه کالا الزامی است'),
-  fk_Ap: yup
-    .string()
-    .required('وارد کردن مشخصه نقطه دسترسی الزامی است')
-  // fk_Template: yup
-  //   .string()
-  //   .required('وارد کردن مشخصه تمپلیت الزامی است')
+  fk_AP: yup
+    .number()
+    .required('وارد کردن مشخصه نقطه دسترسی الزامی است'),
+  fk_Template: yup
+    .number()
+    .required('وارد کردن مشخصه تمپلیت الزامی است')
 });
 export const EPaperTableHeader: IHeaderCell[] = [
   {

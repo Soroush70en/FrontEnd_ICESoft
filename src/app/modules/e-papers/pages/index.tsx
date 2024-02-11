@@ -53,9 +53,10 @@ const EPapers = () => {
     selectedItem,
     products,
     aps,
+    templates,
     setDeleteDialog,
     addEPaper,
-    getEPapers,
+    getEPapersApi,
     updateEPaper,
     deleteItem,
     showDialogDelete,
@@ -84,7 +85,7 @@ const EPapers = () => {
                 افزودن برند جدید
               </Button>
             </Box>
-            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getEPapers}/>
+            <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getEPapersApi}/>
           </Stack>
           <CardContent>
             <TableList headerCells={EPaperTableHeader}>
@@ -128,6 +129,7 @@ const EPapers = () => {
         selectedItem={selectedItem}
         products={products}
         aps={aps}
+        templates={templates}
         onChange={onSubmit}
       />
       

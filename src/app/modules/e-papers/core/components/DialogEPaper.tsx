@@ -25,6 +25,7 @@ import MenuItem from '@mui/material/MenuItem';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {IProduct} from '@/app/modules/products/core/model/product.ts';
 import {IAP} from '@/app/modules/access-points/core/model';
+import {ITemplate} from '@/app/modules/templates/core/model';
 
 type Props = {
   open: boolean,
@@ -33,10 +34,11 @@ type Props = {
   selectedItem: IEPaper,
   products: IProduct[],
   aps: IAP[],
+  templates: ITemplate[],
   onChange: () => void,
 }
 const DialogEPaper: FC<Props> = ({
-  open, setOpenDialog, mode, selectedItem, products, aps, onChange
+  open, setOpenDialog, mode, selectedItem, products, aps, templates, onChange
 }) =>
 {
   // ------------------- variables --------------------
@@ -76,7 +78,8 @@ const DialogEPaper: FC<Props> = ({
       }
     }
   });
-    // ------------------------- useEffects --------------------------------
+  console.log(formik.errors, formik.values, 'errors');
+  // ------------------------- useEffects --------------------------------
   useEffect(() => {
     formik.setValues(selectedItem);
   }, [selectedItem]);
@@ -128,8 +131,8 @@ const DialogEPaper: FC<Props> = ({
                   value={formik.values.tagId}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
-                  error={formik.touched.tagId && Boolean(formik.errors.tagId)}
-                  helperText={formik.touched.tagId && formik.errors.tagId}/>
+                  error={!formik.values.tagId}
+                  helperText={formik.values.tagId ? '' : 'وارد کردن مشخصه دستگاه الزامی است'}/>
               </Box>
             </>
           )}
@@ -173,10 +176,10 @@ const DialogEPaper: FC<Props> = ({
                 id="fk_AP"
                 label="مشخصه نقطه دسترسی"
                 name="fk_AP"
-                value={formik.values?.fk_AP}
+                value={formik.values.fk_AP}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={formik.touched?.fk_AP && Boolean(formik.errors?.fk_AP)}
+                error={formik.touched.fk_AP && Boolean(formik.errors.fk_AP)}
               >
                 {aps.map((item, index) => (
                   <MenuItem value={item.pkId} key={index}>{item.name}</MenuItem>
@@ -184,24 +187,24 @@ const DialogEPaper: FC<Props> = ({
               </Select>
             </FormControl>
           </Box>
-          {/* <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>*/}
-          {/*  <FormControl fullWidth>*/}
-          {/*    <InputLabel id="Fk-Brand-label">مشخصه تمپلیت</InputLabel>*/}
-          {/*    <Select*/}
-          {/*      id="fk_Template"*/}
-          {/*      label="مشخصه تمپلیت"*/}
-          {/*      name="fk_Template"*/}
-          {/*      value={formik.values.fk_Template}*/}
-          {/*      onChange={formik.handleChange}*/}
-          {/*      onBlur={formik.handleBlur}*/}
-          {/*      error={formik.touched.fk_Template && Boolean(formik.errors.fk_Template)}*/}
-          {/*    >*/}
-          {/*      {brands.map((item) => (*/}
-          {/*        <MenuItem value={item.pkId} key={item.pkId}>{item.title}</MenuItem>*/}
-          {/*      ))}*/}
-          {/*    </Select>*/}
-          {/*  </FormControl>*/}
-          {/* </Box>*/}
+          <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
+            <FormControl fullWidth>
+              <InputLabel id="Fk-Brand-label">مشخصه تمپلیت</InputLabel>
+              <Select
+                id="fk_Template"
+                label="مشخصه تمپلیت"
+                name="fk_Template"
+                value={formik.values.fk_Template}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                error={formik.touched.fk_Template && Boolean(formik.errors.fk_Template)}
+              >
+                {templates.map((item) => (
+                  <MenuItem value={item.pkId} key={item.pkId}>{item.name}</MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </Box>
           <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
             <TextField
               id="location"

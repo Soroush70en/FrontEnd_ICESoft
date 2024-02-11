@@ -10,9 +10,12 @@ import {IEPaper, IEPaperPayload} from '@/app/modules/e-papers/core/model';
 import {initApPayload} from '@/app/modules/access-points/core/content';
 import {apis as productsApi} from '@/app/modules/products/core/service';
 import {apis as apApis} from '@/app/modules/access-points/core/service';
+import {apis as templatesApis} from '@/app/modules/templates/core/service';
 import {IProduct} from '@/app/modules/products/core/model/product.ts';
 import {IAP} from '@/app/modules/access-points/core/model';
 import {initProductPayload} from '@/app/modules/products/core/content/product.ts';
+import {initTemplatePayload} from '@/app/modules/templates/core/content';
+import {ITemplate} from '@/app/modules/templates/core/model';
 
 const useEPaperApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -30,21 +33,23 @@ const useEPaperApiHook = () => {
   const [ePapers, setEPapers] = useState<IEPaper[] | []>([]);
   const [products, setProducts] = useState<IProduct[] | []>([]);
   const [aps, setAps] = useState<IAP[] | []>([]);
+  const [templates, setTemplates] = useState<ITemplate[] | []>([]);
   const [payload, setPayload] = useState<IEPaperPayload>({
     ...initEPaperPayload,
     page: paginationModel.page,
     perPage: paginationModel.perPage
   });
   // ------------------------- mutation --------------------------------
-  const {mutate: getEPaper} = useMutation(apis.ePapers.get);
+  const {mutate: getEPapers} = useMutation(apis.ePapers.get);
   const {mutate: deleteEPaper} = useMutation(apis.ePapers.delete);
   const {mutate: getProducts} = useMutation(productsApi.products.get);
   const {mutate: getAps} = useMutation(apApis.ap.get);
+  const {mutate: getTemplates} = useMutation(templatesApis.template.get);
   
   // ------------------------- methods --------------------------------
-  const getEPapers = () => {
+  const getEPapersApi = () => {
     setLoading(true);
-    getEPaper({...payload}, {
+    getEPapers({...payload}, {
       onSuccess: (response) => {
         setEPapers(response.data?.data?.data);
         setPageCount(Math.ceil(response.data?.data?.paginate?.total / paginationModel.perPage));
@@ -57,6 +62,21 @@ const useEPaperApiHook = () => {
       }
     });
   };
+  const getTemplatesApi = () => {
+    setLoading(true);
+    const payload = {
+      ...initTemplatePayload,
+      page: 1,
+      perPage: 10000
+    };
+    getTemplates({...payload}, {
+      onSuccess: (response) => {
+        setTemplates(response.data?.data?.data);
+        setLoading(false);
+      }
+    });
+  };
+  
   const getProductsApi = () => {
     setLoading(true);
     const payload = {
@@ -82,8 +102,7 @@ const useEPaperApiHook = () => {
   };
   const addEPaper = () => {
     setMode('Insert');
-    setSelectedItem({...initEPaper, fk_Product: products[0].pkId, fk_AP: aps[0].pkId});
-    console.log({...initEPaper, fk_Product: products[0].pkId, fk_AP: aps[0].pkId}, 'init');
+    setSelectedItem({...initEPaper, fk_Product: products[0].pkId, fk_AP: aps[0].pkId, fk_Template: templates[0].pkId});
     setTimeout(() => {
       setOpenDialog(true);
     }, 500);
@@ -99,7 +118,7 @@ const useEPaperApiHook = () => {
   
   const onSubmit = () => {
     setOpenDialog(false);
-    getEPapers();
+    getEPapersApi();
   };
   
   const showDialogDelete = (item: IEPaper) => {
@@ -112,7 +131,7 @@ const useEPaperApiHook = () => {
         onSuccess: () => {
           toast.success(`  برند${selectedItem.name}با موفقیت حذف شد  `);
           setDeleteDialog(false);
-          getEPapers();
+          getEPapersApi();
         }
       });
     }
@@ -124,7 +143,8 @@ const useEPaperApiHook = () => {
   useEffect(() => {
     getProductsApi();
     getApsApi();
-    getEPapers();
+    getEPapersApi();
+    getTemplatesApi();
   }, [paginationModel.page]);
   
   return {
@@ -142,11 +162,12 @@ const useEPaperApiHook = () => {
     selectedItem,
     products,
     aps,
+    templates,
     setDeleteDialog,
     deleteItem,
     showDialogDelete,
     onSubmit,
-    getEPapers,
+    getEPapersApi,
     updateEPaper,
     addEPaper
   };

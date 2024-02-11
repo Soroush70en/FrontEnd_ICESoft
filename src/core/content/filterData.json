@@ -198,6 +198,7 @@
       "itemCode": "",
       "brandId": "",
       "typeId": "",
+      "tempId": "",
       "state": true
     },
     "list": [
@@ -242,6 +243,18 @@
         },
         "size": 3,
         "order": 5
+      },
+      {
+        "fieldName": "tempId",
+        "type": "SELECT",
+        "params": {
+          "pkId": null,
+          "ModelId": null,
+          "name": null,
+          "state": true
+        },
+        "size": 3,
+        "order": 6
       },
       {
         "fieldName": "state",

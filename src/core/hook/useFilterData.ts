@@ -52,8 +52,11 @@ const useFilterData = ({fieldName, pageName, dataParams}: Props) => {
         data: setDefaultSelectApiFilter('نوع محصول', 'Product/GetProductTypes', 'title', 'pkId'),
         type: FunctionType.API
       };
-      // case FieldNameType.TEMP_ID:
-      //   return {data: setDefaultSelectApiFilter('نام تمپلیت', ''), type: FunctionType.API};
+    case FieldNameType.TEMP_ID:
+      return {
+        data: setDefaultSelectApiFilter('تمپلیت', 'Template/GetTemplates', 'name', 'pkId'),
+        type: FunctionType.API
+      };
     default:
       return {data: setDefaultInputFilter('نام'), type: FunctionType.MANUAL};
     }
