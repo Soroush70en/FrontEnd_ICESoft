@@ -93,7 +93,18 @@ const SidebarMenu = () => {
                   to="/EPapers/"
                   startIcon={<BrandingWatermarkIcon/>}
                 >
-                  دستگاه ها
+                  کاغذهای دیجیتال
+                </Button>
+              </ListItem>
+              <ListItem>
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/templates/"
+                  startIcon={<BrandingWatermarkIcon/>}
+                >
+                  تمپلیت ها
                 </Button>
               </ListItem>
             </List>
