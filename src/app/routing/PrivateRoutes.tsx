@@ -6,9 +6,10 @@ import LoadingPage from '@/core/components/LoadingPage.tsx';
 
 const PrivateRoutes = () => {
   const BrandsRoutes = lazy(() => import('../modules/brands/BrandsRoutes.tsx'));
-  const ProductRoutes = lazy(() => import('../modules/product/ProductRoutes.tsx'));
+  const ProductRoutes = lazy(() => import('../modules/products/ProductRoutes.tsx'));
   const ApRoutes = lazy(() => import('../modules/access-points/ApRoutes.tsx'));
   const EPapersRoutes = lazy(() => import('../modules/e-papers/EPapersRoutes.tsx'));
+  const TemplatesRoutes = lazy(() => import('../modules/templates/TemplatesRoutes.tsx'));
   
   return (
     <Routes>
@@ -35,6 +36,12 @@ const PrivateRoutes = () => {
         <Route path="EPapers/*" element={
           <SuspenseView>
             <EPapersRoutes/>
+          </SuspenseView>
+        }/>
+        
+        <Route path="templates/*" element={
+          <SuspenseView>
+            <TemplatesRoutes/>
           </SuspenseView>
         }/>
         {/* <Route path='dashboard' element={<DashboardWrapper />} />*/}
