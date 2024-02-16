@@ -1,6 +1,6 @@
-import {alpha, lighten} from '@mui/system/colorManipulator';
+import {alpha} from '@mui/system/colorManipulator';
 import {Components} from '@mui/material/styles/components';
-import {colors, themeColors} from '@/core/theme/schemes/colors.ts';
+import {colors} from '@/core/theme/schemes/colors.ts';
 
 export const components: Components = {
   MuiFormHelperText: {
@@ -18,8 +18,10 @@ export const components: Components = {
       root: {
         width: '100%',
         '& .MuiInputBase-root': {
+          borderRadius: 6,
           '& input': {
-            height: '13px'
+            height: '24px',
+            padding: '8px 14px'
           }
         }
       }
@@ -29,7 +31,7 @@ export const components: Components = {
     styleOverrides: {
       root: {
         '&.MuiInputLabel-root': {
-          top: '-3px',
+          top: '-6px',
           '&.Mui-focused': {
             top: '0'
           },
@@ -43,7 +45,7 @@ export const components: Components = {
   MuiDialog: {
     styleOverrides: {
       paper: {
-        backgroundColor: lighten(themeColors.secondary, 0.8)
+        backgroundColor: 'white'
       }
     }
   },
@@ -128,7 +130,8 @@ export const components: Components = {
   MuiSelect: {
     styleOverrides: {
       root: {
-        height: '46px'
+        height: '40px',
+        borderRadius: 6
       },
       iconOutlined: {
         color: colors.alpha.black[50]
@@ -282,7 +285,7 @@ export const components: Components = {
         textTransform: 'none',
         paddingLeft: 16,
         paddingRight: 16,
-        
+        borderRadius: 6,
         '.MuiSvgIcon-root': {
           transition: 'all .2s'
         }
@@ -424,19 +427,19 @@ export const components: Components = {
       },
       elevation0: {
         boxShadow: 'none'
-      },
-      elevation: {
-        boxShadow: colors.shadows.card
-      },
-      elevation2: {
-        boxShadow: colors.shadows.cardSm
-      },
-      elevation24: {
-        boxShadow: colors.shadows.cardLg
-      },
-      outlined: {
-        boxShadow: colors.shadows.card
       }
+      // elevation: {
+      //   boxShadow: colors.shadows.card
+      // },
+      // elevation2: {
+      //   boxShadow: colors.shadows.cardSm
+      // },
+      // elevation24: {
+      //   boxShadow: colors.shadows.cardLg
+      // },
+      // outlined: {
+      //   boxShadow: colors.shadows.card
+      // }
     }
   },
   MuiLink: {
