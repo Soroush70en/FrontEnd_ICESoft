@@ -10,10 +10,10 @@ export const validationSchemaProduct = yup.object({
     .required('وارد کردن نام محصول الزامی است'),
   fk_PBrand: yup
     .number()
-    .required('انتخاب کردن مشخصه محصول برند الزامی است'),
+    .required('انتخاب کردن محصول برند الزامی است'),
   fk_PType: yup
     .number()
-    .required('انتخاب کردن مشخصه محصول برند الزامی است'),
+    .required('انتخاب کردن نوع محصول الزامی است'),
   fk_Temp: yup
     .number(),
   barcode: yup
@@ -84,6 +84,39 @@ export const validationSchemaUpdateProduct = yup.object({
     .required('وارد کردن توضیحات الزامی است'),
   state: yup
     .boolean()
+});
+
+export const validationSchemaUpdateCostProduct = yup.object({
+  barcode: yup
+    .string()
+    .required('وارد کردن بارکد الزامی است'),
+  realCost: yup
+    .string()
+    .required('وارد کردن قیمت الزامی است')
+});
+
+export const validationSchemaUpdateDiscountProduct = yup.object({
+  barcode: yup
+    .string()
+    .required('وارد کردن بارکد الزامی است'),
+  discart: yup
+    .string()
+    .required('وارد کردن تخفیف الزامی است')
+});
+
+export const validationSchemaInsertCostProductShop = yup.object({
+  barcode: yup
+    .string()
+    .required('وارد کردن بارکد الزامی است'),
+  fk_shopId: yup
+    .number()
+    .required('وارد کردن شعبه الزامی است'),
+  discart: yup
+    .string()
+    .nullable(),
+  realCost: yup
+    .string()
+    .required('وارد کردن قیمت الزامی است')
 });
 export const ProductTableHeader: IHeaderCell[] = [
   {

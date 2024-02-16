@@ -1,6 +1,7 @@
 import apiService from '@/core/services';
 import {IProductOption, IProductOptionPayload} from '@/app/modules/products/core/model/productOption.ts';
 import {
+  ICostProduct, IDiscountProduct, IInsertCostProductForShop,
   IProduct,
   IProductPayload,
   IUpdateFeatureProduct,
@@ -15,11 +16,20 @@ export const apis = {
     create: (payload: IProduct) => {
       return apiService.post('Product/InsertProducts', [payload]);
     },
+    insertCostForShop: (payload: IInsertCostProductForShop) => {
+      return apiService.post('Product/InsertProductShops', payload);
+    },
     edit: (payload: IUpdateProductProfile) => {
       return apiService.put('Product/UpdateProductProfile', payload);
     },
     editFeature: (payload: IUpdateFeatureProduct) => {
       return apiService.put('Product/UpdateProductOptions', payload);
+    },
+    editCostProductBarcode: (payload: ICostProduct) => {
+      return apiService.put('Product/UpdateProductCostWithBarcode', payload);
+    },
+    editDiscountProductBarcode: (payload: IDiscountProduct) => {
+      return apiService.put('Product/UpdateProductDiscartWithBarcode', payload);
     },
     delete: (id: number) => {
       return apiService.delete(`Product/DeleteProducts?PkId=${id}`);

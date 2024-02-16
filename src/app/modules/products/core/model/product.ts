@@ -63,3 +63,31 @@ export interface IFeatureProduct {
 export interface IUpdateFeatureProduct {
   products: IFeatureProduct[];
 }
+
+export interface IInsertCostProductForShop {
+  barcode: string,
+  fk_shopId: number | null,
+  realCost: number | null,
+  discart: number | null
+}
+
+export interface ICostProduct {
+  barcode: string,
+  realCost: number | null,
+}
+
+export interface IUpdateCostProductForShop {
+  shopId: number,
+  products: ICostProduct[]
+}
+
+export interface IDiscountProduct {
+  barcode: string,
+  discart: number | null,
+}
+
+export interface IUpdateDiscountProductForShop {
+  shopId: number,
+  products: IDiscountProduct[]
+}
+

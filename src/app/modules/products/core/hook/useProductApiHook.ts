@@ -3,9 +3,11 @@ import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/products/core/service';
+import {apis as shopApi} from '@/app/modules/brands/core/service'
 import {toast} from 'react-toastify';
 import {
-  IFeatureProduct,
+  ICostProduct, IDiscountProduct,
+  IFeatureProduct, IInsertCostProductForShop,
   IProduct,
   IProductPayload,
   IUpdateProductProfile
@@ -13,6 +15,8 @@ import {
 import {initProduct, initProductPayload} from '@/app/modules/products/core/content/product.ts';
 import {IProductOption} from '@/app/modules/products/core/model/productOption.ts';
 import DataFilterFile from '@/core/content/filterData.json';
+import {IShop} from '@/app/modules/brands/core/model/shop.ts';
+import {initShopPayload} from '@/app/modules/brands/core/content/shop.ts';
 
 const useProductApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -20,8 +24,19 @@ const useProductApiHook = () => {
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [openUpdateDialog, setOpenUpdateDialog] = useState<boolean>(false);
   const [openFeatureDialog, setOpenFeatureDialog] = useState<boolean>(false);
+  const [openInsertCostProductShopDialog, setOpenInsertCostProductShopDialog] = useState<boolean>(false);
+  const [openUpdateCostProductShopDialog, setOpenUpdateCostProductShopDialog] = useState<boolean>(false);
+  const [openUpdateCostProductDialog, setOpenUpdateCostProductDialog] = useState<boolean>(false);
+  const [openUpdateDiscountProductDialog, setOpenUpdateDiscountProductDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
-  const [selectedItem, setSelectedItem] = useState<IProduct | IUpdateProductProfile | IFeatureProduct>(initProduct);
+  const [selectedItem, setSelectedItem] = useState<
+    IProduct |
+    IUpdateProductProfile |
+    IFeatureProduct |
+    ICostProduct |
+    IDiscountProduct |
+    IInsertCostProductForShop
+  >(initProduct);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
     page: 1,
     perPage: 10,
@@ -31,16 +46,18 @@ const useProductApiHook = () => {
   const [products, setProducts] = useState<IProduct[] | []>([]);
   const [productsType, setProductsType] = useState<IProductOption[] | []>([]);
   const [productsBrand, setProductsBrand] = useState<IProductOption[] | []>([]);
+  const [shops, setShops] = useState<IShop[] | []>([]);
   const [payload, setPayload] = useState<IProductPayload>({
     ...initProductPayload,
     page: paginationModel.page,
     perPage: paginationModel.perPage
   });
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: getProducts} = useMutation(apis.products.get);
   const {mutate: deleteProduct} = useMutation(apis.products.delete);
   const {mutate: getProductsType} = useMutation(apis.productType.get);
   const {mutate: getProductsBrand} = useMutation(apis.productBrand.get);
+  const {mutate: getShops} = useMutation(shopApi.shops.get);
   // ------------------------- methods --------------------------------
   const getProductsApi = () => {
     setLoading(true);
@@ -85,6 +102,31 @@ const useProductApiHook = () => {
     }, 500);
   };
   
+  const getShopsApi = () => {
+    setLoading(true);
+    const payload = {
+      ...initShopPayload,
+      page: 1,
+      perPage: 1000
+    };
+    getShops({...payload}, {
+      onSuccess: (response) => {
+        setShops(response.data?.data?.data);
+        setSelectedItem(
+          {
+            barcode: '',
+            fk_shopId: response.data?.data?.data[0]?.shopId,
+            realCost: 0,
+            discart: 0
+          }
+        )
+        setTimeout(() => {
+          setOpenInsertCostProductShopDialog(true);
+        }, 1000);
+        setLoading(false);
+      }
+    });
+  };
   const showUpdateDialog = (item: IProduct) => {
     setSelectedItem({
       pkId: item.pkId ?? 0,
@@ -117,10 +159,39 @@ const useProductApiHook = () => {
     }, 500);
   };
   
+  const showDialogCostProduct = (item: IProduct) => {
+    setSelectedItem(
+      {
+        barcode: item.barcode,
+        realCost: null
+      }
+    )
+    setTimeout(() => {
+      setOpenUpdateCostProductDialog(true);
+    }, 500);
+  }
+  const showDialogDiscountProduct = (item: IProduct) => {
+    setSelectedItem(
+      {
+        barcode: item.barcode,
+        discart: null
+      }
+    )
+    setTimeout(() => {
+      setOpenUpdateCostProductDialog(true);
+    }, 500);
+  }
+  const showDialogCostProductShop = () => {
+    getShopsApi();
+  }
   const onSubmit = () => {
     setOpenDialog(false);
     setOpenUpdateDialog(false);
     setOpenFeatureDialog(false)
+    setOpenInsertCostProductShopDialog(false)
+    setOpenUpdateCostProductDialog(false)
+    setOpenUpdateCostProductShopDialog(false)
+    setOpenUpdateDiscountProductDialog(false)
     getProductsApi();
   };
   
@@ -151,6 +222,10 @@ const useProductApiHook = () => {
     openDialog,
     openUpdateDialog,
     openFeatureDialog,
+    openInsertCostProductShopDialog,
+    openUpdateCostProductShopDialog,
+    openUpdateCostProductDialog,
+    openUpdateDiscountProductDialog,
     deleteDialog,
     pageCount,
     payload,
@@ -158,16 +233,24 @@ const useProductApiHook = () => {
     products,
     productsBrand,
     productsType,
+    shops,
     paginationModel,
     setPayload,
     setPaginationModel,
     setOpenDialog,
     setOpenUpdateDialog,
     setOpenFeatureDialog,
+    setOpenInsertCostProductShopDialog,
+    setOpenUpdateCostProductShopDialog,
+    setOpenUpdateCostProductDialog,
+    setOpenUpdateDiscountProductDialog,
     selectedItem,
     setDeleteDialog,
     deleteItem,
     showDialogDelete,
+    showDialogCostProduct,
+    showDialogDiscountProduct,
+    showDialogCostProductShop,
     onSubmit,
     showUpdateDialog,
     showDialogFeature,

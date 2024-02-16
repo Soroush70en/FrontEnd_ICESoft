@@ -32,12 +32,20 @@ import {ProductTableHeader} from '@/app/modules/products/core/content/product.ts
 import useProductApiHook from '@/app/modules/products/core/hook/useProductApiHook.ts';
 import {getRowPerItem} from '@/core/helper';
 import Grid from '@mui/material/Grid';
-import {IFeatureProduct, IProduct, IUpdateProductProfile} from '@/app/modules/products/core/model/product.ts';
+import {
+  ICostProduct, IDiscountProduct,
+  IFeatureProduct, IInsertCostProductForShop,
+  IProduct,
+  IUpdateProductProfile
+} from '@/app/modules/products/core/model/product.ts';
 import DialogUpdateProduct from '@/app/modules/products/core/components/DialogUpdateProduct.tsx';
 import DialogUpdateFeature from '@/app/modules/products/core/components/DialogUpdateFeature.tsx';
 import {ChangeEvent} from 'react';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {HeaderPage} from '@/core/styled';
+import DialogUpdateCostProduct from '@/app/modules/products/core/components/DialogUpdateCostProduct.tsx';
+import DialogInsertCostProductForShop from '@/app/modules/products/core/components/DialogInsertCostProductForShop.tsx';
+import DialogUpdateDiscountProduct from '@/app/modules/products/core/components/DialogUpdateDiscountProduct.tsx';
 
 const Product = () => {
   
@@ -46,6 +54,10 @@ const Product = () => {
     openDialog,
     openUpdateDialog,
     openFeatureDialog,
+    openUpdateCostProductDialog,
+    openInsertCostProductShopDialog,
+    openUpdateDiscountProductDialog,
+    // openUpdateCostProductShopDialog,
     deleteDialog,
     pageCount,
     payload,
@@ -53,16 +65,24 @@ const Product = () => {
     products,
     productsBrand,
     productsType,
+    shops,
     paginationModel,
     setPayload,
     setPaginationModel,
     setOpenDialog,
     setOpenUpdateDialog,
     setOpenFeatureDialog,
+    setOpenUpdateDiscountProductDialog,
+    // setOpenUpdateCostProductShopDialog,
+    setOpenInsertCostProductShopDialog,
+    setOpenUpdateCostProductDialog,
     selectedItem,
     setDeleteDialog,
     getProductsApi,
     addProduct,
+    showDialogCostProduct,
+    showDialogDiscountProduct,
+    showDialogCostProductShop,
     showUpdateDialog,
     showDialogFeature,
     deleteItem,
@@ -90,6 +110,9 @@ const Product = () => {
           <Box display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
             <Button variant="contained" startIcon={<AddIcon/>} onClick={addProduct}>
               افزودن محصول جدید
+            </Button>
+            <Button variant="contained" color={'success'} startIcon={<AddIcon/>} onClick={showDialogCostProductShop}>
+              افزودن قیمت به محصولات فروشگاه
             </Button>
           </Box>
         </HeaderPage>
@@ -142,6 +165,20 @@ const Product = () => {
                         {/*  </Tooltip>*/}
                         {/* </Grid>*/}
                         <Grid item sm={6} lg={4}>
+                          <Tooltip arrow title="اضافه کردن قیمت">
+                            <IconButton color="secondary" onClick={() => showDialogCostProduct(item)}>
+                              <AutoFixHighIcon/>
+                            </IconButton>
+                          </Tooltip>
+                        </Grid>
+                        <Grid item sm={6} lg={4}>
+                          <Tooltip arrow title="اضافه کردن تخفیف">
+                            <IconButton color="secondary" onClick={() => showDialogDiscountProduct(item)}>
+                              <AutoFixHighIcon/>
+                            </IconButton>
+                          </Tooltip>
+                        </Grid>
+                        <Grid item sm={6} lg={4}>
                           <Tooltip arrow title="اضافه کردن ویژگی">
                             <IconButton color="secondary" onClick={() => showDialogFeature(item)}>
                               <AutoFixHighIcon/>
@@ -186,6 +223,18 @@ const Product = () => {
       <DialogUpdateFeature open={openFeatureDialog} setOpenDialog={setOpenFeatureDialog}
         selectedItem={selectedItem as IFeatureProduct} onChange={onSubmit}/>
       
+      <DialogUpdateCostProduct open={openUpdateCostProductDialog} setOpenDialog={setOpenUpdateCostProductDialog}
+        selectedItem={selectedItem as ICostProduct} onChange={onSubmit}/>
+      
+      <DialogUpdateDiscountProduct open={openUpdateDiscountProductDialog}
+        setOpenDialog={setOpenUpdateDiscountProductDialog}
+        selectedItem={selectedItem as IDiscountProduct} onChange={onSubmit}/>
+      
+      <DialogInsertCostProductForShop open={openInsertCostProductShopDialog}
+        setOpenDialog={setOpenInsertCostProductShopDialog}
+        selectedItem={selectedItem as IInsertCostProductForShop} shops={shops}
+        onChange={onSubmit}/>
+      
       <Dialog
         sx={{'& .MuiDialog-paper': {width: '350px'}}}
         maxWidth="sm"
@@ -206,7 +255,8 @@ const Product = () => {
         </DialogActions>
       </Dialog>
     </Container>
-  );
+  )
+  ;
   
 };
 
