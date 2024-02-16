@@ -29,7 +29,7 @@ const useProductOptionApiHook = (pageName: PageName) => {
     perPage: paginationModel.perPage
   });
   
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: getProductOption} = useMutation(pageName === 'productBrand' ? apis.productBrand.get : apis.productType.get);
   const {mutate: deleteOption} = useMutation(pageName === 'productType' ? apis.productBrand.delete : apis.productBrand.delete);
   
