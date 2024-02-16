@@ -206,21 +206,21 @@
         "fieldName": "name",
         "type": "INPUT",
         "params": {},
-        "size": 3,
+        "size": 2,
         "order": 1
       },
       {
         "fieldName": "itemCode",
         "type": "INPUT",
         "params": {},
-        "size": 3,
+        "size": 2,
         "order": 2
       },
       {
         "fieldName": "barcode",
         "type": "INPUT",
         "params": {},
-        "size": 3,
+        "size": 2,
         "order": 3
       },
       {
@@ -231,7 +231,7 @@
           "itemCode": null,
           "state": true
         },
-        "size": 3,
+        "size": 2,
         "order": 4
       },
       {
@@ -241,7 +241,7 @@
           "title": null,
           "state": true
         },
-        "size": 3,
+        "size": 2,
         "order": 5
       },
       {
@@ -253,14 +253,14 @@
           "name": null,
           "state": true
         },
-        "size": 3,
+        "size": 2,
         "order": 6
       },
       {
         "fieldName": "state",
         "type": "SELECT",
         "params": {},
-        "size": 3,
+        "size": 2,
         "order": 7
       }
     ]
