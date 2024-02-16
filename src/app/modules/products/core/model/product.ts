@@ -4,6 +4,8 @@ export interface IProduct {
   fk_PType?: number,
   fk_Temp: null | number
   name: string,
+  brand?: string,
+  type?: string,
   itemCode?: string,
   description: string,
   barcode: string,

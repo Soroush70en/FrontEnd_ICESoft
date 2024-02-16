@@ -8,10 +8,8 @@ import Button from '@mui/material/Button';
 import {Dispatch, FC, SetStateAction, useEffect} from 'react';
 import {useFormik} from 'formik';
 import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
 import {IFeatureProduct, IUpdateFeatureProduct} from '@/app/modules/products/core/model/product.ts';
 import Grid from '@mui/material/Grid';
-import CloseIcon from '@mui/icons-material/Close';
 import {validationSchemaFeatureProduct} from '@/app/modules/products/core/content/product.ts';
 import {toast} from 'react-toastify';
 import {apis} from '@/app/modules/products/core/service';
@@ -65,19 +63,13 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
             <Typography variant={'button'}>
               {`ویرایش محصول${selectedItem.barcode}`}
             </Typography>
-            <IconButton
-              sx={{width: '18px', height: '18px', marginLeft: '5px'}}
-              onClick={() => setOpenDialog(false)}
-            >
-              <CloseIcon/>
-            </IconButton>
           </Box>
         </DialogTitle>
         <form onSubmit={formik.handleSubmit}>
           <DialogContent dividers>
-            <Grid container my={'10px'} spacing={2}>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+            <Grid container alignItems={'center'} spacing={'20px'}>
+              <Grid item xs={12} display={'flex'} gap={'20px'}>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="barcode"
                     color="secondary"
@@ -89,10 +81,10 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     onBlur={formik.handleBlur}
                     error={formik.touched.barcode && Boolean(formik.errors.barcode)}
                     helperText={formik.touched.barcode && formik.errors.barcode}/>
-                </Box>
+                </Grid>
               </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+              <Grid item xs={12} display={'flex'} gap={'20px'}>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="item1"
                     color="secondary"
@@ -102,10 +94,8 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     value={formik.values.item1}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}/>
-                </Box>
-              </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+                </Grid>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="item2"
                     color="secondary"
@@ -115,10 +105,10 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     value={formik.values.item2}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}/>
-                </Box>
+                </Grid>
               </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+              <Grid item xs={12} display={'flex'} gap={'20px'}>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="item3"
                     color="secondary"
@@ -128,10 +118,8 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     value={formik.values.item3}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}/>
-                </Box>
-              </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+                </Grid>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="item4"
                     color="secondary"
@@ -141,10 +129,10 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     value={formik.values.item4}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}/>
-                </Box>
+                </Grid>
               </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+              <Grid item xs={12} display={'flex'} gap={'20px'}>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="item5"
                     color="secondary"
@@ -154,10 +142,8 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     value={formik.values.item5}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}/>
-                </Box>
-              </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+                </Grid>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="item6"
                     color="secondary"
@@ -167,10 +153,10 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     value={formik.values.item6}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}/>
-                </Box>
+                </Grid>
               </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+              <Grid item xs={12} display={'flex'} gap={'20px'}>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="item7"
                     color="secondary"
@@ -180,10 +166,8 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     value={formik.values.item7}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}/>
-                </Box>
-              </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+                </Grid>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="item8"
                     color="secondary"
@@ -193,10 +177,10 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     value={formik.values.item8}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}/>
-                </Box>
+                </Grid>
               </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+              <Grid item xs={12} display={'flex'} gap={'20px'}>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="item9"
                     color="secondary"
@@ -206,10 +190,8 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     value={formik.values.item9}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}/>
-                </Box>
-              </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+                </Grid>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="item10"
                     color="secondary"
@@ -219,15 +201,17 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     value={formik.values.item10}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}/>
-                </Box>
+                </Grid>
               </Grid>
             </Grid>
           </DialogContent>
           <DialogActions>
-            <Button autoFocus onClick={() => setOpenDialog(false)}>
-              انصراف
-            </Button>
-            <Button type="submit">{'ویرایش'}</Button>
+            <Box display={'flex'} alignItems={'center'} p={'8px 15px'} gap={'8px'}>
+              <Button autoFocus color={'secondary'} onClick={() => setOpenDialog(false)}>
+                انصراف
+              </Button>
+              <Button variant={'contained'} type="submit">{'ویرایش'}</Button>
+            </Box>
           </DialogActions>
         </form>
       </Dialog>

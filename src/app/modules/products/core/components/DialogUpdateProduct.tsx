@@ -13,10 +13,8 @@ import {apis} from '@/app/modules/products/core/service';
 import {useFormik} from 'formik';
 import {toast} from 'react-toastify';
 import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
 import {IUpdateProductProfile} from '@/app/modules/products/core/model/product.ts';
 import Grid from '@mui/material/Grid';
-import CloseIcon from '@mui/icons-material/Close';
 import {validationSchemaUpdateProduct} from '@/app/modules/products/core/content/product.ts';
 
 type Props = {
@@ -55,7 +53,7 @@ const DialogUpdateProduct: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
   return (
     <>
       <Dialog
-        sx={{'& .MuiDialog-paper': {width: '50%'}}}
+        sx={{'& .MuiDialog-paper': {width: '30%', minWidth: '400px'}}}
         maxWidth="md"
         onClose={() => setOpenDialog(false)}
         open={open}
@@ -65,19 +63,13 @@ const DialogUpdateProduct: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
             <Typography variant={'button'}>
               {`ویرایش محصول${selectedItem.name}`}
             </Typography>
-            <IconButton
-              sx={{width: '18px', height: '18px', marginLeft: '5px'}}
-              onClick={() => setOpenDialog(false)}
-            >
-              <CloseIcon/>
-            </IconButton>
           </Box>
         </DialogTitle>
         <form onSubmit={formik.handleSubmit}>
           <DialogContent dividers>
-            <Grid container my={'10px'} spacing={2}>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+            <Grid container alignItems={'center'} spacing={'20px'}>
+              <Grid item xs={12} display={'flex'} gap={'20px'}>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="name"
                     color="secondary"
@@ -89,10 +81,8 @@ const DialogUpdateProduct: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     onBlur={formik.handleBlur}
                     error={formik.touched.name && Boolean(formik.errors.name)}
                     helperText={formik.touched.name && formik.errors.name}/>
-                </Box>
-              </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'}>
+                </Grid>
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="barcode"
                     color="secondary"
@@ -104,42 +94,40 @@ const DialogUpdateProduct: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
                     onBlur={formik.handleBlur}
                     error={formik.touched.barcode && Boolean(formik.errors.barcode)}
                     helperText={formik.touched.barcode && formik.errors.barcode}/>
-                </Box>
-              </Grid>
-              <Grid item xs={6}>
-                <Box margin={'0 auto 1rem'} gap={'5px'}>
-                  <FormLabel>وضعیت</FormLabel>
-                  <Switch
-                    defaultChecked
-                    name="state"
-                    value={formik.values.state}
-                    onChange={formik.handleChange}/>
-                </Box>
+                </Grid>
               </Grid>
               <Grid item xs={12}>
-                <Box margin={'0 auto 1rem'}>
-                  <TextField
-                    id="description"
-                    color="secondary"
-                    variant="outlined"
-                    multiline
-                    label="توضیحات"
-                    name="description"
-                    rows={3}
-                    value={formik.values.description}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={formik.touched.description && Boolean(formik.errors.description)}
-                    helperText={formik.touched.description && formik.errors.description}/>
-                </Box>
+                <TextField
+                  id="description"
+                  color="secondary"
+                  variant="outlined"
+                  multiline
+                  label="توضیحات"
+                  name="description"
+                  rows={3}
+                  value={formik.values.description}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.description && Boolean(formik.errors.description)}
+                  helperText={formik.touched.description && formik.errors.description}/>
+              </Grid>
+              <Grid item xs={12}>
+                <FormLabel>وضعیت</FormLabel>
+                <Switch
+                  defaultChecked
+                  name="state"
+                  value={formik.values.state}
+                  onChange={formik.handleChange}/>
               </Grid>
             </Grid>
           </DialogContent>
           <DialogActions>
-            <Button autoFocus onClick={() => setOpenDialog(false)}>
-              انصراف
-            </Button>
-            <Button type="submit">{'ویرایش'}</Button>
+            <Box display={'flex'} alignItems={'center'} p={'8px 15px'} gap={'8px'}>
+              <Button autoFocus color={'secondary'} onClick={() => setOpenDialog(false)}>
+                انصراف
+              </Button>
+              <Button variant={'contained'} type="submit">{'ویرایش'}</Button>
+            </Box>
           </DialogActions>
         </form>
       </Dialog>

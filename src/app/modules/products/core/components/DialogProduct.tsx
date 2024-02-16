@@ -13,7 +13,6 @@ import {apis} from '@/app/modules/products/core/service';
 import {useFormik} from 'formik';
 import {toast} from 'react-toastify';
 import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
 import {IProduct} from '@/app/modules/products/core/model/product.ts';
 import Grid from '@mui/material/Grid';
 import FormControl from '@mui/material/FormControl';
@@ -21,7 +20,6 @@ import InputLabel from '@mui/material/InputLabel';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import {IProductOption} from '@/app/modules/products/core/model/productOption.ts';
-import CloseIcon from '@mui/icons-material/Close';
 import Tab from '@mui/material/Tab';
 import ProductTab from '@/app/modules/products/core/components/ProductTab.tsx';
 import {TabList} from '@/app/modules/products/core/styled';
@@ -70,7 +68,7 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
   return (
     <>
       <Dialog
-        sx={{'& .MuiDialog-paper': {width: '50%'}}}
+        sx={{'& .MuiDialog-paper': {width: '40%', minWidth: '400px'}}}
         maxWidth="md"
         onClose={() => setOpenDialog(false)}
         open={open}
@@ -80,12 +78,6 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
             <Typography variant={'button'}>
               {'افزودن محصول جدید'}
             </Typography>
-            <IconButton
-              sx={{width: '18px', height: '18px', marginLeft: '5px'}}
-              onClick={() => setOpenDialog(false)}
-            >
-              <CloseIcon/>
-            </IconButton>
           </Box>
         </DialogTitle>
         <form onSubmit={formik.handleSubmit}>
@@ -93,7 +85,6 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
             <TabList
               value={indexTab}
               onChange={handleChange}
-              
               aria-label="secondary tabs example"
             >
               <Tab disableRipple value={0} label="مشخصات"/>
@@ -101,9 +92,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
             </TabList>
             
             <ProductTab value={indexTab} index={0}>
-              <Grid container my={'10px'} spacing={2}>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+              <Grid container alignItems={'center'} spacing={'20px'} my={'10px'}>
+                <Grid item xs={12} display={'flex'} gap={'20px'}>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="name"
                       color="secondary"
@@ -115,10 +106,8 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       onBlur={formik.handleBlur}
                       error={formik.touched.name && Boolean(formik.errors.name)}
                       helperText={formik.touched.name && formik.errors.name}/>
-                  </Box>
-                </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="barcode"
                       color="secondary"
@@ -130,7 +119,7 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       onBlur={formik.handleBlur}
                       error={formik.touched.barcode && Boolean(formik.errors.barcode)}
                       helperText={formik.touched.barcode && formik.errors.barcode}/>
-                  </Box>
+                  </Grid>
                 </Grid>
                 {/* <Grid item xs={6}>*/}
                 {/*  <Box margin={'0 auto 1rem'}>*/}
@@ -162,8 +151,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                 {/*      helperText={formik.touched.realCost && formik.errors.realCost}/>*/}
                 {/*  </Box>*/}
                 {/* </Grid>*/}
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                
+                <Grid item xs={12} display={'flex'} gap={'20px'}>
+                  <Grid item xs={12} md={6}>
                     <FormControl fullWidth>
                       <InputLabel id="Fk-Brand-label">مشخصه محصول برند</InputLabel>
                       <Select
@@ -180,10 +170,8 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                         ))}
                       </Select>
                     </FormControl>
-                  </Box>
-                </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
                     <FormControl fullWidth>
                       <InputLabel id="Fk-Brand-label">مشخصه نوع محصول</InputLabel>
                       <Select
@@ -200,10 +188,10 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                         ))}
                       </Select>
                     </FormControl>
-                  </Box>
+                  </Grid>
                 </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                <Grid item xs={12} display={'flex'} gap={'20px'}>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="itemCode"
                       color="secondary"
@@ -214,17 +202,15 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       onBlur={formik.handleBlur}
                       error={formik.touched.itemCode && Boolean(formik.errors.itemCode)}
                       helperText={formik.touched.itemCode && formik.errors.itemCode}/>
-                  </Box>
-                </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'} gap={'5px'}>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
                     <FormLabel>وضعیت</FormLabel>
                     <Switch
                       defaultChecked
                       name="state"
                       value={formik.values.state}
                       onChange={formik.handleChange}/>
-                  </Box>
+                  </Grid>
                 </Grid>
                 <Grid item xs={12}>
                   <Box margin={'0 auto 1rem'}>
@@ -246,9 +232,9 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
               </Grid>
             </ProductTab>
             <ProductTab value={indexTab} index={1}>
-              <Grid container my={'10px'} spacing={2}>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+              <Grid container alignItems={'center'} spacing={'20px'} my={'10px'}>
+                <Grid item xs={12} display={'flex'} gap={'20px'}>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="item1"
                       color="secondary"
@@ -258,10 +244,8 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       value={formik.values.item1}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}/>
-                  </Box>
-                </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="item2"
                       color="secondary"
@@ -271,10 +255,10 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       value={formik.values.item2}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}/>
-                  </Box>
+                  </Grid>
                 </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                <Grid item xs={12} display={'flex'} gap={'20px'}>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="item3"
                       color="secondary"
@@ -284,10 +268,8 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       value={formik.values.item3}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}/>
-                  </Box>
-                </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="item4"
                       color="secondary"
@@ -297,10 +279,10 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       value={formik.values.item4}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}/>
-                  </Box>
+                  </Grid>
                 </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                <Grid item xs={12} display={'flex'} gap={'20px'}>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="item5"
                       color="secondary"
@@ -310,10 +292,8 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       value={formik.values.item5}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}/>
-                  </Box>
-                </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="item6"
                       color="secondary"
@@ -323,10 +303,10 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       value={formik.values.item6}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}/>
-                  </Box>
+                  </Grid>
                 </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                <Grid item xs={12} display={'flex'} gap={'20px'}>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="item7"
                       color="secondary"
@@ -336,10 +316,8 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       value={formik.values.item7}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}/>
-                  </Box>
-                </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="item8"
                       color="secondary"
@@ -349,10 +327,10 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       value={formik.values.item8}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}/>
-                  </Box>
+                  </Grid>
                 </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                <Grid item xs={12} display={'flex'} gap={'20px'}>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="item9"
                       color="secondary"
@@ -362,10 +340,8 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       value={formik.values.item9}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}/>
-                  </Box>
-                </Grid>
-                <Grid item xs={6}>
-                  <Box margin={'0 auto 1rem'}>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
                     <TextField
                       id="item10"
                       color="secondary"
@@ -375,16 +351,30 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       value={formik.values.item10}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}/>
-                  </Box>
+                  </Grid>
+                </Grid>
+                <Grid item xs={12} display={'flex'} gap={'20px'}>
+                  <Grid item xs={12} md={6}>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                  </Grid>
+                </Grid>
+                <Grid item xs={12} display={'flex'} gap={'20px'}>
+                  <Grid item xs={12} md={6}>
+                  </Grid>
+                  <Grid item xs={12} md={6}>
+                  </Grid>
                 </Grid>
               </Grid>
             </ProductTab>
           </DialogContent>
           <DialogActions>
-            <Button autoFocus onClick={() => setOpenDialog(false)}>
-              انصراف
-            </Button>
-            <Button type="submit">{'ثبت'}</Button>
+            <Box display={'flex'} alignItems={'center'} p={'8px 15px'} gap={'8px'}>
+              <Button autoFocus color={'secondary'} onClick={() => setOpenDialog(false)}>
+                انصراف
+              </Button>
+              <Button variant={'contained'} type="submit">{'ثبت'}</Button>
+            </Box>
           </DialogActions>
         </form>
       </Dialog>

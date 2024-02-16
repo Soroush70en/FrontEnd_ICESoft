@@ -7,74 +7,52 @@ import {
   IUpdateProductProfile
 } from '@/app/modules/products/core/model/product.ts';
 
-// products brand api url
-const PRODUCT_PREFIX = 'Product/';
-
-// product
-export const GET_PRODUCTS = 'GetProducts';
-export const INSERT_PRODUCT = 'InsertProducts';
-export const UPDATE_PRODUCT_PROFILE = 'UpdateProductProfile';
-export const UPDATE_PRODUCT_FEATURE = 'UpdateProductOptions';
-export const DELETE_PRODUCT = (id: number) => `DeleteProducts?PkId=${id}`;
-// product brands
-export const GET_PRODUCT_BRAND = 'GetProductBrand';
-export const INSERT_PRODUCT_BRAND = 'InsertProductBrands';
-export const UPDATE_PRODUCT_BRAND = 'UpdateProductBrand';
-export const DELETE_PRODUCT_BRAND = (id: number) => `DeleteProductBrand?PkId=${id}`;
-
-// product types
-export const GET_PRODUCT_TYPE = 'GetProductTypes';
-export const INSERT_PRODUCT_TYPE = 'InsertProductTypes';
-export const UPDATE_PRODUCT_TYPE = 'UpdateProductTypes';
-export const DELETE_PRODUCT_TYPE = (id: number) => `DeleteProductType?PkId=${id}`;
-
-
 export const apis = {
   products: {
     get: (data: IProductPayload) => {
-      return apiService.post(PRODUCT_PREFIX + GET_PRODUCTS, data);
+      return apiService.post('Product/GetProducts', data);
     },
     create: (payload: IProduct) => {
-      return apiService.post(PRODUCT_PREFIX + INSERT_PRODUCT, [payload]);
+      return apiService.post('Product/InsertProducts', [payload]);
     },
     edit: (payload: IUpdateProductProfile) => {
-      return apiService.put(PRODUCT_PREFIX + UPDATE_PRODUCT_PROFILE, payload);
+      return apiService.put('Product/UpdateProductProfile', payload);
     },
     editFeature: (payload: IUpdateFeatureProduct) => {
-      return apiService.put(PRODUCT_PREFIX + UPDATE_PRODUCT_FEATURE, payload);
+      return apiService.put('Product/UpdateProductOptions', payload);
     },
     delete: (id: number) => {
-      return apiService.delete(PRODUCT_PREFIX + DELETE_PRODUCT(id));
+      return apiService.delete(`Product/DeleteProducts?PkId=${id}`);
     }
   },
   productBrand: {
     get: (data: IProductOptionPayload) => {
-      return apiService.post(PRODUCT_PREFIX + GET_PRODUCT_BRAND, data);
+      return apiService.post('Product/GetProductBrand', data);
     },
     
     create: (payload: IProductOption) => {
-      return apiService.post(PRODUCT_PREFIX + INSERT_PRODUCT_BRAND, [payload]);
+      return apiService.post('Product/InsertProductBrands', [payload]);
     },
     edit: (payload: IProductOption) => {
-      return apiService.put(PRODUCT_PREFIX + UPDATE_PRODUCT_BRAND, payload);
+      return apiService.put('Product/UpdateProductBrand', payload);
     },
     delete: (id: number) => {
-      return apiService.delete(PRODUCT_PREFIX + DELETE_PRODUCT_BRAND(id));
+      return apiService.delete(`Product/DeleteProductBrand?PkId=${id}`);
     }
   },
   productType: {
     get: (data: IProductOptionPayload) => {
-      return apiService.post(PRODUCT_PREFIX + GET_PRODUCT_TYPE, data);
+      return apiService.post('Product/GetProductTypes', data);
     },
     
     create: (payload: IProductOption) => {
-      return apiService.post(PRODUCT_PREFIX + INSERT_PRODUCT_TYPE, [payload]);
+      return apiService.post('Product/InsertProductTypes', [payload]);
     },
     edit: (payload: IProductOption) => {
-      return apiService.put(PRODUCT_PREFIX + UPDATE_PRODUCT_TYPE, payload);
+      return apiService.put('Product/UpdateProductTypes', payload);
     },
     delete: (id: number) => {
-      return apiService.delete(PRODUCT_PREFIX + DELETE_PRODUCT_TYPE(id));
+      return apiService.delete(`Product/DeleteProductType?PkId=${id}`);
     }
   }
 };

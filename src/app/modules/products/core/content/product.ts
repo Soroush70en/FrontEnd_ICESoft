@@ -20,8 +20,7 @@ export const validationSchemaProduct = yup.object({
     .string()
     .required('وارد کردن بارکد الزامی است'),
   description: yup
-    .string()
-    .required('وارد کردن توضیحات الزامی است'),
+    .string(),
   item1: yup
     .string(),
   item2: yup
@@ -100,6 +99,16 @@ export const ProductTableHeader: IHeaderCell[] = [
   {
     id: 'name',
     label: 'عنوان',
+    textAlign: 'center'
+  },
+  {
+    id: 'brand',
+    label: 'برند',
+    textAlign: 'center'
+  },
+  {
+    id: 'type',
+    label: 'نوع محصول',
     textAlign: 'center'
   },
   {

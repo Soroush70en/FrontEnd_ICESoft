@@ -9,14 +9,13 @@ import Switch from '@mui/material/Switch';
 import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
 import {apis} from '@/app/modules/products/core/service';
 import {IProductOption} from '@/app/modules/products/core/model/productOption.ts';
 import {useMutation} from '@tanstack/react-query';
 import {useFormik} from 'formik';
 import {toast} from 'react-toastify';
 import {validationSchemaProductOption} from '@/app/modules/products/core/content/productOption.ts';
+import Grid from '@mui/material/Grid';
 
 type Props = {
   open: boolean,
@@ -91,72 +90,78 @@ const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, se
           <Typography variant={'button'}>
             {setTitleDialog()}
           </Typography>
-          <IconButton
-            sx={{width: '18px', height: '18px', marginLeft: '5px'}}
-            onClick={() => setOpenDialog(false)}
-          >
-            <CloseIcon/>
-          </IconButton>
         </Box>
       </DialogTitle>
       <form onSubmit={formik.handleSubmit}>
         <DialogContent dividers>
-          {mode === 'Insert' && (
-            <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
+          <Grid container alignItems={'center'} spacing={'20px'}>
+            <Grid item xs={12} display={'flex'} gap={'20px'}>
+              {mode === 'Insert' && (
+                <Grid item xs={12} md={6}>
+                  <TextField
+                    id="itemCode"
+                    color="secondary"
+                    variant="outlined"
+                    label="کدینگ"
+                    name="itemCode"
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    error={formik.touched.itemCode && Boolean(formik.errors.itemCode)}
+                    helperText={formik.touched.itemCode && formik.errors.itemCode}/>
+                </Grid>
+              )}
+              <Grid item xs={12} md={6}>
+                <TextField
+                  id="title"
+                  color="secondary"
+                  variant="outlined"
+                  label="عنوان"
+                  name="title"
+                  value={formik.values.title}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.title && Boolean(formik.errors.title)}
+                  helperText={formik.touched.title && formik.errors.title}/>
+              </Grid>
+            </Grid>
+            <Grid item xs={12}>
               <TextField
-                id="itemCode"
+                id="description"
                 color="secondary"
                 variant="outlined"
-                label="کدینگ"
-                name="itemCode"
+                multiline
+                label="توضیحات"
+                name="description"
+                rows={3}
+                value={formik.values.description}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={formik.touched.itemCode && Boolean(formik.errors.itemCode)}
-                helperText={formik.touched.itemCode && formik.errors.itemCode}/>
-            </Box>
-          )}
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
-            <TextField
-              id="title"
-              color="secondary"
-              variant="outlined"
-              label="عنوان"
-              name="title"
-              value={formik.values.title}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.title && Boolean(formik.errors.title)}
-              helperText={formik.touched.title && formik.errors.title}/>
-          </Box>
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
-            <TextField
-              id="description"
-              color="secondary"
-              variant="outlined"
-              multiline
-              label="توضیحات"
-              name="description"
-              rows={3}
-              value={formik.values.description}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.description && Boolean(formik.errors.description)}
-              helperText={formik.touched.description && formik.errors.description}/>
-          </Box>
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'} gap={'5px'}>
-            <FormLabel>وضعیت</FormLabel>
-            <Switch
-              defaultChecked
-              name="state"
-              value={formik.values.state}
-              onChange={formik.handleChange}/>
-          </Box>
+                error={formik.touched.description && Boolean(formik.errors.description)}
+                helperText={formik.touched.description && formik.errors.description}/>
+            </Grid>
+            <Grid item xs={12}>
+              <FormLabel>وضعیت</FormLabel>
+              <Switch
+                defaultChecked
+                name="state"
+                value={formik.values.state}
+                onChange={formik.handleChange}/>
+            </Grid>
+            <Grid item xs={12} display={'flex'} gap={'20px'}>
+              <Grid item xs={12} md={6}>
+              </Grid>
+              <Grid item xs={12} md={6}>
+              </Grid>
+            </Grid>
+          </Grid>
         </DialogContent>
         <DialogActions>
-          <Button autoFocus onClick={() => setOpenDialog(false)}>
-            انصراف
-          </Button>
-          <Button type="submit">{mode === 'Insert' ? 'ثبت' : 'ویرایش'}</Button>
+          <Box display={'flex'} alignItems={'center'} p={'8px 15px'} gap={'8px'}>
+            <Button autoFocus color={'secondary'} onClick={() => setOpenDialog(false)}>
+              انصراف
+            </Button>
+            <Button variant={'contained'} type="submit">{mode === 'Insert' ? 'ثبت' : 'ویرایش'}</Button>
+          </Box>
         </DialogActions>
       </form>
     </Dialog>

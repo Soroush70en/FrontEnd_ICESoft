@@ -120,6 +120,7 @@ const useProductApiHook = () => {
   const onSubmit = () => {
     setOpenDialog(false);
     setOpenUpdateDialog(false);
+    setOpenFeatureDialog(false)
     getProductsApi();
   };
   

@@ -4,7 +4,6 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import Stack from '@mui/material/Stack';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
@@ -30,6 +29,7 @@ import useProductOptionApiHook from '@/app/modules/products/core/hook/useProduct
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {ChangeEvent} from 'react';
 import {getRowPerItem} from '@/core/helper';
+import {HeaderPage} from '@/core/styled';
 
 const ProductType = () => {
   
@@ -72,19 +72,19 @@ const ProductType = () => {
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
-      <Box padding={'2rem 0'}>
+      <Box padding={'1.5rem 0'}>
+        <HeaderPage>
+          <Typography variant={'h3'} color={'secondary'}>نوع محصول</Typography>
+          <Box display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
+            <Button variant="contained" startIcon={<AddIcon/>} onClick={addProductOption}>
+              افزودن نوع محصول جدید
+            </Button>
+          </Box>
+        </HeaderPage>
         <Card>
-          <Stack padding={2}>
-            <Box width={'100%'} display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
-              <Button variant="contained" startIcon={<AddIcon/>} onClick={addProductOption}>
-                افزودن نوع جدید محصول
-              </Button>
-              {/* <Button variant="contained" color={'success'} startIcon={<DownloadIcon/>} onClick={downloadExcelTemplate}>*/}
-              {/*  دانلود تمپلیت اکسل*/}
-              {/* </Button>*/}
-            </Box>
+          <Box padding={2}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getProductsOption}/>
-          </Stack>
+          </Box>
           <CardContent>
             <TableList headerCells={ProductOptionTableHeader}>
               {productsOption ? (
@@ -94,17 +94,23 @@ const ProductType = () => {
                       align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
                     <TableCell align="center">{item.title}</TableCell>
-                    <TableCell align="center">{item.description}</TableCell>
+                    <TableCell align="center">
+                      <Tooltip title={item.description}>
+                        <Typography>
+                          {item.description.length > 20 ? item.description.substring(0, 20) + '...' : item.description}
+                        </Typography>
+                      </Tooltip>
+                    </TableCell>
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
                     <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
                       <Tooltip arrow title="ویرایش نوع محصول">
-                        <IconButton color="warning" onClick={() => updateProductOption(item)}>
+                        <IconButton color="secondary" onClick={() => updateProductOption(item)}>
                           <EditIcon/>
                         </IconButton>
                       </Tooltip>
                       <Tooltip arrow title="حذف نوع محصول">
-                        <IconButton color="error" onClick={() => showDialogDelete(item)}>
+                        <IconButton color="secondary" onClick={() => showDialogDelete(item)}>
                           <DeleteIcon/>
                         </IconButton>
                       </Tooltip>
@@ -138,7 +144,7 @@ const ProductType = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند محصول${selectedItem.title}`}</DialogTitle>
+        <DialogTitle>{` حذف برند محصول ${selectedItem.title}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
             آیا از حذف این نوع محصول اطمینان دارید؟
@@ -153,6 +159,7 @@ const ProductType = () => {
       </Dialog>
     </Container>
   );
+  
 };
 
 export default ProductType;
