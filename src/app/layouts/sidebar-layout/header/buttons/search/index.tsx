@@ -27,8 +27,9 @@ import {DialogTitleWrapper, DialogWrapper, SearchInputWrapper} from '@/core/styl
 const Transition = forwardRef(function Transition (
   props: TransitionProps & { children: ReactElement<any, any> },
   ref: Ref<unknown>
-) {
-  return <Slide direction="down" ref={ref} {...props} children={props.children}/>;
+)
+{
+  return <Slide direction="down" ref={ref} {...props} children={props.children}/>
 });
 
 
