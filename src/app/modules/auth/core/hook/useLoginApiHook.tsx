@@ -134,8 +134,8 @@ const UseLoginApiHook = () => {
           </CardActions>
         </Card>
       </form>
-    );
-  };
+    )
+  }
   
   const selectRole = () => {
     return (
@@ -168,8 +168,8 @@ const UseLoginApiHook = () => {
           </CardActions>
         </Stack>
       </Card>
-    );
-  };
+    )
+  }
   return {
     step,
     loginForm,

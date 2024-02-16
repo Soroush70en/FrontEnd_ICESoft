@@ -9,7 +9,7 @@ import CardContent from '@mui/material/CardContent';
 import {MainContent} from '@/core/styled';
 import CardActions from '@mui/material/CardActions';
 // @ts-ignore
-import Logo from '@/core/assets/images/logo.png';
+import Logo from '@/core/assets/images/SayaLogo.svg';
 import {LogoContainer} from '@/app/modules/auth/core/styled';
 
 const Register = () => {
@@ -18,7 +18,7 @@ const Register = () => {
       <Container maxWidth="sm">
         <LogoContainer>
           <img src={Logo} width={'100%'} alt="logo"/>
-          <Typography variant={'h3'}>سایا گروه</Typography>
+          {/* <Typography variant={'h3'}>سایا گروه</Typography>*/}
         </LogoContainer>
         <Card sx={{textAlign: 'center', mt: 3, p: 4}}>
           <Box mb={'1rem'}>
@@ -90,8 +90,8 @@ const Register = () => {
         </Card>
       </Container>
     </MainContent>
-  )
-  ;
+  );
+  
 };
 
 export default Register;
