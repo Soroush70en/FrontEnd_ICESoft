@@ -8,7 +8,6 @@ import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 
 // icons
-
 // in base theme
 import TableList from '@/core/components/table-list';
 import TableRowsLoader from '@/core/components/table-skeleton';
@@ -20,6 +19,8 @@ import {getRowPerItem} from '@/core/helper';
 import {ChangeEvent} from 'react';
 import useTemplateApiHook from '@/app/modules/templates/core/hook/useTemplateApiHook.ts';
 import {TemplateTableHeader} from '@/app/modules/templates/core/content';
+import Typography from '@mui/material/Typography';
+import {HeaderPage} from '@/core/styled';
 
 
 const Templates = () => {
@@ -51,6 +52,9 @@ const Templates = () => {
   return (
     <Container maxWidth="xl">
       <Box padding={'2rem 0'}>
+        <HeaderPage>
+          <Typography variant={'h3'} color={'secondary'}>تمپلیت ها</Typography>
+        </HeaderPage>
         <Card>
           <Stack padding={2} gap={2}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getTemplatesApi}/>

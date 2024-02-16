@@ -225,10 +225,12 @@ const DialogTemplate: FC<Props> = ({
           </Box>
         </DialogContent>
         <DialogActions>
-          <Button autoFocus onClick={() => setOpenDialog(false)}>
-              انصراف
-          </Button>
-          <Button type="submit">{mode === 'Insert' ? 'ثبت' : 'ویرایش'}</Button>
+          <Box display={'flex'} alignItems={'center'} p={'8px 15px'} gap={'8px'}>
+            <Button autoFocus color={'secondary'} onClick={() => setOpenDialog(false)}>
+                انصراف
+            </Button>
+            <Button variant={'contained'} type="submit">{mode === 'Insert' ? 'ثبت' : 'ویرایش'}</Button>
+          </Box>
         </DialogActions>
       </form>
     </Dialog>
