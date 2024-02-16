@@ -14,9 +14,8 @@ import {useFormik} from 'formik';
 import {IBrand} from '@/app/modules/brands/core/model/brand.ts';
 import {toast} from 'react-toastify';
 import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
 import {validationSchemaBrand} from '@/app/modules/brands/core/content/brand.ts';
+import Grid from '@mui/material/Grid';
 
 type Props = {
   open: boolean,
@@ -76,72 +75,72 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
           <Typography variant={'button'}>
             {mode === 'Insert' ? 'افزودن برند جدید' : 'ویرایش برند'}
           </Typography>
-          <IconButton
-            sx={{width: '18px', height: '18px', marginLeft: '5px'}}
-            onClick={() => setOpenDialog(false)}
-          >
-            <CloseIcon/>
-          </IconButton>
         </Box>
       </DialogTitle>
       <form onSubmit={formik.handleSubmit}>
         <DialogContent dividers>
-          {mode === 'Insert' && (
-            <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
+          <Grid container alignItems={'center'} spacing={'20px'}>
+            <Grid item xs={12} display={'flex'} gap={'20px'}>
+              <Grid item xs={12} md={6}>
+                {mode === 'Insert' && (
+                  <TextField
+                    id="itemCode"
+                    color="secondary"
+                    variant="outlined"
+                    label="کدینگ"
+                    name="itemCode"
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    error={formik.touched.itemCode && Boolean(formik.errors.itemCode)}
+                    helperText={formik.touched.itemCode && formik.errors.itemCode}/>
+                )}
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  id="title"
+                  color="secondary"
+                  variant="outlined"
+                  label="عنوان برند"
+                  name="title"
+                  value={formik.values.title}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.title && Boolean(formik.errors.title)}
+                  helperText={formik.touched.title && formik.errors.title}/>
+              </Grid>
+            </Grid>
+            <Grid item xs={12}>
               <TextField
-                id="itemCode"
+                id="description"
                 color="secondary"
                 variant="outlined"
-                label="کدینگ"
-                name="itemCode"
+                multiline
+                label="حوزه خدمات"
+                name="description"
+                rows={3}
+                value={formik.values.description}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={formik.touched.itemCode && Boolean(formik.errors.itemCode)}
-                helperText={formik.touched.itemCode && formik.errors.itemCode}/>
-            </Box>
-          )}
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
-            <TextField
-              id="title"
-              color="secondary"
-              variant="outlined"
-              label="عنوان برند"
-              name="title"
-              value={formik.values.title}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.title && Boolean(formik.errors.title)}
-              helperText={formik.touched.title && formik.errors.title}/>
-          </Box>
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
-            <TextField
-              id="description"
-              color="secondary"
-              variant="outlined"
-              multiline
-              label="حوزه خدمات"
-              name="description"
-              rows={3}
-              value={formik.values.description}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.description && Boolean(formik.errors.description)}
-              helperText={formik.touched.description && formik.errors.description}/>
-          </Box>
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'} gap={'5px'}>
-            <FormLabel>وضعیت</FormLabel>
-            <Switch
-              defaultChecked
-              name="state"
-              value={formik.values.state}
-              onChange={formik.handleChange}/>
-          </Box>
+                error={formik.touched.description && Boolean(formik.errors.description)}
+                helperText={formik.touched.description && formik.errors.description}/>
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <FormLabel>وضعیت</FormLabel>
+              <Switch
+                defaultChecked
+                name="state"
+                value={formik.values.state}
+                onChange={formik.handleChange}/>
+            </Grid>
+          </Grid>
         </DialogContent>
         <DialogActions>
-          <Button autoFocus onClick={() => setOpenDialog(false)}>
-            انصراف
-          </Button>
-          <Button type="submit">{mode === 'Insert' ? 'ثبت' : 'ویرایش'}</Button>
+          <Box display={'flex'} alignItems={'center'} p={'8px 15px'} gap={'8px'}>
+            <Button autoFocus color={'secondary'} onClick={() => setOpenDialog(false)}>
+              انصراف
+            </Button>
+            <Button variant={'contained'} type="submit">{mode === 'Insert' ? 'ثبت' : 'ویرایش'}</Button>
+          </Box>
         </DialogActions>
       </form>
     </Dialog>

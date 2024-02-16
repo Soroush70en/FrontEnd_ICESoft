@@ -2,43 +2,26 @@ import apiService from '@/core/services';
 import {IBrand, IBrandPayload} from '@/app/modules/brands/core/model/brand.ts';
 import {IShopPayload, IShop} from '@/app/modules/brands/core/model/shop.ts';
 
-// brands api url
-const BRAND_PREFIX = 'Brand/';
-export const GET_BRANDS = 'GetBrands';
-export const INSERT_BRAND = 'InsertBrands';
-export const UPDATE_BRAND = 'UpdateBrands';
-export const DELETE_BRAND = (id: number) => `DeleteBrands?PkId=${id}`;
-export const DOWNLOAD_BRANDS_EXCEL = 'GetBrandTemplateExcel';
-export const UPLOAD_BRANDS_EXCEL = 'AcceptBrandExcel';
-
-// shops api url
-export const GET_SHOPS = 'GetShops';
-export const INSERT_SHOP = 'InsertShops';
-export const UPDATE_SHOP = 'UpdateShops';
-export const DELETE_SHOP = (id: number) => `DeleteShops?PkId=${id}`;
-export const DOWNLOAD_SHOPS_EXCEL = 'GetBrandTemplateExcel';
-export const UPLOAD_SHOPS_EXCEL = 'AcceptBrandExcel';
-
 export const apis = {
   brands: {
     get: (data: IBrandPayload) => {
-      return apiService.post(BRAND_PREFIX + GET_BRANDS, data);
+      return apiService.post('Brand/GetBrands', data);
     },
     
     create: (payload: IBrand) => {
-      return apiService.post(BRAND_PREFIX + INSERT_BRAND, [payload]);
+      return apiService.post('Brand/InsertBrands', [payload]);
     },
     edit: (payload: IBrand) => {
-      return apiService.put(BRAND_PREFIX + UPDATE_BRAND, payload);
+      return apiService.put('Brand/UpdateBrands', payload);
     },
     delete: (id: number) => {
-      return apiService.delete(BRAND_PREFIX + DELETE_BRAND(id));
+      return apiService.delete(`Brand/DeleteBrands?PkId=${id}`);
     },
     downloadFileExcel: () => {
-      return apiService.get(BRAND_PREFIX + DOWNLOAD_BRANDS_EXCEL);
+      return apiService.get('Brand/GetBrandTemplateExcel');
     },
     uploadFileExcel: (file: File) => {
-      return apiService.post(BRAND_PREFIX + UPLOAD_BRANDS_EXCEL, file, {
+      return apiService.post('Brand/AcceptBrandExcel', file, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
@@ -47,23 +30,23 @@ export const apis = {
   },
   shops: {
     get: (data: IShopPayload) => {
-      return apiService.post(BRAND_PREFIX + GET_SHOPS, data);
+      return apiService.post('Brand/GetShops', data);
     },
     
     create: (payload: IShop) => {
-      return apiService.post(BRAND_PREFIX + INSERT_SHOP, [payload]);
+      return apiService.post('Brand/InsertShops', [payload]);
     },
     edit: (payload: IShop) => {
-      return apiService.put(BRAND_PREFIX + UPDATE_SHOP, payload);
+      return apiService.put('Brand/UpdateShops', payload);
     },
     delete: (id: number) => {
-      return apiService.delete(BRAND_PREFIX + DELETE_SHOP(id));
+      return apiService.delete(`Brand/DeleteShops?PkId=${id}`);
     },
     downloadFileExcel: () => {
-      return apiService.get(BRAND_PREFIX + DOWNLOAD_SHOPS_EXCEL);
+      return apiService.get('Brand/GetBrandTemplateExcel');
     },
     uploadFileExcel: (file: File) => {
-      return apiService.post(BRAND_PREFIX + UPLOAD_SHOPS_EXCEL, file, {
+      return apiService.post('Brand/GetBrandTemplateExcel', file, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }

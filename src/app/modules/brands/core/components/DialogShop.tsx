@@ -19,9 +19,8 @@ import {IBrand} from '@/app/modules/brands/core/model/brand.ts';
 import {toast} from 'react-toastify';
 import {IShop} from '@/app/modules/brands/core/model/shop.ts';
 import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
 import {validationSchemaShop} from '@/app/modules/brands/core/content/shop.ts';
+import Grid from '@mui/material/Grid';
 
 type Props = {
   open: boolean,
@@ -83,135 +82,145 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
           <Typography variant={'button'}>
             {mode === 'Insert' ? 'افزودن شعبه جدید' : 'ویرایش شعبه'}
           </Typography>
-          <IconButton
-            sx={{width: '18px', height: '18px', marginLeft: '5px'}}
-            onClick={() => setOpenDialog(false)}
-          >
-            <CloseIcon/>
-          </IconButton>
+          {/* <IconButton*/}
+          {/*  sx={{width: '18px', height: '18px', marginLeft: '5px'}}*/}
+          {/*  onClick={() => setOpenDialog(false)}*/}
+          {/* >*/}
+          {/*  <CloseIcon/>*/}
+          {/* </IconButton>*/}
         </Box>
       </DialogTitle>
       <form onSubmit={formik.handleSubmit}>
         <DialogContent dividers>
-          {mode === 'Insert' && (
-            <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
+          <Grid container spacing={'20px'} alignItems={'center'}>
+            <Grid item xs={12} display={'flex'} gap={'20px'}>
+              {mode === 'Insert' && (
+                <Grid item lg={6}>
+                  <TextField
+                    id="itemCode"
+                    color="secondary"
+                    variant="outlined"
+                    label="کدینگ"
+                    name="itemCode"
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    error={formik.touched.itemCode && Boolean(formik.errors.itemCode)}
+                    helperText={formik.touched.itemCode && formik.errors.itemCode}/>
+                </Grid>
+              )}
+              <Grid item lg={6}>
+                <TextField
+                  id="name"
+                  color="secondary"
+                  variant="outlined"
+                  label="نام شعبه"
+                  name="name"
+                  value={formik.values.name}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.name && Boolean(formik.errors.name)}
+                  helperText={formik.touched.name && formik.errors.name}/>
+              </Grid>
+            </Grid>
+            <Grid item xs={12} display={'flex'} gap={'20px'}>
+              <Grid item lg={6}>
+                <FormControl fullWidth>
+                  <InputLabel id="Fk-Brand-label">مشخصه برند</InputLabel>
+                  <Select
+                    id="fk_Brand"
+                    label="مشخصه برند"
+                    name="fk_Brand"
+                    value={formik.values?.fk_Brand}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    error={formik.touched?.fk_Brand && Boolean(formik.errors?.fk_Brand)}
+                  >
+                    {brands.map((item, index) => (
+                      <MenuItem value={item.pkId} key={index}>{item.title}</MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Grid>
+              <Grid item lg={6}>
+                <TextField
+                  id="manager"
+                  color="secondary"
+                  variant="outlined"
+                  label="نام مدیر"
+                  name="manager"
+                  value={formik.values.manager}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.manager && Boolean(formik.errors.manager)}
+                  helperText={formik.touched.manager && formik.errors.manager}/>
+              </Grid>
+            </Grid>
+            <Grid item xs={12} display={'flex'} gap={'20px'}>
+              <Grid item lg={6}>
+                <TextField
+                  id="phone"
+                  color="secondary"
+                  variant="outlined"
+                  label="تلفن همراه"
+                  name="phone"
+                  value={formik.values.phone}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.phone && Boolean(formik.errors.phone)}
+                  helperText={formik.touched.phone && formik.errors.phone}/>
+              </Grid>
+              <Grid item lg={6} alignItems={'center'}>
+                <FormLabel>وضعیت شعبه</FormLabel>
+                <Switch
+                  defaultChecked
+                  name="state"
+                  value={formik.values.state}
+                  onChange={formik.handleChange}/>
+              </Grid>
+            </Grid>
+            <Grid item lg={12}>
               <TextField
-                id="itemCode"
+                id="address"
                 color="secondary"
                 variant="outlined"
-                label="کدینگ"
-                name="itemCode"
+                label="آدرس"
+                multiline
+                name="address"
+                value={formik.values.address}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={formik.touched.itemCode && Boolean(formik.errors.itemCode)}
-                helperText={formik.touched.itemCode && formik.errors.itemCode}/>
-            </Box>
-          )}
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
-            <TextField
-              id="name"
-              color="secondary"
-              variant="outlined"
-              label="نام شعبه"
-              name="name"
-              value={formik.values.name}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.name && Boolean(formik.errors.name)}
-              helperText={formik.touched.name && formik.errors.name}/>
-          </Box>
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
-            <FormControl fullWidth>
-              <InputLabel id="Fk-Brand-label">مشخصه برند</InputLabel>
-              <Select
-                id="fk_Brand"
-                label="مشخصه برند"
-                name="fk_Brand"
-                value={formik.values?.fk_Brand}
+                error={formik.touched.address && Boolean(formik.errors.address)}
+                helperText={formik.touched.address && formik.errors.address}/>
+            </Grid>
+            <Grid item lg={12}>
+              <TextField
+                id="description"
+                color="secondary"
+                variant="outlined"
+                multiline
+                label="توضیحات"
+                name="description"
+                rows={3}
+                value={formik.values.description}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={formik.touched?.fk_Brand && Boolean(formik.errors?.fk_Brand)}
-              >
-                {brands.map((item, index) => (
-                  <MenuItem value={item.pkId} key={index}>{item.title}</MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </Box>
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
-            <TextField
-              id="manager"
-              color="secondary"
-              variant="outlined"
-              label="نام مدیر"
-              name="manager"
-              value={formik.values.manager}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.manager && Boolean(formik.errors.manager)}
-              helperText={formik.touched.manager && formik.errors.manager}/>
-          </Box>
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
-            <TextField
-              id="address"
-              color="secondary"
-              variant="outlined"
-              multiline
-              label="آدرس"
-              name="address"
-              value={formik.values.address}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.address && Boolean(formik.errors.address)}
-              helperText={formik.touched.address && formik.errors.address}/>
-          </Box>
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
-            <TextField
-              id="phone"
-              color="secondary"
-              variant="outlined"
-              label="تلفن همراه"
-              name="phone"
-              value={formik.values.phone}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.phone && Boolean(formik.errors.phone)}
-              helperText={formik.touched.phone && formik.errors.phone}/>
-          </Box>
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
-            <TextField
-              id="description"
-              color="secondary"
-              variant="outlined"
-              multiline
-              label="توضیحات"
-              name="description"
-              rows={3}
-              value={formik.values.description}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.description && Boolean(formik.errors.description)}
-              helperText={formik.touched.description && formik.errors.description}/>
-          </Box>
-          <Box display="flex" width={'80%'} margin={'0 auto 1rem'} gap={'5px'}>
-            <FormLabel>وضعیت</FormLabel>
-            <Switch
-              defaultChecked
-              name="state"
-              value={formik.values.state}
-              onChange={formik.handleChange}/>
-          </Box>
+                error={formik.touched.description && Boolean(formik.errors.description)}
+                helperText={formik.touched.description && formik.errors.description}/>
+            </Grid>
+          </Grid>
         </DialogContent>
         <DialogActions>
-          <Button autoFocus onClick={() => setOpenDialog(false)}>
-            انصراف
-          </Button>
-          <Button type="submit">{mode === 'Insert' ? 'ثبت' : 'ویرایش'}</Button>
+          <Box display={'flex'} alignItems={'center'} p={'8px 15px'} gap={'8px'}>
+            <Button autoFocus color={'secondary'} onClick={() => setOpenDialog(false)}>
+              انصراف
+            </Button>
+            <Button variant={'contained'} type="submit">{mode === 'Insert' ? 'ثبت' : 'ویرایش'}</Button>
+          </Box>
         </DialogActions>
       </form>
     </Dialog>
-  )
-  ;
+  );
+  
 };
 
 export default DialogShop;

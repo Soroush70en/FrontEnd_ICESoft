@@ -1,12 +1,11 @@
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import AddIcon from '@mui/icons-material/Add';
-import DownloadIcon from '@mui/icons-material/Download';
+// import DownloadIcon from '@mui/icons-material/Download';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import Stack from '@mui/material/Stack';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
@@ -25,7 +24,7 @@ import DialogShop from '@/app/modules/brands/core/components/DialogShop.tsx';
 import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
 import useShopApiHook from '@/app/modules/brands/core/hook/useShopApiHook.ts';
-import {VisuallyHiddenInput} from '@/core/styled';
+import {HeaderPage, VisuallyHiddenInput} from '@/core/styled';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {ChangeEvent} from 'react';
 import {getRowPerItem} from '@/core/helper';
@@ -53,7 +52,7 @@ const Shops = () => {
     deleteItem,
     showDialogDelete,
     onSubmit,
-    downloadExcelTemplate,
+    // downloadExcelTemplate,
     changeFile
   } = useShopApiHook();
   
@@ -71,19 +70,23 @@ const Shops = () => {
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
-      <Box padding={'2rem 0'}>
+      <Box padding={'1.5rem 0'}>
+        <HeaderPage>
+          <Typography variant={'h3'} color={'secondary'}>شعب</Typography>
+          <Box display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
+            <Button variant="contained" startIcon={<AddIcon/>} onClick={addShop}>
+              افزودن شعبه جدید
+            </Button>
+            <Button component="label" variant="contained" color={'secondary'} startIcon={<CloudUploadIcon/>}>
+              آپلود فایل اکسل
+              <VisuallyHiddenInput type="file" onChange={changeFile}/>
+            </Button>
+          </Box>
+        </HeaderPage>
         <Card>
-          <Stack padding={2}>
-            <Box width={'100%'} display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
-              <Button variant="contained" startIcon={<AddIcon/>} onClick={addShop}>
-                افزودن شعبه جدید
-              </Button>
-              <Button variant="contained" color={'success'} startIcon={<DownloadIcon/>} onClick={downloadExcelTemplate}>
-                دانلود تمپلیت اکسل
-              </Button>
-            </Box>
+          <Box padding={2}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getShops}/>
-          </Stack>
+          </Box>
           <CardContent>
             <TableList headerCells={ShopTableHeader}>
               {shops ? (
@@ -92,20 +95,33 @@ const Shops = () => {
                     <TableCell
                       align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
+                    <TableCell align="center">{item.brandName}</TableCell>
                     <TableCell align="center">{item.name}</TableCell>
                     <TableCell align="center">{item.manager}</TableCell>
-                    <TableCell align="center">{item.address}</TableCell>
+                    <TableCell align="center">
+                      <Tooltip title={item.address}>
+                        <Typography>
+                          {item.address.length > 20 ? item.address.substring(0, 20) + '...' : item.address}
+                        </Typography>
+                      </Tooltip>
+                    </TableCell>
                     <TableCell align="center">{item.phone}</TableCell>
-                    <TableCell align="center">{item.description}</TableCell>
+                    <TableCell align="center">
+                      <Tooltip title={item.description}>
+                        <Typography>
+                          {item.description.length > 20 ? item.description.substring(0, 20) + '...' : item.description}
+                        </Typography>
+                      </Tooltip>
+                    </TableCell>
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
                     <TableCell align="center">
                       <Tooltip arrow title="ویرایش شعبه">
-                        <IconButton color="warning" onClick={() => updateShop(item)}>
+                        <IconButton color="secondary" onClick={() => updateShop(item)}>
                           <EditIcon/>
                         </IconButton>
                       </Tooltip>
                       <Tooltip arrow title="حذف شعبه">
-                        <IconButton color="error" onClick={() => showDialogDelete(item)}>
+                        <IconButton color="secondary" onClick={() => showDialogDelete(item)}>
                           <DeleteIcon/>
                         </IconButton>
                       </Tooltip>
@@ -120,12 +136,6 @@ const Shops = () => {
               <Box position={'relative'}>
                 <CustomPagination pageCount={pageCount} pagination={paginationModel}
                   onChangePage={onchangePagination}/>
-                <Box position={'absolute'} right={'1rem'} top={'50%'} sx={{transform: 'translateY(-50%)'}}>
-                  <Button component="label" variant="contained" color={'error'} startIcon={<CloudUploadIcon/>}>
-                    آپلود فایل اکسل
-                    <VisuallyHiddenInput type="file" onChange={changeFile}/>
-                  </Button>
-                </Box>
               </Box>
             }
           </CardContent>
@@ -143,7 +153,7 @@ const Shops = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند${selectedItem.name}`}</DialogTitle>
+        <DialogTitle>{` حذف برند ${selectedItem.name}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
             آیا از حذف این شعبه اطمینان دارید؟
@@ -158,6 +168,7 @@ const Shops = () => {
       </Dialog>
     </Container>
   );
+  
 };
 
 export default Shops;

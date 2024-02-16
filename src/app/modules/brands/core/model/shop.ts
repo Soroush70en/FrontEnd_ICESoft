@@ -2,6 +2,7 @@ export interface IShop {
   shopId?: number,
   name?: string,
   fk_Brand?: number,
+  brandName?: string,
   itemCode?: string,
   manager: string,
   address: string,
