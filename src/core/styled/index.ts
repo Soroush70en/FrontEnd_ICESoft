@@ -136,3 +136,12 @@ export const MainContent = styled(Stack)({
   alignItems: 'center',
   justifyContent: 'center'
 });
+
+export const HeaderPage = styled(Box)({
+  width: '100%',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  marginBottom: '1.5rem'
+});
+
