@@ -75,8 +75,8 @@ export const initEPaper = {
 
 export const initEPaperPayload = {
   pkId: null,
-  productId: 1,
-  tempId: 10,
+  productId: null,
+  tempId: null,
   apId: null,
   barcode: null,
   name: null,

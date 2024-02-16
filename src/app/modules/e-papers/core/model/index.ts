@@ -14,8 +14,8 @@ export interface IEPaper {
 
 export interface IEPaperPayload {
   pkId: null | number,
-  productId: number,
-  tempId: number,
+  productId: number | null,
+  tempId: number | null,
   apId: null | number,
   barcode: null | string,
   name: null | string,

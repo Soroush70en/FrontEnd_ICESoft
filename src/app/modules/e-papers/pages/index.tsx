@@ -4,7 +4,6 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import Stack from '@mui/material/Stack';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
@@ -33,6 +32,7 @@ import useEPaperApiHook from '@/app/modules/e-papers/core/hook/useEPaperApiHook.
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {getRowPerItem} from '@/core/helper';
 import {ChangeEvent} from 'react';
+import {HeaderPage} from '@/core/styled';
 
 
 const EPapers = () => {
@@ -77,16 +77,19 @@ const EPapers = () => {
   // ------------------------- dom --------------------------------
   return (
     <Container maxWidth="xl">
-      <Box padding={'2rem 0'}>
+      <Box padding={'1.5rem 0'}>
+        <HeaderPage>
+          <Typography variant={'h3'} color={'secondary'}>کاغذهای دیجیتال</Typography>
+          <Box display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
+            <Button variant="contained" startIcon={<AddIcon/>} onClick={addEPaper}>
+              افزودن کاغذ دیجیتال جدید
+            </Button>
+          </Box>
+        </HeaderPage>
         <Card>
-          <Stack padding={2} gap={2}>
-            <Box width={'100%'} display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
-              <Button variant="contained" startIcon={<AddIcon/>} onClick={addEPaper}>
-                افزودن برند جدید
-              </Button>
-            </Box>
+          <Box padding={2} gap={2}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getEPapersApi}/>
-          </Stack>
+          </Box>
           <CardContent>
             <TableList headerCells={EPaperTableHeader}>
               {ePapers ? (
@@ -100,13 +103,13 @@ const EPapers = () => {
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
                     <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
-                      <Tooltip arrow title="ویرایش برند">
-                        <IconButton color="warning" onClick={() => updateEPaper(item)}>
+                      <Tooltip arrow title="ویرایش کاغذ دیجیتال">
+                        <IconButton color="secondary" onClick={() => updateEPaper(item)}>
                           <EditIcon/>
                         </IconButton>
                       </Tooltip>
-                      <Tooltip arrow title="حذف برند">
-                        <IconButton color="error" onClick={() => showDialogDelete(item)}>
+                      <Tooltip arrow title="حذف کاغذ دیجیتال">
+                        <IconButton color="secondary" onClick={() => showDialogDelete(item)}>
                           <DeleteIcon/>
                         </IconButton>
                       </Tooltip>
@@ -139,10 +142,10 @@ const EPapers = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند${selectedItem.name}`}</DialogTitle>
+        <DialogTitle>{` حذف کاغذ دیجیتال ${selectedItem.name}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
-            آیا از حذف این برند اطمینان دارید؟
+            آیا از حذف این کاغذ دیجیتال اطمینان دارید؟
           </Typography>
         </DialogContent>
         <DialogActions>
@@ -154,6 +157,7 @@ const EPapers = () => {
       </Dialog>
     </Container>
   );
+  
 };
 
 export default EPapers;
