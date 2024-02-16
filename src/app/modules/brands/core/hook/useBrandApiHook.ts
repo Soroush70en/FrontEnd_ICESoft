@@ -27,7 +27,7 @@ const useBrandApiHook = () => {
     page: paginationModel.page,
     perPage: paginationModel.perPage
   });
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: getBrand} = useMutation(apis.brands.get);
   const {mutate: deleteBrand} = useMutation(apis.brands.delete);
   const {mutate: downloadExcel} = useMutation(apis.brands.downloadFileExcel);

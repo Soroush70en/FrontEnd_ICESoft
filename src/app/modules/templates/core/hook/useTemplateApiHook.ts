@@ -22,7 +22,7 @@ const useTemplateApiHook = () => {
     page: paginationModel.page,
     perPage: paginationModel.perPage
   });
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: getTemplates} = useMutation(apis.template.get);
   
   // ------------------------- methods --------------------------------

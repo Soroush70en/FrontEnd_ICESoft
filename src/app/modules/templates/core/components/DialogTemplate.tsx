@@ -41,7 +41,7 @@ const DialogTemplate: FC<Props> = ({
 {
   // ------------------- variables --------------------
   const {setLoading} = useContext(LoadingContext);
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: createEPaper} = useMutation(apis.ePapers.create);
   const {mutate: editEPaper} = useMutation(apis.ePapers.edit);
     

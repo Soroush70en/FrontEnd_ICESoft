@@ -31,7 +31,7 @@ const useAccessPointsApiHook = () => {
     page: paginationModel.page,
     perPage: paginationModel.perPage
   });
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: getAps} = useMutation(apis.ap.get);
   const {mutate: deleteAp} = useMutation(apis.ap.delete);
   const {mutate: getShops} = useMutation(apisShop.shops.get);

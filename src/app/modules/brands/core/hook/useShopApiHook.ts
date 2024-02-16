@@ -30,7 +30,7 @@ const useShopApiHook = () => {
     perPage: paginationModel.perPage
   });
   
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: getShop} = useMutation(apisShop.shops.get);
   const {mutate: deleteShop} = useMutation(apisShop.shops.delete);
   const {mutate: downloadExcel} = useMutation(apisShop.shops.downloadFileExcel);

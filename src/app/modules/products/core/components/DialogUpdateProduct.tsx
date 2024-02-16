@@ -25,7 +25,7 @@ type Props = {
 }
 const DialogUpdateProduct: FC<Props> = ({open, setOpenDialog, selectedItem, onChange}) => {
   
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: editProduct} = useMutation(apis.products.edit);
   
   // ------------------------- method --------------------------------

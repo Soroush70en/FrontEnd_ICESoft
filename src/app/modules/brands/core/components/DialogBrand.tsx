@@ -26,7 +26,7 @@ type Props = {
 }
 const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChange}) => {
   
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: createBrand} = useMutation(apis.brands.create);
   const {mutate: editBrand} = useMutation(apis.brands.edit);
   

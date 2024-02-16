@@ -36,7 +36,7 @@ type Props = {
 const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsType, productsBrand, onChange}) => {
   const [indexTab, setIndexTab] = useState(0);
   
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: createProduct} = useMutation(apis.products.create);
   // const {mutate: editProduct} = useMutation(apis.products.edit);
   

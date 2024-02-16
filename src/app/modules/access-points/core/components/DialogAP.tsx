@@ -33,7 +33,7 @@ type Props = {
 
 const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, onChange}) => {
   
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: createAp} = useMutation(apis.ap.create);
   const {mutate: editAp} = useMutation(apis.ap.edit);
   

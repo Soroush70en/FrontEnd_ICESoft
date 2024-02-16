@@ -33,7 +33,7 @@ type Props = {
 
 const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands, onChange}) => {
   
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: createShop} = useMutation(apis.shops.create);
   const {mutate: editShop} = useMutation(apis.shops.edit);
   
@@ -95,7 +95,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
           <Grid container spacing={'20px'} alignItems={'center'}>
             <Grid item xs={12} display={'flex'} gap={'20px'}>
               {mode === 'Insert' && (
-                <Grid item lg={6}>
+                <Grid item xs={12} lg={6}>
                   <TextField
                     id="itemCode"
                     color="secondary"
@@ -108,7 +108,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
                     helperText={formik.touched.itemCode && formik.errors.itemCode}/>
                 </Grid>
               )}
-              <Grid item lg={6}>
+              <Grid item xs={12} lg={6}>
                 <TextField
                   id="name"
                   color="secondary"
@@ -123,7 +123,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
               </Grid>
             </Grid>
             <Grid item xs={12} display={'flex'} gap={'20px'}>
-              <Grid item lg={6}>
+              <Grid item xs={12} lg={6}>
                 <FormControl fullWidth>
                   <InputLabel id="Fk-Brand-label">مشخصه برند</InputLabel>
                   <Select
@@ -141,7 +141,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
                   </Select>
                 </FormControl>
               </Grid>
-              <Grid item lg={6}>
+              <Grid item xs={12} lg={6}>
                 <TextField
                   id="manager"
                   color="secondary"
@@ -156,7 +156,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
               </Grid>
             </Grid>
             <Grid item xs={12} display={'flex'} gap={'20px'}>
-              <Grid item lg={6}>
+              <Grid item xs={12} lg={6}>
                 <TextField
                   id="phone"
                   color="secondary"
@@ -169,7 +169,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
                   error={formik.touched.phone && Boolean(formik.errors.phone)}
                   helperText={formik.touched.phone && formik.errors.phone}/>
               </Grid>
-              <Grid item lg={6} alignItems={'center'}>
+              <Grid item xs={12} lg={6} alignItems={'center'}>
                 <FormLabel>وضعیت شعبه</FormLabel>
                 <Switch
                   defaultChecked
@@ -178,7 +178,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
                   onChange={formik.handleChange}/>
               </Grid>
             </Grid>
-            <Grid item lg={12}>
+            <Grid item xs={12}>
               <TextField
                 id="address"
                 color="secondary"
@@ -192,7 +192,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
                 error={formik.touched.address && Boolean(formik.errors.address)}
                 helperText={formik.touched.address && formik.errors.address}/>
             </Grid>
-            <Grid item lg={12}>
+            <Grid item xs={12}>
               <TextField
                 id="description"
                 color="secondary"

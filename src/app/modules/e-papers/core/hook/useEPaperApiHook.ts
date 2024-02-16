@@ -39,7 +39,7 @@ const useEPaperApiHook = () => {
     page: paginationModel.page,
     perPage: paginationModel.perPage
   });
-  // ------------------------- mutation --------------------------------
+  // ------------------------- apisMethods --------------------------------
   const {mutate: getEPapers} = useMutation(apis.ePapers.get);
   const {mutate: deleteEPaper} = useMutation(apis.ePapers.delete);
   const {mutate: getProducts} = useMutation(productsApi.products.get);
