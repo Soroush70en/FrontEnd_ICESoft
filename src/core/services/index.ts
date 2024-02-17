@@ -2,9 +2,9 @@ import axios, {AxiosError} from 'axios';
 import {toast} from 'react-toastify';
 import {accessToken, userKey} from '@/core/context/UserContext.tsx';
 
-
+export const baseUrl = 'http://185.141.105.223:5010'
 const apiService = axios.create({
-  baseURL: 'http://185.141.105.223:5010', // api base_url
+  baseURL: baseUrl, // api base_url
   timeout: 120000 // request timeout,
 });
 
