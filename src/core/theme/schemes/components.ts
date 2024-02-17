@@ -47,6 +47,9 @@ export const components: Components = {
       paper: {
         backgroundColor: 'white'
       }
+    },
+    defaultProps: {
+      disableEscapeKeyDown: true
     }
   },
   MuiCssBaseline: {
@@ -307,8 +310,9 @@ export const components: Components = {
         }
       },
       sizeSmall: {
-        padding: '6px 16px',
-        lineHeight: 1.5
+        padding: '6px 12px',
+        lineHeight: 1.5,
+        fontSize: '10px'
       },
       sizeMedium: {
         padding: '8px 20px'
