@@ -28,6 +28,10 @@ const useProductApiHook = () => {
   const [openUpdateCostProductShopDialog, setOpenUpdateCostProductShopDialog] = useState<boolean>(false);
   const [openUpdateCostProductDialog, setOpenUpdateCostProductDialog] = useState<boolean>(false);
   const [openUpdateDiscountProductDialog, setOpenUpdateDiscountProductDialog] = useState<boolean>(false);
+  const [openUploadInsertProduct, setOpenUploadInsertProduct] = useState<boolean>(false);
+  const [openUploadCostProduct, setOpenUploadCostProduct] = useState<boolean>(false);
+  const [openUploadDiscountProduct, setOpenUploadDiscountProduct] = useState<boolean>(false);
+  const [openUploadOptionProduct, setOpenUploadOptionProduct] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<
     IProduct |
@@ -42,6 +46,7 @@ const useProductApiHook = () => {
     perPage: 10,
     total: 0
   });
+  const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState<number>(1);
   const [products, setProducts] = useState<IProduct[] | []>([]);
   const [productsType, setProductsType] = useState<IProductOption[] | []>([]);
@@ -102,6 +107,30 @@ const useProductApiHook = () => {
     }, 500);
   };
   
+  const showUploadInsertProduct = () => {
+    setFile(null)
+    setTimeout(() => {
+      setOpenUploadInsertProduct(true);
+    }, 500);
+  };
+  const showUploadCostProduct = () => {
+    setFile(null)
+    setTimeout(() => {
+      setOpenUploadCostProduct(true);
+    }, 500);
+  };
+  const showUploadDiscountProduct = () => {
+    setFile(null)
+    setTimeout(() => {
+      setOpenUploadDiscountProduct(true);
+    }, 500);
+  };
+  const showUploadOptionProduct = () => {
+    setFile(null)
+    setTimeout(() => {
+      setOpenUploadOptionProduct(true);
+    }, 500);
+  };
   const getShopsApi = () => {
     setLoading(true);
     const payload = {
@@ -115,7 +144,7 @@ const useProductApiHook = () => {
         setSelectedItem(
           {
             barcode: '',
-            fk_shopId: response.data?.data?.data[0]?.shopId,
+            shopId: response.data?.data?.data[0]?.pkId,
             realCost: 0,
             discart: 0
           }
@@ -159,26 +188,26 @@ const useProductApiHook = () => {
     }, 500);
   };
   
-  const showDialogCostProduct = (item: IProduct) => {
+  const showDialogCostProduct = () => {
     setSelectedItem(
       {
-        barcode: item.barcode,
-        realCost: null
+        barcode: '',
+        realCost: 0
       }
     )
     setTimeout(() => {
       setOpenUpdateCostProductDialog(true);
     }, 500);
   }
-  const showDialogDiscountProduct = (item: IProduct) => {
+  const showDialogDiscountProduct = () => {
     setSelectedItem(
       {
-        barcode: item.barcode,
-        discart: null
+        barcode: '',
+        discart: 0
       }
     )
     setTimeout(() => {
-      setOpenUpdateCostProductDialog(true);
+      setOpenUpdateDiscountProductDialog(true);
     }, 500);
   }
   const showDialogCostProductShop = () => {
@@ -226,6 +255,10 @@ const useProductApiHook = () => {
     openUpdateCostProductShopDialog,
     openUpdateCostProductDialog,
     openUpdateDiscountProductDialog,
+    openUploadInsertProduct,
+    openUploadCostProduct,
+    openUploadDiscountProduct,
+    openUploadOptionProduct,
     deleteDialog,
     pageCount,
     payload,
@@ -244,13 +277,22 @@ const useProductApiHook = () => {
     setOpenUpdateCostProductShopDialog,
     setOpenUpdateCostProductDialog,
     setOpenUpdateDiscountProductDialog,
+    setOpenUploadInsertProduct,
+    setOpenUploadCostProduct,
+    setOpenUploadDiscountProduct,
+    setOpenUploadOptionProduct,
     selectedItem,
+    setFile,
     setDeleteDialog,
     deleteItem,
     showDialogDelete,
     showDialogCostProduct,
     showDialogDiscountProduct,
     showDialogCostProductShop,
+    showUploadInsertProduct,
+    showUploadCostProduct,
+    showUploadDiscountProduct,
+    showUploadOptionProduct,
     onSubmit,
     showUpdateDialog,
     showDialogFeature,

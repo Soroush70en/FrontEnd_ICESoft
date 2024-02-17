@@ -11,7 +11,7 @@ import {
 export const apis = {
   products: {
     get: (data: IProductPayload) => {
-      return apiService.post('Product/GetProducts', data);
+      return apiService.post('Product/GetProductByShopIds', data);
     },
     create: (payload: IProduct) => {
       return apiService.post('Product/InsertProducts', [payload]);
