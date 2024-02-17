@@ -47,7 +47,7 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
       });
     }
   });
-  console.log(formik.values, selectedItem, 'selected')
+  
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     formik.setValues(selectedItem);
@@ -90,16 +90,16 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
                   <FormControl fullWidth>
                     <InputLabel id="Fk-Brand-label">شعبه</InputLabel>
                     <Select
-                      id="fk_shopId"
+                      id="shopId"
                       label="شعبه"
-                      name="fk_shopId"
-                      value={formik.values?.fk_shopId}
+                      name="shopId"
+                      value={formik.values?.shopId}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
-                      error={formik.touched?.fk_shopId && Boolean(formik.errors?.fk_shopId)}
+                      error={formik.touched?.shopId && Boolean(formik.errors?.shopId)}
                     >
                       {shops.map((item, index) => (
-                        <MenuItem value={item.shopId} key={index}>{item.name}</MenuItem>
+                        <MenuItem value={item.pkId} key={index}>{item.name}</MenuItem>
                       ))}
                     </Select>
                   </FormControl>
@@ -109,6 +109,7 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
                 <Grid item xs={12} md={6}>
                   <TextField
                     id="discart"
+                    type={'number'}
                     color="secondary"
                     variant="outlined"
                     label="تخفیف"
@@ -122,6 +123,7 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
                 <Grid item xs={12} md={6}>
                   <TextField
                     id="realCost"
+                    type={'number'}
                     color="secondary"
                     variant="outlined"
                     label="قیمت"

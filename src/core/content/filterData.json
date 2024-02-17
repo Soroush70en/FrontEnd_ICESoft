@@ -197,8 +197,8 @@
       "barcode": "",
       "itemCode": "",
       "brandId": "",
+      "shopId": "",
       "typeId": "",
-      "tempId": "",
       "state": true
     },
     "list": [
@@ -235,6 +235,17 @@
         "order": 4
       },
       {
+        "fieldName": "shopId",
+        "type": "SELECT",
+        "params": {
+          "name": null,
+          "itemCode": null,
+          "state": true
+        },
+        "size": 2,
+        "order": 4
+      },
+      {
         "fieldName": "typeId",
         "type": "SELECT",
         "params": {
@@ -243,18 +254,6 @@
         },
         "size": 2,
         "order": 5
-      },
-      {
-        "fieldName": "tempId",
-        "type": "SELECT",
-        "params": {
-          "pkId": null,
-          "ModelId": null,
-          "name": null,
-          "state": true
-        },
-        "size": 2,
-        "order": 6
       },
       {
         "fieldName": "state",

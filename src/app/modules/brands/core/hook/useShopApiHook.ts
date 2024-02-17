@@ -95,8 +95,8 @@ const useShopApiHook = () => {
     setSelectedItem(item);
   };
   const deleteItem = () => {
-    if (selectedItem?.shopId) {
-      deleteShop(selectedItem.shopId, {
+    if (selectedItem?.pkId) {
+      deleteShop(selectedItem.pkId, {
         onSuccess: () => {
           toast.success(`  برند${selectedItem.name}با موفقیت حذف شد  `);
           setDeleteDialog(false);

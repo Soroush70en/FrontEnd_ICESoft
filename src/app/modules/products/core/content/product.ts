@@ -108,7 +108,7 @@ export const validationSchemaInsertCostProductShop = yup.object({
   barcode: yup
     .string()
     .required('وارد کردن بارکد الزامی است'),
-  fk_shopId: yup
+  shopId: yup
     .number()
     .required('وارد کردن شعبه الزامی است'),
   discart: yup
@@ -134,6 +134,11 @@ export const ProductTableHeader: IHeaderCell[] = [
     label: 'عنوان',
     textAlign: 'center'
   },
+  // {
+  //   id: 'shop',
+  //   label: 'نام فروشگاه',
+  //   textAlign: 'center'
+  // },
   {
     id: 'brand',
     label: 'برند',
@@ -147,6 +152,21 @@ export const ProductTableHeader: IHeaderCell[] = [
   {
     id: 'barcode',
     label: 'بارکد',
+    textAlign: 'center'
+  },
+  {
+    id: 'realCost',
+    label: 'قیمت پایه',
+    textAlign: 'center'
+  },
+  {
+    id: 'discart',
+    label: 'تخفیف',
+    textAlign: 'center'
+  },
+  {
+    id: 'costWithDiscart',
+    label: 'قیمت نهایی',
     textAlign: 'center'
   },
   {
@@ -197,6 +217,7 @@ export const initProduct = {
 export const initProductPayload = {
   brandId: null,
   itemCode: null,
+  shopId: null,
   typeId: null,
   tempId: null,
   name: null,

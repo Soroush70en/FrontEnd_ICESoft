@@ -1,5 +1,5 @@
 export interface IShop {
-  shopId?: number,
+  pkId?: number,
   name?: string,
   fk_Brand?: number,
   brandName?: string,

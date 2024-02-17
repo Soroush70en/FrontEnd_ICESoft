@@ -11,6 +11,7 @@ export interface IProduct {
   barcode: string,
   realCost?: number,
   discart?: number,
+  costWithDiscart?: number,
   item1: null | string,
   item2: null | string,
   item3: null | string,
@@ -28,6 +29,7 @@ export interface IProduct {
 
 export interface IProductPayload {
   brandId: null | number,
+  shopId: null | number,
   itemCode: string | null,
   typeId: null | number,
   tempId: null | number,
@@ -66,7 +68,7 @@ export interface IUpdateFeatureProduct {
 
 export interface IInsertCostProductForShop {
   barcode: string,
-  fk_shopId: number | null,
+  shopId: number | null,
   realCost: number | null,
   discart: number | null
 }
