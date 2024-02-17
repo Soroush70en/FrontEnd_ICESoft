@@ -27,7 +27,7 @@ import TableList from '@/core/components/table-list';
 import TableRowsLoader from '@/core/components/table-skeleton';
 import {colors} from '@/core/theme/schemes/colors.ts';
 import CustomPagination from '@/core/components/pagination';
-import {HeaderPage, VisuallyHiddenInput} from '@/core/styled';
+import {HeaderPage} from '@/core/styled';
 
 // module
 import DialogBrand from '@/app/modules/brands/core/components/DialogBrand.tsx';
@@ -36,14 +36,16 @@ import useBrandApiHook from '@/app/modules/brands/core/hook/useBrandApiHook.ts';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {getRowPerItem} from '@/core/helper';
 import {ChangeEvent} from 'react';
+import UploadFileDialog from '@/core/components/modal/UploadFileDialog.tsx';
+import {baseUrl} from '@/core/services';
 
 
 const Brands = () => {
-  
   // ------------------------- useHook --------------------------------
   const {
     openDialog,
     deleteDialog,
+    uploadDialog,
     mode,
     pageCount,
     brands,
@@ -53,15 +55,17 @@ const Brands = () => {
     paginationModel,
     setPaginationModel,
     setOpenDialog,
+    setUploadDialog,
     selectedItem,
+    setFile,
     setDeleteDialog,
+    showUploadFileDialog,
     addBrand,
     getBrands,
     updateBrand,
     deleteItem,
     showDialogDelete,
     onSubmit,
-    // downloadExcelTemplate,
     changeFile
   } = useBrandApiHook();
   
@@ -86,9 +90,9 @@ const Brands = () => {
             <Button variant="contained" startIcon={<AddIcon/>} onClick={addBrand}>
               افزودن برند جدید
             </Button>
-            <Button component="label" variant="contained" color={'secondary'} startIcon={<CloudUploadIcon/>}>
+            <Button component="label" variant="contained"
+              color={'secondary'} startIcon={<CloudUploadIcon/>} onClick={showUploadFileDialog}>
               آپلود فایل اکسل
-              <VisuallyHiddenInput type="file" onChange={changeFile}/>
             </Button>
           </Box>
         </HeaderPage>
@@ -144,6 +148,10 @@ const Brands = () => {
         selectedItem={mode === 'Insert' ? initBrand : selectedItem}
         onChange={onSubmit}
       />
+      
+      <UploadFileDialog open={uploadDialog} setOpenDialog={setUploadDialog} setFile={setFile}
+        link={`${baseUrl}/Brand/GetBrandTemplateExcel`}
+        onChange={changeFile}/>
       
       <Dialog
         sx={{'& .MuiDialog-paper': {width: '350px'}}}

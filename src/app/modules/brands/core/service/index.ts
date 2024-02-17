@@ -17,11 +17,10 @@ export const apis = {
     delete: (id: number) => {
       return apiService.delete(`Brand/DeleteBrands?PkId=${id}`);
     },
-    downloadFileExcel: () => {
-      return apiService.get('Brand/GetBrandTemplateExcel');
-    },
     uploadFileExcel: (file: File) => {
-      return apiService.post('Brand/AcceptBrandExcel', file, {
+      const formData = new FormData()
+      formData.append('File', file)
+      return apiService.post('Brand/AcceptBrandExcel', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }

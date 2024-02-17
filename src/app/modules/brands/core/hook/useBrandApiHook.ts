@@ -1,5 +1,5 @@
-import {ChangeEvent, useContext, useEffect, useState} from 'react';
-import {IBrandPayload, IBrand} from '@/app/modules/brands/core/model/brand.ts';
+import {useContext, useEffect, useState} from 'react';
+import {IBrand, IBrandPayload} from '@/app/modules/brands/core/model/brand.ts';
 import {IPagination} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
 import {useMutation} from '@tanstack/react-query';
@@ -13,6 +13,7 @@ const useBrandApiHook = () => {
   const {setLoading} = useContext(LoadingContext);
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
+  const [uploadDialog, setUploadDialog] = useState<boolean>(false);
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
   const [selectedItem, setSelectedItem] = useState<IBrand>(initBrand);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
@@ -20,6 +21,7 @@ const useBrandApiHook = () => {
     perPage: 10,
     total: 0
   });
+  const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState<number>(1);
   const [brands, setBrands] = useState<IBrand[] | []>([]);
   const [payload, setPayload] = useState<IBrandPayload>({
@@ -30,7 +32,6 @@ const useBrandApiHook = () => {
   // ------------------------- apisMethods --------------------------------
   const {mutate: getBrand} = useMutation(apis.brands.get);
   const {mutate: deleteBrand} = useMutation(apis.brands.delete);
-  const {mutate: downloadExcel} = useMutation(apis.brands.downloadFileExcel);
   const {mutate: uploadExcel} = useMutation(apis.brands.uploadFileExcel);
   
   // ------------------------- methods --------------------------------
@@ -76,6 +77,10 @@ const useBrandApiHook = () => {
     setDeleteDialog(true);
     setSelectedItem(item);
   };
+  
+  const showUploadFileDialog = () => {
+    setUploadDialog(true)
+  }
   const deleteItem = () => {
     if (selectedItem?.pkId) {
       deleteBrand(selectedItem.pkId, {
@@ -88,18 +93,14 @@ const useBrandApiHook = () => {
     }
   };
   
-  const downloadExcelTemplate = () => {
-    downloadExcel();
-  };
-  
-  const changeFile = (event: ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files) {
-      uploadExcel(event.target.files[0], {
+  const changeFile = () => {
+    if (file)
+      uploadExcel(file, {
         onSuccess: (res) => {
           console.log(res);
+          setUploadDialog(false)
         }
       });
-    }
   };
   
   const dataFilter = DataFilterFile.find(item => item.page === 'brand');
@@ -112,24 +113,28 @@ const useBrandApiHook = () => {
   return {
     openDialog,
     deleteDialog,
+    uploadDialog,
     mode,
     pageCount,
     brands,
+    file,
     payload,
     setPayload,
     dataFilter,
     paginationModel,
     setPaginationModel,
     setOpenDialog,
+    setUploadDialog,
     selectedItem,
     setDeleteDialog,
+    setFile,
     deleteItem,
     showDialogDelete,
+    showUploadFileDialog,
     onSubmit,
     getBrands,
     updateBrand,
     addBrand,
-    downloadExcelTemplate,
     changeFile
   };
 };
