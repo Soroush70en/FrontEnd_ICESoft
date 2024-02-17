@@ -83,6 +83,7 @@ const DialogUpdateDiscountProduct: FC<Props> = ({open, setOpenDialog, selectedIt
                 <Grid item xs={12} md={6}>
                   <TextField
                     id="discart"
+                    type={'number'}
                     color="secondary"
                     variant="outlined"
                     label="تخفیف"
