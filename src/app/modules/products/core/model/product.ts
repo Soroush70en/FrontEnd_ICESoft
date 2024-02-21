@@ -1,10 +1,14 @@
 export interface IProduct {
   pkId?: number,
+  shopId?: number,
   fk_PBrand?: number,
   fk_PType?: number,
   fk_Temp: null | number
-  name: string,
   brand?: string,
+  brandName?: string,
+  typeName?: string,
+  shopName?: string,
+  productName: string,
   type?: string,
   itemCode?: string,
   description: string,
@@ -33,7 +37,7 @@ export interface IProductPayload {
   itemCode: string | null,
   typeId: null | number,
   tempId: null | number,
-  name: null | string,
+  productName: null | string,
   barcode: null | string,
   state: boolean,
   page: number,
@@ -42,7 +46,7 @@ export interface IProductPayload {
 
 export interface IUpdateProductProfile {
   pkId: number,
-  name: string,
+  productName: string,
   barcode: string,
   description: string,
   state: boolean
@@ -78,12 +82,24 @@ export interface ICostProduct {
   realCost: number | null,
 }
 
+export interface ICostProductForShop {
+  shopId: number,
+  barcode: string,
+  realCost: number | null,
+}
+
 export interface IUpdateCostProductForShop {
   shopId: number,
   products: ICostProduct[]
 }
 
 export interface IDiscountProduct {
+  barcode: string,
+  discart: number | null,
+}
+
+export interface IDiscountProductForShop {
+  shopId: number,
   barcode: string,
   discart: number | null,
 }

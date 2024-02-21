@@ -55,7 +55,6 @@ const DialogUpdateFeature: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
       <Dialog
         sx={{'& .MuiDialog-paper': {width: '50%'}}}
         maxWidth="md"
-        onClose={() => setOpenDialog(false)}
         open={open}
       >
         <DialogTitle>

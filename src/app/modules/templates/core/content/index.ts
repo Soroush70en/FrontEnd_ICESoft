@@ -18,13 +18,13 @@ export const validationSchemaTemplate = yup.object({
     .boolean(),
   fk_Product: yup
     .string()
-    .required('وارد کردن مشخصه کالا الزامی است'),
+    .required('وارد کردن  کالا الزامی است'),
   fk_Ap: yup
     .string()
-    .required('وارد کردن مشخصه نقطه دسترسی الزامی است')
+    .required('وارد کردن  نقطه دسترسی الزامی است')
   // fk_Template: yup
   //   .string()
-  //   .required('وارد کردن مشخصه تمپلیت الزامی است')
+  //   .required('وارد کردن  تمپلیت الزامی است')
 });
 export const TemplateTableHeader: IHeaderCell[] = [
   {

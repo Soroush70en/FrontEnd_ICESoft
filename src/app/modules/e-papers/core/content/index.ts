@@ -15,15 +15,18 @@ export const validationSchemaEPaper = yup.object({
     .required('وارد کردن موقعیت دستگاه الزامی است'),
   state: yup
     .boolean(),
-  fk_Product: yup
+  fk_Shop: yup
     .number()
-    .required('وارد کردن مشخصه کالا الزامی است'),
+    .required('وارد کردن فروشگاه الزامی است'),
+  fk_ProductShop: yup
+    .number()
+    .required('وارد کردن  کالا الزامی است'),
   fk_AP: yup
     .number()
-    .required('وارد کردن مشخصه نقطه دسترسی الزامی است'),
+    .required('وارد کردن  نقطه دسترسی الزامی است'),
   fk_Template: yup
     .number()
-    .required('وارد کردن مشخصه تمپلیت الزامی است')
+    .required('وارد کردن  تمپلیت الزامی است')
 });
 export const EPaperTableHeader: IHeaderCell[] = [
   {

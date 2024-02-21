@@ -6,12 +6,10 @@ export const validationSchemaShop = yup.object({
     .required('وارد کردن نام شعبه الزامی است'),
   itemCode: yup.string(),
   fk_Brand: yup.number()
-    .required('انتخاب کردن مشخصه برند الزامی است'),
+    .required('انتخاب کردن  برند الزامی است'),
   manager: yup.string()
-    .min(5, 'نام مدیر باید حداقل 5 کاراکتر باشد')
     .required('وارد کردن نام مدیر الزامی است'),
-  address: yup.string()
-    .min(5, 'آدرس باید حداقل 5 کاراکتر باشد'),
+  address: yup.string(),
   phone: yup.string()
     .min(11, 'تلفن همراه باید حداقل 11 کاراکتر باشد')
     .matches(/(^09[0-9]{9}$)|(^\u06F0\u06F9[\u06F0-\u06F9]{9})$/, 'فرمت شماره تلفن همراه اشتباه است'),

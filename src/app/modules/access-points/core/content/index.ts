@@ -4,11 +4,13 @@ import * as yup from 'yup';
 
 export const validationSchema = yup.object({
   itemCode: yup.string(),
-  name: yup.string().min(5, 'نام باید حداقل 5 کاراکتر باشد').required('وارد کردن نام الزامی است'),
+  name: yup.string().required('وارد کردن نام الزامی است'),
   fk_Shop: yup.number(),
   ip: yup.string().required('وارد کردن آی پی الزامی است'),
   port: yup.number().required('وارد کردن پورت الزامی است'),
   description: yup.string(),
+  storeCode: yup.string().required('وارد کردن کد فروشگاه الزامی است'),
+  stationCode: yup.string().required('وارد کردن کد ایستگاه الزامی است'),
   state: yup.boolean()
 });
 export const ApTableHeader: IHeaderCell[] = [
@@ -38,6 +40,16 @@ export const ApTableHeader: IHeaderCell[] = [
     textAlign: 'center'
   },
   {
+    id: 'storeCode',
+    label: 'کد فروشگاه',
+    textAlign: 'center'
+  },
+  {
+    id: 'stationCode',
+    label: 'کد ایستگاه',
+    textAlign: 'center'
+  },
+  {
     id: 'description',
     label: 'توضیحات',
     textAlign: 'center'
@@ -63,8 +75,10 @@ export const initAp = {
   itemCode: '',
   name: '',
   ip: '',
-  fk_Shop: 0,
+  fk_Shop: null,
   port: 0,
+  storeCode: '',
+  stationCode: '',
   description: '',
   state: true
 };
@@ -74,5 +88,7 @@ export const initApPayload = {
   shopId: null,
   name: null,
   ip: null,
+  storeCode: null,
+  stationCode: null,
   state: true
 };

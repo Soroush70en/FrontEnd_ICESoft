@@ -82,7 +82,6 @@ const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, se
     <Dialog
       sx={{'& .MuiDialog-paper': {width: '30%', minWidth: '400px'}}}
       maxWidth="sm"
-      onClose={() => setOpenDialog(false)}
       open={open}
     >
       <DialogTitle>
@@ -142,7 +141,7 @@ const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, se
             <Grid item xs={12}>
               <FormLabel>وضعیت</FormLabel>
               <Switch
-                defaultChecked
+                defaultChecked={formik.values.state}
                 name="state"
                 value={formik.values.state}
                 onChange={formik.handleChange}/>

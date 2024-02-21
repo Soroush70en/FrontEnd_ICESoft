@@ -44,9 +44,9 @@ const DialogTemplate: FC<Props> = ({
   // ------------------------- apisMethods --------------------------------
   const {mutate: createEPaper} = useMutation(apis.ePapers.create);
   const {mutate: editEPaper} = useMutation(apis.ePapers.edit);
-    
+  
   // const {mutate: getAps} = useMutation(apis.ePapers.edit);
-    
+  
   // ------------------------- method --------------------------------
   const formik = useFormik({
     initialValues: {...selectedItem},
@@ -76,17 +76,16 @@ const DialogTemplate: FC<Props> = ({
       }
     }
   });
-    // ------------------------- useEffects --------------------------------
+  // ------------------------- useEffects --------------------------------
   useEffect(() => {
     formik.setValues(selectedItem);
   }, [selectedItem]);
-    
+  
   // ------------------------- dom --------------------------------
   return (
     <Dialog
       sx={{'& .MuiDialog-paper': {width: '30%', minWidth: '400px'}}}
       maxWidth="sm"
-      onClose={() => setOpenDialog(false)}
       open={open}
     >
       <DialogTitle>
@@ -123,7 +122,7 @@ const DialogTemplate: FC<Props> = ({
                   id="tagId"
                   color="secondary"
                   variant="outlined"
-                  label="مشخصه دستگاه"
+                  label=" دستگاه"
                   name="tagId"
                   value={formik.values.tagId}
                   onChange={formik.handleChange}
@@ -133,7 +132,7 @@ const DialogTemplate: FC<Props> = ({
               </Box>
             </>
           )}
-            
+          
           <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
             <TextField
               id="name"
@@ -147,31 +146,31 @@ const DialogTemplate: FC<Props> = ({
               error={formik.touched.name && Boolean(formik.errors.name)}
               helperText={formik.touched.name && formik.errors.name}/>
           </Box>
-            
+          
           <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
             <FormControl fullWidth>
-              <InputLabel id="Fk-Brand-label">مشخصه محصول</InputLabel>
+              <InputLabel id="Fk-Brand-label"> محصول</InputLabel>
               <Select
-                id="fk_Product"
-                label="مشخصه محصول"
-                name="fk_Product"
-                value={formik.values?.fk_Product}
+                id="fk_ProductShop"
+                label=" محصول"
+                name="fk_ProductShop"
+                value={formik.values?.fk_ProductShop}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                error={formik.touched?.fk_Product && Boolean(formik.errors?.fk_Product)}
+                error={formik.touched?.fk_ProductShop && Boolean(formik.errors?.fk_ProductShop)}
               >
                 {products.map((item, index) => (
-                  <MenuItem value={item.pkId} key={index}>{item.name}</MenuItem>
+                  <MenuItem value={item.pkId} key={index}>{item.productName}</MenuItem>
                 ))}
               </Select>
             </FormControl>
           </Box>
           <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>
             <FormControl fullWidth>
-              <InputLabel id="Fk-Brand-label">مشخصه نقطه دسترسی</InputLabel>
+              <InputLabel id="Fk-Brand-label"> نقطه دسترسی</InputLabel>
               <Select
                 id="fk_AP"
-                label="مشخصه نقطه دسترسی"
+                label=" نقطه دسترسی"
                 name="fk_AP"
                 value={formik.values?.fk_AP}
                 onChange={formik.handleChange}
@@ -186,10 +185,10 @@ const DialogTemplate: FC<Props> = ({
           </Box>
           {/* <Box display="flex" width={'80%'} margin={'0 auto 1rem'}>*/}
           {/*  <FormControl fullWidth>*/}
-          {/*    <InputLabel id="Fk-Brand-label">مشخصه تمپلیت</InputLabel>*/}
+          {/*    <InputLabel id="Fk-Brand-label"> تمپلیت</InputLabel>*/}
           {/*    <Select*/}
           {/*      id="fk_Template"*/}
-          {/*      label="مشخصه تمپلیت"*/}
+          {/*      label=" تمپلیت"*/}
           {/*      name="fk_Template"*/}
           {/*      value={formik.values.fk_Template}*/}
           {/*      onChange={formik.handleChange}*/}
@@ -218,7 +217,7 @@ const DialogTemplate: FC<Props> = ({
           <Box display="flex" width={'80%'} margin={'0 auto 1rem'} gap={'5px'}>
             <FormLabel>وضعیت</FormLabel>
             <Switch
-              defaultChecked
+              defaultChecked={formik.values.state}
               name="state"
               value={formik.values.state}
               onChange={formik.handleChange}/>
@@ -227,7 +226,7 @@ const DialogTemplate: FC<Props> = ({
         <DialogActions>
           <Box display={'flex'} alignItems={'center'} p={'8px 15px'} gap={'8px'}>
             <Button autoFocus color={'secondary'} onClick={() => setOpenDialog(false)}>
-                انصراف
+              انصراف
             </Button>
             <Button variant={'contained'} type="submit">{mode === 'Insert' ? 'ثبت' : 'ویرایش'}</Button>
           </Box>
@@ -236,6 +235,5 @@ const DialogTemplate: FC<Props> = ({
     </Dialog>
   );
 }
-;
 
 export default DialogTemplate;

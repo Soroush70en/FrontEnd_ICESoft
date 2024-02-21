@@ -67,7 +67,7 @@ const useAccessPointsApiHook = () => {
   };
   const addAp = () => {
     setMode('Insert');
-    setSelectedItem({...initAp, fk_Shop: shops[0].shopId});
+    setSelectedItem({...initAp, fk_Shop: shops[0].pkId});
     setTimeout(() => {
       setOpenDialog(true);
     }, 500);

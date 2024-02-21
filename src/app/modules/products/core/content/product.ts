@@ -5,7 +5,7 @@ export const validationSchemaProduct = yup.object({
   itemCode: yup
     .string()
     .required('وارد کردن کدینگ کالا الزامی است'),
-  name: yup
+  productName: yup
     .string()
     .required('وارد کردن نام محصول الزامی است'),
   fk_PBrand: yup
@@ -73,7 +73,7 @@ export const validationSchemaFeatureProduct = yup.object({
 export const validationSchemaUpdateProduct = yup.object({
   pkId: yup
     .number(),
-  name: yup
+  productName: yup
     .string()
     .required('وارد کردن نام محصول الزامی است'),
   barcode: yup
@@ -95,7 +95,31 @@ export const validationSchemaUpdateCostProduct = yup.object({
     .required('وارد کردن قیمت الزامی است')
 });
 
+export const validationSchemaUpdateCostProductForShop = yup.object({
+  shopId: yup
+    .number()
+    .required('وارد کردن شعبه الزامی است'),
+  barcode: yup
+    .string()
+    .required('وارد کردن بارکد الزامی است'),
+  realCost: yup
+    .string()
+    .required('وارد کردن قیمت الزامی است')
+});
+
 export const validationSchemaUpdateDiscountProduct = yup.object({
+  barcode: yup
+    .string()
+    .required('وارد کردن بارکد الزامی است'),
+  discart: yup
+    .string()
+    .required('وارد کردن تخفیف الزامی است')
+});
+
+export const validationSchemaUpdateDiscountProductForShop = yup.object({
+  shopId: yup
+    .number()
+    .required('وارد کردن شعبه الزامی است'),
   barcode: yup
     .string()
     .required('وارد کردن بارکد الزامی است'),
@@ -130,22 +154,22 @@ export const ProductTableHeader: IHeaderCell[] = [
     textAlign: 'center'
   },
   {
-    id: 'name',
+    id: 'productName',
     label: 'عنوان',
     textAlign: 'center'
   },
-  // {
-  //   id: 'shop',
-  //   label: 'نام فروشگاه',
-  //   textAlign: 'center'
-  // },
   {
-    id: 'brand',
+    id: 'brandName',
     label: 'برند',
     textAlign: 'center'
   },
   {
-    id: 'type',
+    id: 'shopName',
+    label: 'نام فروشگاه',
+    textAlign: 'center'
+  },
+  {
+    id: 'typeName',
     label: 'نوع محصول',
     textAlign: 'center'
   },
@@ -156,17 +180,17 @@ export const ProductTableHeader: IHeaderCell[] = [
   },
   {
     id: 'realCost',
-    label: 'قیمت پایه',
+    label: 'قیمت پایه (ریال)',
     textAlign: 'center'
   },
   {
     id: 'discart',
-    label: 'تخفیف',
+    label: 'تخفیف (درصد)',
     textAlign: 'center'
   },
   {
     id: 'costWithDiscart',
-    label: 'قیمت نهایی',
+    label: 'قیمت نهایی (ریال)',
     textAlign: 'center'
   },
   {
@@ -195,7 +219,7 @@ export const initProduct = {
   fk_PBrand: 0,
   fk_PType: 0,
   fk_Temp: 0,
-  name: '',
+  productName: '',
   description: '',
   barcode: '',
   realCost: 0,
@@ -220,7 +244,7 @@ export const initProductPayload = {
   shopId: null,
   typeId: null,
   tempId: null,
-  name: null,
+  productName: null,
   barcode: null,
   state: true
 };

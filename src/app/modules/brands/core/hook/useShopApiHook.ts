@@ -79,7 +79,9 @@ const useShopApiHook = () => {
   
   const updateShop = (item: IShop) => {
     setMode('Update');
-    setSelectedItem({...item});
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const {createAt, createdAt, ...otherItem} = {...item}
+    setSelectedItem({...otherItem});
     setTimeout(() => {
       setOpenDialog(true);
     }, 500);

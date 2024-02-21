@@ -74,7 +74,6 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
     <Dialog
       sx={{'& .MuiDialog-paper': {width: '30%', minWidth: '400px'}}}
       maxWidth="sm"
-      onClose={() => setOpenDialog(false)}
       open={open}
     >
       <DialogTitle>
@@ -88,8 +87,8 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
         <DialogContent dividers>
           <Grid container alignItems={'center'} spacing={'20px'}>
             <Grid item xs={12} display={'flex'} gap={'20px'}>
-              <Grid item xs={12} md={6}>
-                {mode === 'Insert' && (
+              {mode === 'Insert' && (
+                <Grid item xs={12} md={6}>
                   <TextField
                     id="itemCode"
                     color="secondary"
@@ -100,9 +99,9 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
                     onBlur={formik.handleBlur}
                     error={formik.touched.itemCode && Boolean(formik.errors.itemCode)}
                     helperText={formik.touched.itemCode && formik.errors.itemCode}/>
-                )}
-              </Grid>
-              <Grid item xs={12} md={6}>
+                </Grid>
+              )}
+              <Grid item xs={12} md={mode === 'Insert' ? 6 : 12}>
                 <TextField
                   id="name"
                   color="secondary"
@@ -119,10 +118,10 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
             <Grid item xs={12} display={'flex'} gap={'20px'}>
               <Grid item xs={12} md={6}>
                 <FormControl fullWidth>
-                  <InputLabel id="Fk-Brand-label">مشخصه شعبه</InputLabel>
+                  <InputLabel id="Fk-Brand-label"> شعبه</InputLabel>
                   <Select
                     id="fk_Shop"
-                    label="مشخصه شعبه"
+                    label=" شعبه"
                     name="fk_Shop"
                     value={formik.values?.fk_Shop}
                     onChange={formik.handleChange}
@@ -130,7 +129,7 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
                     error={formik.touched?.fk_Shop && Boolean(formik.errors?.fk_Shop)}
                   >
                     {shops.map((item, index) => (
-                      <MenuItem value={item.shopId} key={index}>{item.name}</MenuItem>
+                      <MenuItem value={item.pkId} key={index}>{item.name}</MenuItem>
                     ))}
                   </Select>
                 </FormControl>
@@ -149,6 +148,36 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
                   helperText={formik.touched.ip && formik.errors.ip}/>
               </Grid>
             </Grid>
+            
+            <Grid item xs={12} display={'flex'} gap={'20px'}>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  id="storeCode"
+                  color="secondary"
+                  variant="outlined"
+                  label="کد فروشگاه"
+                  name="storeCode"
+                  value={formik.values.storeCode}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.storeCode && Boolean(formik.errors.storeCode)}
+                  helperText={formik.touched.storeCode && formik.errors.storeCode}/>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <TextField
+                  id="stationCode"
+                  color="secondary"
+                  variant="outlined"
+                  label="کد ایستگاه"
+                  name="stationCode"
+                  value={formik.values.stationCode}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={formik.touched.stationCode && Boolean(formik.errors.stationCode)}
+                  helperText={formik.touched.stationCode && formik.errors.stationCode}/>
+              </Grid>
+            </Grid>
+            
             <Grid item xs={12} display={'flex'} gap={'20px'}>
               <Grid item xs={12} md={6}>
                 <TextField
@@ -166,7 +195,7 @@ const DialogAP: FC<Props> = ({open, setOpenDialog, mode, selectedItem, shops, on
               <Grid item xs={12} md={6}>
                 <FormLabel>وضعیت</FormLabel>
                 <Switch
-                  defaultChecked
+                  defaultChecked={formik.values.state}
                   name="state"
                   value={formik.values.state}
                   onChange={formik.handleChange}/>

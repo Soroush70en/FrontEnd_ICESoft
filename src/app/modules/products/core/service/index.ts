@@ -3,7 +3,7 @@ import {IProductOption, IProductOptionPayload} from '@/app/modules/products/core
 import {
   ICostProduct, IDiscountProduct, IInsertCostProductForShop,
   IProduct,
-  IProductPayload,
+  IProductPayload, IUpdateCostProductForShop, IUpdateDiscountProductForShop,
   IUpdateFeatureProduct,
   IUpdateProductProfile
 } from '@/app/modules/products/core/model/product.ts';
@@ -11,13 +11,16 @@ import {
 export const apis = {
   products: {
     get: (data: IProductPayload) => {
+      return apiService.post('Product/GetProducts', data);
+    },
+    getByShopId: (data: IProductPayload) => {
       return apiService.post('Product/GetProductByShopIds', data);
     },
     create: (payload: IProduct) => {
       return apiService.post('Product/InsertProducts', [payload]);
     },
     insertCostForShop: (payload: IInsertCostProductForShop) => {
-      return apiService.post('Product/InsertProductShops', payload);
+      return apiService.post('Product/InsertProductShops', [payload]);
     },
     edit: (payload: IUpdateProductProfile) => {
       return apiService.put('Product/UpdateProductProfile', payload);
@@ -28,8 +31,14 @@ export const apis = {
     editCostProductBarcode: (payload: ICostProduct) => {
       return apiService.put('Product/UpdateProductCostWithBarcode', payload);
     },
+    editCostProductForShop: (payload: IUpdateCostProductForShop) => {
+      return apiService.put('Product/UpdateProductCost', payload);
+    },
     editDiscountProductBarcode: (payload: IDiscountProduct) => {
       return apiService.put('Product/UpdateProductDiscartWithBarcode', payload);
+    },
+    editDiscountProductForShop: (payload: IUpdateDiscountProductForShop) => {
+      return apiService.put('Product/UpdateProductDiscart', payload);
     },
     delete: (id: number) => {
       return apiService.delete(`Product/DeleteProducts?PkId=${id}`);
@@ -62,7 +71,7 @@ export const apis = {
       return apiService.put('Product/UpdateProductTypes', payload);
     },
     delete: (id: number) => {
-      return apiService.delete(`Product/DeleteProductType?PkId=${id}`);
+      return apiService.delete(`Product/DeleteProductTypes?PkId=${id}`);
     }
   }
 };

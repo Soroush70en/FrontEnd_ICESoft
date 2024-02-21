@@ -31,7 +31,7 @@ const useProductOptionApiHook = (pageName: PageName) => {
   
   // ------------------------- apisMethods --------------------------------
   const {mutate: getProductOption} = useMutation(pageName === 'productBrand' ? apis.productBrand.get : apis.productType.get);
-  const {mutate: deleteOption} = useMutation(pageName === 'productType' ? apis.productBrand.delete : apis.productBrand.delete);
+  const {mutate: deleteOption} = useMutation(pageName === 'productType' ? apis.productType.delete : apis.productBrand.delete);
   
   // ------------------------- methods --------------------------------
   const getProductsOption = () => {
@@ -73,6 +73,7 @@ const useProductOptionApiHook = (pageName: PageName) => {
   };
   
   const showDialogDelete = (item: IProductOption) => {
+    console.log(item, 'item')
     setDeleteDialog(true);
     setSelectedItem(item);
   };

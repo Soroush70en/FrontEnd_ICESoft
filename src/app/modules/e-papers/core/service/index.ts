@@ -8,7 +8,7 @@ export const apis = {
     },
     
     create: (payload: IEPaper) => {
-      return apiService.post('DeviceInsertEPapers/', [payload]);
+      return apiService.post('Device/InsertEPapers/', [payload]);
     },
     edit: (payload: IEPaper) => {
       return apiService.put('Device/UpdateEPaper', payload);

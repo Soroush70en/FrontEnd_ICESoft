@@ -59,7 +59,7 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
       <Dialog
         sx={{'& .MuiDialog-paper': {width: '30%', minWidth: '400px'}}}
         maxWidth="md"
-        onClose={() => setOpenDialog(false)}
+        keepMounted
         open={open}
       >
         <DialogTitle>

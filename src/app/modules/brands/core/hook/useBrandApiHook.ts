@@ -57,6 +57,7 @@ const useBrandApiHook = () => {
   
   const updateBrand = (item: IBrand) => {
     setMode('Update');
+    console.log(item.state, 'state')
     setSelectedItem({
       pkId: item.pkId,
       title: item.title,

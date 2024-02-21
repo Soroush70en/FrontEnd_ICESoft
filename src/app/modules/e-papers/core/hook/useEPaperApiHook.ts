@@ -16,6 +16,9 @@ import {IAP} from '@/app/modules/access-points/core/model';
 import {initProductPayload} from '@/app/modules/products/core/content/product.ts';
 import {initTemplatePayload} from '@/app/modules/templates/core/content';
 import {ITemplate} from '@/app/modules/templates/core/model';
+import {IShop} from '@/app/modules/brands/core/model/shop.ts';
+import {apis as shopApi} from '@/app/modules/brands/core/service';
+import {initShopPayload} from '@/app/modules/brands/core/content/shop.ts';
 
 const useEPaperApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -34,6 +37,7 @@ const useEPaperApiHook = () => {
   const [products, setProducts] = useState<IProduct[] | []>([]);
   const [aps, setAps] = useState<IAP[] | []>([]);
   const [templates, setTemplates] = useState<ITemplate[] | []>([]);
+  const [shops, setShops] = useState<IShop[] | []>([]);
   const [payload, setPayload] = useState<IEPaperPayload>({
     ...initEPaperPayload,
     page: paginationModel.page,
@@ -42,10 +46,10 @@ const useEPaperApiHook = () => {
   // ------------------------- apisMethods --------------------------------
   const {mutate: getEPapers} = useMutation(apis.ePapers.get);
   const {mutate: deleteEPaper} = useMutation(apis.ePapers.delete);
-  const {mutate: getProducts} = useMutation(productsApi.products.get);
+  const {mutate: getProducts} = useMutation(productsApi.products.getByShopId);
   const {mutate: getAps} = useMutation(apApis.ap.get);
   const {mutate: getTemplates} = useMutation(templatesApis.template.get);
-  
+  const {mutate: getShops} = useMutation(shopApi.shops.get);
   // ------------------------- methods --------------------------------
   const getEPapersApi = () => {
     setLoading(true);
@@ -58,6 +62,20 @@ const useEPaperApiHook = () => {
           perPage: response.data?.data?.paginate?.perPage,
           total: response.data?.data?.paginate?.total
         });
+        setLoading(false);
+      }
+    });
+  };
+  const getShopsApi = () => {
+    setLoading(true);
+    const payload = {
+      ...initShopPayload,
+      page: 1,
+      perPage: 1000
+    };
+    getShops({...payload}, {
+      onSuccess: (response) => {
+        setShops(response.data?.data?.data);
         setLoading(false);
       }
     });
@@ -76,7 +94,6 @@ const useEPaperApiHook = () => {
       }
     });
   };
-  
   const getProductsApi = () => {
     setLoading(true);
     const payload = {
@@ -102,25 +119,28 @@ const useEPaperApiHook = () => {
   };
   const addEPaper = () => {
     setMode('Insert');
-    setSelectedItem({...initEPaper, fk_Product: products[0].pkId, fk_AP: aps[0].pkId, fk_Template: templates[0].pkId});
+    setSelectedItem({
+      ...initEPaper,
+      fk_ProductShop: products[0].pkId,
+      fk_AP: aps[0].pkId,
+      fk_Template: templates[0].pkId
+    });
     setTimeout(() => {
       setOpenDialog(true);
     }, 500);
   };
-  
   const updateEPaper = (item: IEPaper) => {
     setMode('Update');
+    console.log(item, 'items')
     setSelectedItem({...item});
     setTimeout(() => {
       setOpenDialog(true);
     }, 500);
   };
-  
   const onSubmit = () => {
     setOpenDialog(false);
     getEPapersApi();
   };
-  
   const showDialogDelete = (item: IEPaper) => {
     setDeleteDialog(true);
     setSelectedItem(item);
@@ -141,6 +161,7 @@ const useEPaperApiHook = () => {
   
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
+    getShopsApi();
     getProductsApi();
     getApsApi();
     getEPapersApi();
@@ -153,6 +174,7 @@ const useEPaperApiHook = () => {
     mode,
     pageCount,
     ePapers,
+    shops,
     payload,
     setPayload,
     dataFilter,

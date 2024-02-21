@@ -48,7 +48,7 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
       createProduct({...values} as IProduct, {
         onSuccess: (res) => {
           if (res) {
-            toast.success(` برند${values.name} با موفقیت ثبت شد `);
+            toast.success(` برند${values.productName} با موفقیت ثبت شد `);
             onChange();
           }
         }
@@ -70,7 +70,6 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
       <Dialog
         sx={{'& .MuiDialog-paper': {width: '40%', minWidth: '400px'}}}
         maxWidth="md"
-        onClose={() => setOpenDialog(false)}
         open={open}
       >
         <DialogTitle>
@@ -96,16 +95,16 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                 <Grid item xs={12} display={'flex'} gap={'20px'}>
                   <Grid item xs={12} md={6}>
                     <TextField
-                      id="name"
+                      id="productName"
                       color="secondary"
                       variant="outlined"
                       label="نام محصول"
-                      name="name"
-                      value={formik.values.name}
+                      name="productName"
+                      value={formik.values.productName}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
-                      error={formik.touched.name && Boolean(formik.errors.name)}
-                      helperText={formik.touched.name && formik.errors.name}/>
+                      error={formik.touched.productName && Boolean(formik.errors.productName)}
+                      helperText={formik.touched.productName && formik.errors.productName}/>
                   </Grid>
                   <Grid item xs={12} md={6}>
                     <TextField
@@ -155,10 +154,10 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                 <Grid item xs={12} display={'flex'} gap={'20px'}>
                   <Grid item xs={12} md={6}>
                     <FormControl fullWidth>
-                      <InputLabel id="Fk-Brand-label">مشخصه محصول برند</InputLabel>
+                      <InputLabel id="Fk-Brand-label"> محصول برند</InputLabel>
                       <Select
                         id="fk_PBrand"
-                        label="مشخصه محصول برند"
+                        label=" محصول برند"
                         name="fk_PBrand"
                         value={formik.values.fk_PBrand}
                         onChange={formik.handleChange}
@@ -173,10 +172,10 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                   </Grid>
                   <Grid item xs={12} md={6}>
                     <FormControl fullWidth>
-                      <InputLabel id="Fk-Brand-label">مشخصه نوع محصول</InputLabel>
+                      <InputLabel id="Fk-Brand-label"> نوع محصول</InputLabel>
                       <Select
                         id="fk_PType"
-                        label="مشخصه نوع محصول"
+                        label=" نوع محصول"
                         name="fk_PType"
                         value={formik.values.fk_PType}
                         onChange={formik.handleChange}
@@ -206,7 +205,7 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                   <Grid item xs={12} md={6}>
                     <FormLabel>وضعیت</FormLabel>
                     <Switch
-                      defaultChecked
+                      defaultChecked={formik.values.state}
                       name="state"
                       value={formik.values.state}
                       onChange={formik.handleChange}/>

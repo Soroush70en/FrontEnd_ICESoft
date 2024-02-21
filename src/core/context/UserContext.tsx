@@ -10,7 +10,7 @@ export interface IRole {
   shopName: string
 }
 
-interface IUser {
+export interface IUser {
   username: string,
   fullname: string,
   roles: IRole[],

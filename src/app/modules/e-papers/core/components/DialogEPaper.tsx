@@ -25,19 +25,21 @@ import {IProduct} from '@/app/modules/products/core/model/product.ts';
 import {IAP} from '@/app/modules/access-points/core/model';
 import {ITemplate} from '@/app/modules/templates/core/model';
 import Grid from '@mui/material/Grid';
+import {IShop} from '@/app/modules/brands/core/model/shop.ts';
 
 type Props = {
   open: boolean,
   setOpenDialog: Dispatch<SetStateAction<boolean>>,
   mode: 'Insert' | 'Update',
   selectedItem: IEPaper,
+  shops: IShop[],
   products: IProduct[],
   aps: IAP[],
   templates: ITemplate[],
   onChange: () => void,
 }
 const DialogEPaper: FC<Props> = ({
-  open, setOpenDialog, mode, selectedItem, products, aps, templates, onChange
+  open, setOpenDialog, mode, selectedItem, shops, products, aps, templates, onChange
 }) =>
 {
   // ------------------- variables --------------------
@@ -47,7 +49,6 @@ const DialogEPaper: FC<Props> = ({
   const {mutate: editEPaper} = useMutation(apis.ePapers.edit);
     
   // const {mutate: getAps} = useMutation(apis.ePapers.edit);
-    
   // ------------------------- method --------------------------------
   const formik = useFormik({
     initialValues: {...selectedItem},
@@ -77,8 +78,7 @@ const DialogEPaper: FC<Props> = ({
       }
     }
   });
-  console.log(formik.errors, formik.values, 'errors');
-  // ------------------------- useEffects --------------------------------
+    // ------------------------- useEffects --------------------------------
   useEffect(() => {
     formik.setValues(selectedItem);
   }, [selectedItem]);
@@ -88,7 +88,6 @@ const DialogEPaper: FC<Props> = ({
     <Dialog
       sx={{'& .MuiDialog-paper': {width: '30%', minWidth: '400px'}}}
       maxWidth="sm"
-      onClose={() => setOpenDialog(false)}
       open={open}
     >
       <DialogTitle>
@@ -121,13 +120,13 @@ const DialogEPaper: FC<Props> = ({
                       id="tagId"
                       color="secondary"
                       variant="outlined"
-                      label="مشخصه دستگاه"
+                      label=" دستگاه"
                       name="tagId"
                       value={formik.values.tagId}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       error={!formik.values.tagId}
-                      helperText={formik.values.tagId ? '' : 'وارد کردن مشخصه دستگاه الزامی است'}/>
+                      helperText={formik.values.tagId ? '' : 'وارد کردن  دستگاه الزامی است'}/>
                   </Grid>
                 </Grid>
               </>
@@ -148,30 +147,49 @@ const DialogEPaper: FC<Props> = ({
               </Grid>
               <Grid item xs={12} md={6}>
                 <FormControl fullWidth>
-                  <InputLabel id="Fk-Brand-label">مشخصه محصول</InputLabel>
+                  <InputLabel id="Fk-Brand-label">فروشگاه ها</InputLabel>
                   <Select
-                    id="fk_Product"
-                    label="مشخصه محصول"
-                    name="fk_Product"
-                    value={formik.values?.fk_Product}
+                    id="fk_Shop"
+                    label="فروشگاه ها"
+                    name="fk_Shop"
+                    value={formik.values.fk_Shop}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={formik.touched?.fk_Product && Boolean(formik.errors?.fk_Product)}
+                    error={formik.touched.fk_Shop && Boolean(formik.errors.fk_Shop)}
                   >
-                    {products.map((item, index) => (
+                    {shops.map((item, index) => (
                       <MenuItem value={item.pkId} key={index}>{item.name}</MenuItem>
                     ))}
                   </Select>
                 </FormControl>
               </Grid>
+              
             </Grid>
             <Grid item xs={12} display={'flex'} gap={'20px'}>
               <Grid item xs={12} md={6}>
                 <FormControl fullWidth>
-                  <InputLabel id="Fk-Brand-label">مشخصه نقطه دسترسی</InputLabel>
+                  <InputLabel id="Fk-Brand-label">محصول</InputLabel>
+                  <Select
+                    id="fk_ProductShop"
+                    label=" محصول"
+                    name="fk_ProductShop"
+                    value={formik.values?.fk_ProductShop}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    error={formik.touched?.fk_ProductShop && Boolean(formik.errors?.fk_ProductShop)}
+                  >
+                    {products.filter((item) => item.shopId === formik.values.fk_Shop).map((item, index) => (
+                      <MenuItem value={item.pkId} key={index}>{item.productName}</MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <FormControl fullWidth>
+                  <InputLabel id="Fk-Brand-label"> نقطه دسترسی</InputLabel>
                   <Select
                     id="fk_AP"
-                    label="مشخصه نقطه دسترسی"
+                    label=" نقطه دسترسی"
                     name="fk_AP"
                     value={formik.values.fk_AP}
                     onChange={formik.handleChange}
@@ -184,12 +202,15 @@ const DialogEPaper: FC<Props> = ({
                   </Select>
                 </FormControl>
               </Grid>
+            </Grid>
+            <Grid item xs={12} display={'flex'} gap={'20px'}>
+                
               <Grid item xs={12} md={6}>
                 <FormControl fullWidth>
-                  <InputLabel id="Fk-Brand-label">مشخصه تمپلیت</InputLabel>
+                  <InputLabel id="Fk-Brand-label"> تمپلیت</InputLabel>
                   <Select
                     id="fk_Template"
-                    label="مشخصه تمپلیت"
+                    label=" تمپلیت"
                     name="fk_Template"
                     value={formik.values.fk_Template}
                     onChange={formik.handleChange}
@@ -202,8 +223,6 @@ const DialogEPaper: FC<Props> = ({
                   </Select>
                 </FormControl>
               </Grid>
-            </Grid>
-            <Grid item xs={12} display={'flex'} gap={'20px'}>
               <Grid item xs={12} md={6}>
                 <TextField
                   id="location"
@@ -217,14 +236,14 @@ const DialogEPaper: FC<Props> = ({
                   error={formik.touched.location && Boolean(formik.errors.location)}
                   helperText={formik.touched.location && formik.errors.location}/>
               </Grid>
-              <Grid item xs={12} md={6}>
-                <FormLabel>وضعیت</FormLabel>
-                <Switch
-                  defaultChecked
-                  name="state"
-                  value={formik.values.state}
-                  onChange={formik.handleChange}/>
-              </Grid>
+            </Grid>
+            <Grid item xs={12}>
+              <FormLabel>وضعیت</FormLabel>
+              <Switch
+                defaultChecked={formik.values.state}
+                name="state"
+                value={formik.values.state}
+                onChange={formik.handleChange}/>
             </Grid>
           </Grid>
         </DialogContent>

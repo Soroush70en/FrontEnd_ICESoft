@@ -44,6 +44,7 @@ const EPapers = () => {
     mode,
     pageCount,
     ePapers,
+    shops,
     payload,
     setPayload,
     dataFilter,
@@ -130,6 +131,7 @@ const EPapers = () => {
       </Box>
       <DialogEPaper open={openDialog} setOpenDialog={setOpenDialog} mode={mode}
         selectedItem={selectedItem}
+        shops={shops}
         products={products}
         aps={aps}
         templates={templates}

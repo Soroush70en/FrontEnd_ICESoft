@@ -74,7 +74,6 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
     <Dialog
       sx={{'& .MuiDialog-paper': {width: '30%', minWidth: '400px'}}}
       maxWidth="sm"
-      onClose={() => setOpenDialog(false)}
       open={open}
     >
       <DialogTitle>
@@ -125,10 +124,10 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
             <Grid item xs={12} display={'flex'} gap={'20px'}>
               <Grid item xs={12} lg={6}>
                 <FormControl fullWidth>
-                  <InputLabel id="Fk-Brand-label">مشخصه برند</InputLabel>
+                  <InputLabel id="Fk-Brand-label"> برند</InputLabel>
                   <Select
                     id="fk_Brand"
-                    label="مشخصه برند"
+                    label=" برند"
                     name="fk_Brand"
                     value={formik.values?.fk_Brand}
                     onChange={formik.handleChange}
@@ -172,7 +171,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
               <Grid item xs={12} lg={6} alignItems={'center'}>
                 <FormLabel>وضعیت شعبه</FormLabel>
                 <Switch
-                  defaultChecked
+                  defaultChecked={formik.values.state}
                   name="state"
                   value={formik.values.state}
                   onChange={formik.handleChange}/>

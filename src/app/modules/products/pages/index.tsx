@@ -32,8 +32,8 @@ import useProductApiHook from '@/app/modules/products/core/hook/useProductApiHoo
 import {getRowPerItem} from '@/core/helper';
 import Grid from '@mui/material/Grid';
 import {
-  ICostProduct,
-  IDiscountProduct,
+  ICostProduct, ICostProductForShop,
+  IDiscountProduct, IDiscountProductForShop,
   IFeatureProduct,
   IInsertCostProductForShop,
   IProduct,
@@ -49,6 +49,9 @@ import DialogUpdateDiscountProduct from '@/app/modules/products/core/components/
 import {baseUrl} from '@/core/services';
 import UploadFileDialog from '@/core/components/modal/UploadFileDialog.tsx';
 import Stack from '@mui/material/Stack';
+import DialogUpdateCostProductForShop from '@/app/modules/products/core/components/DialogUpdateCostProductForShop.tsx';
+import DialogUpdateDiscountProductForShop
+  from '@/app/modules/products/core/components/DialogUpdateDiscountProductForShop.tsx';
 
 const Product = () => {
   
@@ -57,14 +60,15 @@ const Product = () => {
     openDialog,
     openUpdateDialog,
     openFeatureDialog,
-    openUpdateCostProductDialog,
     openInsertCostProductShopDialog,
+    openUpdateCostProductDialog,
     openUpdateDiscountProductDialog,
-    // openUpdateCostProductShopDialog,
     openUploadInsertProduct,
     openUploadCostProduct,
     openUploadDiscountProduct,
     openUploadOptionProduct,
+    openUpdateCostProductForShop,
+    openUpdateDiscountProductForShop,
     deleteDialog,
     pageCount,
     payload,
@@ -79,31 +83,34 @@ const Product = () => {
     setOpenDialog,
     setOpenUpdateDialog,
     setOpenFeatureDialog,
+    setOpenInsertCostProductShopDialog,
+    setOpenUpdateCostProductDialog,
     setOpenUpdateDiscountProductDialog,
-    // setOpenUpdateCostProductShopDialog,
     setOpenUploadInsertProduct,
     setOpenUploadCostProduct,
     setOpenUploadDiscountProduct,
     setOpenUploadOptionProduct,
-    setOpenInsertCostProductShopDialog,
-    setOpenUpdateCostProductDialog,
+    setOpenUpdateCostProductForShop,
+    setOpenUpdateDiscountProductForShop,
     selectedItem,
     setFile,
     setDeleteDialog,
-    getProductsApi,
-    addProduct,
+    deleteItem,
+    showDialogDelete,
     showDialogCostProduct,
     showDialogDiscountProduct,
-    showDialogCostProductShop,
-    showUpdateDialog,
-    showDialogFeature,
+    showDialogProductShop,
     showUploadInsertProduct,
     showUploadCostProduct,
     showUploadDiscountProduct,
     showUploadOptionProduct,
-    deleteItem,
-    showDialogDelete,
-    onSubmit
+    showDialogCostProductShop,
+    showDialogDiscountProductShop,
+    onSubmit,
+    showUpdateDialog,
+    showDialogFeature,
+    addProduct,
+    getProductsApi
   } = useProductApiHook();
   
   // ------------------- methods --------------------
@@ -130,13 +137,18 @@ const Product = () => {
             </Button>
             
             <Button variant="contained" size={'small'} color={'secondary'}
-              onClick={showDialogCostProductShop}>
+              onClick={showDialogProductShop}>
               تخصیص محصول به فروشگاه
             </Button>
             
             <Button variant="contained" size={'small'} color={'secondary'}
               onClick={showDialogCostProductShop}>
-              ویرایش محصول فروشگاه
+              ویرایش قیمت محصول فروشگاه
+            </Button>
+            
+            <Button variant="contained" size={'small'} color={'secondary'}
+              onClick={showDialogDiscountProductShop}>
+              ویرایش تخفیف محصول فروشگاه
             </Button>
             
             <Button variant="contained" size={'small'} color={'secondary'}
@@ -183,9 +195,10 @@ const Product = () => {
                     <TableCell
                       align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
-                    <TableCell align="center">{item.name}</TableCell>
-                    <TableCell align="center">{item.brand}</TableCell>
-                    <TableCell align="center">{item.type}</TableCell>
+                    <TableCell align="center">{item.productName}</TableCell>
+                    <TableCell align="center">{item.brandName}</TableCell>
+                    <TableCell align="center">{item.shopName}</TableCell>
+                    <TableCell align="center">{item.typeName}</TableCell>
                     <TableCell align="center">{item.barcode}</TableCell>
                     <TableCell align="center">{item.realCost?.toLocaleString()}</TableCell>
                     <TableCell align="center">{item.discart}</TableCell>
@@ -208,20 +221,6 @@ const Product = () => {
                             </IconButton>
                           </Tooltip>
                         </Grid>
-                        {/* <Grid item sm={6} lg={4}>*/}
-                        {/*  <Tooltip arrow title="تعیین قیمت">*/}
-                        {/*    <IconButton color="success" onClick={() => showDialogDelete(item)}>*/}
-                        {/*      <AttachMoneyIcon/>*/}
-                        {/*    </IconButton>*/}
-                        {/*  </Tooltip>*/}
-                        {/* </Grid>*/}
-                        {/* <Grid item sm={6} lg={4}>*/}
-                        {/*  <Tooltip arrow title="تعیین تخفیف">*/}
-                        {/*    <IconButton color="info" onClick={() => showDialogDelete(item)}>*/}
-                        {/*      <DiscountIcon/>*/}
-                        {/*    </IconButton>*/}
-                        {/*  </Tooltip>*/}
-                        {/* </Grid>*/}
                         <Grid item sm={6} lg={4}>
                           <Tooltip arrow title="اضافه کردن ویژگی">
                             <IconButton color="secondary" onClick={() => showDialogFeature(item)}>
@@ -279,6 +278,16 @@ const Product = () => {
         selectedItem={selectedItem as IInsertCostProductForShop} shops={shops}
         onChange={onSubmit}/>
       
+      <DialogUpdateCostProductForShop open={openUpdateCostProductForShop}
+        setOpenDialog={setOpenUpdateCostProductForShop}
+        selectedItem={selectedItem as ICostProductForShop} shops={shops}
+        onChange={onSubmit}/>
+      
+      <DialogUpdateDiscountProductForShop open={openUpdateDiscountProductForShop}
+        setOpenDialog={setOpenUpdateDiscountProductForShop}
+        selectedItem={selectedItem as IDiscountProductForShop} shops={shops}
+        onChange={onSubmit}/>
+      
       <UploadFileDialog open={openUploadInsertProduct} setOpenDialog={setOpenUploadInsertProduct} setFile={setFile}
         link={`${baseUrl}/Product/GetProductInsertTemplateExcel`}
         onChange={onSubmit}/>
@@ -301,7 +310,7 @@ const Product = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف محصول ${(selectedItem as IProduct).name} `}</DialogTitle>
+        <DialogTitle>{` حذف محصول ${(selectedItem as IProduct).productName} `}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
             آیا از حذف این محصول اطمینان دارید؟

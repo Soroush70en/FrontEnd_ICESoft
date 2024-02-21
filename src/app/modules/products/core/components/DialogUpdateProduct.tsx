@@ -36,7 +36,7 @@ const DialogUpdateProduct: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
       editProduct({...values} as IUpdateProductProfile, {
         onSuccess: (res) => {
           if (res) {
-            toast.success(` محصلول${values.name}با موفقیت بروزرسانی شد `);
+            toast.success(` محصلول${values.productName}با موفقیت بروزرسانی شد `);
             onChange();
           }
         }
@@ -55,13 +55,12 @@ const DialogUpdateProduct: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
       <Dialog
         sx={{'& .MuiDialog-paper': {width: '30%', minWidth: '400px'}}}
         maxWidth="md"
-        onClose={() => setOpenDialog(false)}
         open={open}
       >
         <DialogTitle>
           <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
             <Typography variant={'button'}>
-              {`ویرایش محصول${selectedItem.name}`}
+              {`ویرایش محصول${selectedItem.productName}`}
             </Typography>
           </Box>
         </DialogTitle>
@@ -71,16 +70,16 @@ const DialogUpdateProduct: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
               <Grid item xs={12} display={'flex'} gap={'20px'}>
                 <Grid item xs={12} md={6}>
                   <TextField
-                    id="name"
+                    id="productName"
                     color="secondary"
                     variant="outlined"
                     label="نام محصول"
-                    name="name"
-                    value={formik.values.name}
+                    name="productName"
+                    value={formik.values.productName}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={formik.touched.name && Boolean(formik.errors.name)}
-                    helperText={formik.touched.name && formik.errors.name}/>
+                    error={formik.touched.productName && Boolean(formik.errors.productName)}
+                    helperText={formik.touched.productName && formik.errors.productName}/>
                 </Grid>
                 <Grid item xs={12} md={6}>
                   <TextField
@@ -114,7 +113,7 @@ const DialogUpdateProduct: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
               <Grid item xs={12}>
                 <FormLabel>وضعیت</FormLabel>
                 <Switch
-                  defaultChecked
+                  defaultChecked={formik.values.state}
                   name="state"
                   value={formik.values.state}
                   onChange={formik.handleChange}/>

@@ -36,7 +36,6 @@ const UploadFileDialog: FC<Props> = ({open, setOpenDialog, setFile, link, onChan
       <Dialog
         sx={{'& .MuiDialog-paper': {width: '30%', minWidth: '400px'}}}
         maxWidth="md"
-        onClose={() => setOpenDialog(false)}
         open={open}
       >
         <DialogTitle>

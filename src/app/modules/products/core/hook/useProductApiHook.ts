@@ -6,7 +6,7 @@ import {apis} from '@/app/modules/products/core/service';
 import {apis as shopApi} from '@/app/modules/brands/core/service'
 import {toast} from 'react-toastify';
 import {
-  ICostProduct, IDiscountProduct,
+  ICostProduct, ICostProductForShop, IDiscountProduct, IDiscountProductForShop,
   IFeatureProduct, IInsertCostProductForShop,
   IProduct,
   IProductPayload,
@@ -25,12 +25,13 @@ const useProductApiHook = () => {
   const [openUpdateDialog, setOpenUpdateDialog] = useState<boolean>(false);
   const [openFeatureDialog, setOpenFeatureDialog] = useState<boolean>(false);
   const [openInsertCostProductShopDialog, setOpenInsertCostProductShopDialog] = useState<boolean>(false);
-  const [openUpdateCostProductShopDialog, setOpenUpdateCostProductShopDialog] = useState<boolean>(false);
   const [openUpdateCostProductDialog, setOpenUpdateCostProductDialog] = useState<boolean>(false);
   const [openUpdateDiscountProductDialog, setOpenUpdateDiscountProductDialog] = useState<boolean>(false);
   const [openUploadInsertProduct, setOpenUploadInsertProduct] = useState<boolean>(false);
   const [openUploadCostProduct, setOpenUploadCostProduct] = useState<boolean>(false);
+  const [openUpdateCostProductForShop, setOpenUpdateCostProductForShop] = useState<boolean>(false);
   const [openUploadDiscountProduct, setOpenUploadDiscountProduct] = useState<boolean>(false);
+  const [openUpdateDiscountProductForShop, setOpenUpdateDiscountProductForShop] = useState<boolean>(false);
   const [openUploadOptionProduct, setOpenUploadOptionProduct] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<
@@ -39,6 +40,8 @@ const useProductApiHook = () => {
     IFeatureProduct |
     ICostProduct |
     IDiscountProduct |
+    ICostProductForShop |
+    IDiscountProductForShop |
     IInsertCostProductForShop
   >(initProduct);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
@@ -58,7 +61,7 @@ const useProductApiHook = () => {
     perPage: paginationModel.perPage
   });
   // ------------------------- apisMethods --------------------------------
-  const {mutate: getProducts} = useMutation(apis.products.get);
+  const {mutate: getProducts} = useMutation(apis.products.getByShopId);
   const {mutate: deleteProduct} = useMutation(apis.products.delete);
   const {mutate: getProductsType} = useMutation(apis.productType.get);
   const {mutate: getProductsBrand} = useMutation(apis.productBrand.get);
@@ -100,15 +103,40 @@ const useProductApiHook = () => {
       }
     });
   };
+  const getShopsApi = () => {
+    setLoading(true);
+    const payload = {
+      ...initShopPayload,
+      page: 1,
+      perPage: 1000
+    };
+    getShops({...payload}, {
+      onSuccess: (response) => {
+        setShops(response.data?.data?.data);
+        setLoading(false);
+      }
+    });
+  };
+  const deleteItem = () => {
+    if ((selectedItem as IProduct)?.pkId) {
+      deleteProduct((selectedItem as IProduct)?.pkId ?? 0, {
+        onSuccess: () => {
+          toast.success(`  محصول${(selectedItem as IProduct).productName}با موفقیت حذف شد  `);
+          setDeleteDialog(false);
+          getProductsApi();
+        }
+      });
+    }
+  };
   const addProduct = () => {
     setSelectedItem({...initProduct, fk_PBrand: productsBrand[0]?.pkId, fk_PType: productsType[0]?.pkId});
     setTimeout(() => {
       setOpenDialog(true);
     }, 500);
   };
-  
   const showUploadInsertProduct = () => {
     setFile(null)
+    console.log(file)
     setTimeout(() => {
       setOpenUploadInsertProduct(true);
     }, 500);
@@ -131,35 +159,10 @@ const useProductApiHook = () => {
       setOpenUploadOptionProduct(true);
     }, 500);
   };
-  const getShopsApi = () => {
-    setLoading(true);
-    const payload = {
-      ...initShopPayload,
-      page: 1,
-      perPage: 1000
-    };
-    getShops({...payload}, {
-      onSuccess: (response) => {
-        setShops(response.data?.data?.data);
-        setSelectedItem(
-          {
-            barcode: '',
-            shopId: response.data?.data?.data[0]?.pkId,
-            realCost: 0,
-            discart: 0
-          }
-        )
-        setTimeout(() => {
-          setOpenInsertCostProductShopDialog(true);
-        }, 1000);
-        setLoading(false);
-      }
-    });
-  };
   const showUpdateDialog = (item: IProduct) => {
     setSelectedItem({
       pkId: item.pkId ?? 0,
-      name: item.name,
+      productName: item.productName,
       barcode: item.barcode,
       description: item.description,
       state: item.state
@@ -168,7 +171,6 @@ const useProductApiHook = () => {
       setOpenUpdateDialog(true);
     }, 500);
   };
-  
   const showDialogFeature = (item: IProduct) => {
     setSelectedItem({
       barcode: item.barcode,
@@ -187,7 +189,6 @@ const useProductApiHook = () => {
       setOpenFeatureDialog(true);
     }, 500);
   };
-  
   const showDialogCostProduct = () => {
     setSelectedItem(
       {
@@ -210,41 +211,66 @@ const useProductApiHook = () => {
       setOpenUpdateDiscountProductDialog(true);
     }, 500);
   }
-  const showDialogCostProductShop = () => {
-    getShopsApi();
+  const showDialogProductShop = () => {
+    setSelectedItem(
+      {
+        barcode: '',
+        shopId: shops[0]?.pkId,
+        realCost: 0,
+        discart: 0
+      }
+    )
+    setTimeout(() => {
+      setOpenInsertCostProductShopDialog(true);
+    }, 1000);
   }
+  const showDialogCostProductShop = () => {
+    setSelectedItem(
+      {
+        barcode: '',
+        shopId: shops[0]?.pkId,
+        realCost: 0
+      }
+    )
+    setTimeout(() => {
+      setOpenUpdateCostProductForShop(true);
+    }, 1000);
+  }
+  const showDialogDiscountProductShop = () => {
+    setSelectedItem(
+      {
+        barcode: '',
+        shopId: shops[0]?.pkId,
+        discart: 0
+      }
+    )
+    setTimeout(() => {
+      setOpenUpdateDiscountProductForShop(true);
+    }, 1000);
+  }
+  const showDialogDelete = (item: IProduct) => {
+    setDeleteDialog(true);
+    setSelectedItem(item);
+  };
   const onSubmit = () => {
     setOpenDialog(false);
     setOpenUpdateDialog(false);
     setOpenFeatureDialog(false)
     setOpenInsertCostProductShopDialog(false)
     setOpenUpdateCostProductDialog(false)
-    setOpenUpdateCostProductShopDialog(false)
+    setOpenUpdateCostProductForShop(false)
+    setOpenUpdateDiscountProductForShop(false)
     setOpenUpdateDiscountProductDialog(false)
     getProductsApi();
   };
   
-  const showDialogDelete = (item: IProduct) => {
-    setDeleteDialog(true);
-    setSelectedItem(item);
-  };
-  const deleteItem = () => {
-    if ((selectedItem as IProduct)?.pkId) {
-      deleteProduct((selectedItem as IProduct)?.pkId ?? 0, {
-        onSuccess: () => {
-          toast.success(`  محصول${(selectedItem as IProduct).name}با موفقیت حذف شد  `);
-          setDeleteDialog(false);
-          getProductsApi();
-        }
-      });
-    }
-  };
   const dataFilter = DataFilterFile.find(item => item.page === 'product');
   
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
     getProductsApi();
     getProductsOptionApi();
+    getShopsApi();
   }, [paginationModel.page]);
   
   return {
@@ -252,13 +278,14 @@ const useProductApiHook = () => {
     openUpdateDialog,
     openFeatureDialog,
     openInsertCostProductShopDialog,
-    openUpdateCostProductShopDialog,
     openUpdateCostProductDialog,
     openUpdateDiscountProductDialog,
     openUploadInsertProduct,
     openUploadCostProduct,
     openUploadDiscountProduct,
     openUploadOptionProduct,
+    openUpdateCostProductForShop,
+    openUpdateDiscountProductForShop,
     deleteDialog,
     pageCount,
     payload,
@@ -274,13 +301,14 @@ const useProductApiHook = () => {
     setOpenUpdateDialog,
     setOpenFeatureDialog,
     setOpenInsertCostProductShopDialog,
-    setOpenUpdateCostProductShopDialog,
     setOpenUpdateCostProductDialog,
     setOpenUpdateDiscountProductDialog,
     setOpenUploadInsertProduct,
     setOpenUploadCostProduct,
     setOpenUploadDiscountProduct,
     setOpenUploadOptionProduct,
+    setOpenUpdateCostProductForShop,
+    setOpenUpdateDiscountProductForShop,
     selectedItem,
     setFile,
     setDeleteDialog,
@@ -288,11 +316,13 @@ const useProductApiHook = () => {
     showDialogDelete,
     showDialogCostProduct,
     showDialogDiscountProduct,
-    showDialogCostProductShop,
+    showDialogProductShop,
     showUploadInsertProduct,
     showUploadCostProduct,
     showUploadDiscountProduct,
     showUploadOptionProduct,
+    showDialogCostProductShop,
+    showDialogDiscountProductShop,
     onSubmit,
     showUpdateDialog,
     showDialogFeature,

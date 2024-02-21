@@ -98,6 +98,8 @@ const AccessPoints = () => {
                     <TableCell align="center">{item.name}</TableCell>
                     <TableCell align="center">{item.ip}</TableCell>
                     <TableCell align="center">{item.port}</TableCell>
+                    <TableCell align="center">{item.storeCode ?? '--'}</TableCell>
+                    <TableCell align="center">{item.stationCode ?? '--'}</TableCell>
                     <TableCell align="center">
                       <Tooltip title={item.description}>
                         <Typography>
