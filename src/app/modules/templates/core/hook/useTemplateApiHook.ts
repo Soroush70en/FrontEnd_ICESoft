@@ -10,6 +10,7 @@ import {ITemplate, ITemplatePayload} from '@/app/modules/templates/core/model';
 const useTemplateApiHook = () => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
+  const [openFilterBox, setOpenFilterBox] = useState<boolean>(false);
   const [paginationModel, setPaginationModel] = useState<IPagination>({
     page: 1,
     perPage: 10,
@@ -51,10 +52,12 @@ const useTemplateApiHook = () => {
   }, [paginationModel.page]);
   
   return {
+    openFilterBox,
     pageCount,
     templates,
     payload,
     setPayload,
+    setOpenFilterBox,
     dataFilter,
     paginationModel,
     setPaginationModel,

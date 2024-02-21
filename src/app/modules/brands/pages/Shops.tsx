@@ -28,10 +28,12 @@ import {HeaderPage, VisuallyHiddenInput} from '@/core/styled';
 import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {ChangeEvent} from 'react';
 import {getRowPerItem} from '@/core/helper';
+import FilterIcon from '@/core/components/filter/FilterIcon.tsx';
 
 const Shops = () => {
   // ------------------------- useHook --------------------------------
   const {
+    openFilterBox,
     shops,
     pageCount,
     paginationModel,
@@ -41,6 +43,7 @@ const Shops = () => {
     mode,
     payload,
     setPayload,
+    setOpenFilterBox,
     selectedItem,
     dataFilter,
     setDeleteDialog,
@@ -84,7 +87,9 @@ const Shops = () => {
           </Box>
         </HeaderPage>
         <Card>
-          <Box padding={2}>
+          <FilterIcon openFilterBox={openFilterBox} setOpenFilterBox={setOpenFilterBox}/>
+          <Box maxHeight={openFilterBox ? '500px' : '0px'} overflow={'hidden'}
+            sx={{transition: 'all 0.5s ease-in-out'}}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getShops}/>
           </Box>
           <CardContent>

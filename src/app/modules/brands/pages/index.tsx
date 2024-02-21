@@ -4,7 +4,6 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import Stack from '@mui/material/Stack';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
@@ -38,11 +37,13 @@ import {getRowPerItem} from '@/core/helper';
 import {ChangeEvent} from 'react';
 import UploadFileDialog from '@/core/components/modal/UploadFileDialog.tsx';
 import {baseUrl} from '@/core/services';
+import FilterIcon from '@/core/components/filter/FilterIcon.tsx';
 
 
 const Brands = () => {
   // ------------------------- useHook --------------------------------
   const {
+    setOpenFilterBox,
     openDialog,
     deleteDialog,
     uploadDialog,
@@ -51,6 +52,7 @@ const Brands = () => {
     brands,
     payload,
     setPayload,
+    openFilterBox,
     dataFilter,
     paginationModel,
     setPaginationModel,
@@ -97,9 +99,11 @@ const Brands = () => {
           </Box>
         </HeaderPage>
         <Card>
-          <Stack padding={2} gap={2}>
+          <FilterIcon openFilterBox={openFilterBox} setOpenFilterBox={setOpenFilterBox}/>
+          <Box maxHeight={openFilterBox ? '500px' : '0px'} overflow={'hidden'}
+            sx={{transition: 'all 0.5s ease-in-out'}}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getBrands}/>
-          </Stack>
+          </Box>
           <CardContent>
             <TableList headerCells={BrandTableHeader}>
               {brands ? (

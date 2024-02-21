@@ -12,6 +12,7 @@ type PageName = 'productType' | 'productBrand'
 const useProductOptionApiHook = (pageName: PageName) => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
+  const [openFilterBox, setOpenFilterBox] = useState<boolean>(false);
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
@@ -96,6 +97,7 @@ const useProductOptionApiHook = (pageName: PageName) => {
   }, [paginationModel.page]);
   
   return {
+    openFilterBox,
     openDialog,
     deleteDialog,
     mode,
@@ -105,6 +107,7 @@ const useProductOptionApiHook = (pageName: PageName) => {
     setPayload,
     dataFilter,
     paginationModel,
+    setOpenFilterBox,
     setPaginationModel,
     setOpenDialog,
     selectedItem,

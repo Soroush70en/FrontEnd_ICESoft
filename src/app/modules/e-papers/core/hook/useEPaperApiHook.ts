@@ -23,6 +23,7 @@ import {initShopPayload} from '@/app/modules/brands/core/content/shop.ts';
 const useEPaperApiHook = () => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
+  const [openFilterBox, setOpenFilterBox] = useState<boolean>(false);
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
@@ -169,6 +170,7 @@ const useEPaperApiHook = () => {
   }, [paginationModel.page]);
   
   return {
+    openFilterBox,
     openDialog,
     deleteDialog,
     mode,
@@ -177,6 +179,7 @@ const useEPaperApiHook = () => {
     shops,
     payload,
     setPayload,
+    setOpenFilterBox,
     dataFilter,
     paginationModel,
     setPaginationModel,

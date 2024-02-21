@@ -32,8 +32,10 @@ import useProductApiHook from '@/app/modules/products/core/hook/useProductApiHoo
 import {getRowPerItem} from '@/core/helper';
 import Grid from '@mui/material/Grid';
 import {
-  ICostProduct, ICostProductForShop,
-  IDiscountProduct, IDiscountProductForShop,
+  ICostProduct,
+  ICostProductForShop,
+  IDiscountProduct,
+  IDiscountProductForShop,
   IFeatureProduct,
   IInsertCostProductForShop,
   IProduct,
@@ -52,11 +54,13 @@ import Stack from '@mui/material/Stack';
 import DialogUpdateCostProductForShop from '@/app/modules/products/core/components/DialogUpdateCostProductForShop.tsx';
 import DialogUpdateDiscountProductForShop
   from '@/app/modules/products/core/components/DialogUpdateDiscountProductForShop.tsx';
+import FilterIcon from '@/core/components/filter/FilterIcon.tsx';
 
 const Product = () => {
   
   // ------------------------- useHook --------------------------------
   const {
+    openFilterBox,
     openDialog,
     openUpdateDialog,
     openFeatureDialog,
@@ -94,6 +98,7 @@ const Product = () => {
     setOpenUpdateDiscountProductForShop,
     selectedItem,
     setFile,
+    setOpenFilterBox,
     setDeleteDialog,
     deleteItem,
     showDialogDelete,
@@ -130,8 +135,8 @@ const Product = () => {
       <Box padding={'1.5rem 0'}>
         <Stack gap={3} mb={3}>
           <Typography variant={'h3'} color={'secondary'}>محصولات</Typography>
-          <Box display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
-            <Button variant="contained" size={'small'} color={'secondary'}
+          <Box display={'flex'} justifyContent={'flex-start'} flexWrap={'wrap'} gap={'1rem'}>
+            <Button variant="contained" size={'small'} color={'primary'}
               onClick={addProduct}>
               افزودن محصول جدید
             </Button>
@@ -184,7 +189,9 @@ const Product = () => {
           </Box>
         </Stack>
         <Card>
-          <Box padding={2}>
+          <FilterIcon openFilterBox={openFilterBox} setOpenFilterBox={setOpenFilterBox}/>
+          <Box maxHeight={openFilterBox ? '500px' : '0px'} overflow={'hidden'}
+            sx={{transition: 'all 0.5s ease-in-out'}}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getProductsApi}/>
           </Box>
           <CardContent>

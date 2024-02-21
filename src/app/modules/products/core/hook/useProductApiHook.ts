@@ -21,6 +21,7 @@ import {initShopPayload} from '@/app/modules/brands/core/content/shop.ts';
 const useProductApiHook = () => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
+  const [openFilterBox, setOpenFilterBox] = useState<boolean>(false);
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [openUpdateDialog, setOpenUpdateDialog] = useState<boolean>(false);
   const [openFeatureDialog, setOpenFeatureDialog] = useState<boolean>(false);
@@ -274,6 +275,7 @@ const useProductApiHook = () => {
   }, [paginationModel.page]);
   
   return {
+    openFilterBox,
     openDialog,
     openUpdateDialog,
     openFeatureDialog,
@@ -311,6 +313,7 @@ const useProductApiHook = () => {
     setOpenUpdateDiscountProductForShop,
     selectedItem,
     setFile,
+    setOpenFilterBox,
     setDeleteDialog,
     deleteItem,
     showDialogDelete,

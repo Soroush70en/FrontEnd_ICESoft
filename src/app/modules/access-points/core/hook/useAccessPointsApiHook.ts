@@ -14,6 +14,7 @@ import {initShopPayload} from '@/app/modules/brands/core/content/shop.ts';
 const useAccessPointsApiHook = () => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
+  const [openFilterBox, setOpenFilterBox] = useState<boolean>(false);
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [mode, setMode] = useState<'Insert' | 'Update'>('Insert');
@@ -109,6 +110,7 @@ const useAccessPointsApiHook = () => {
   }, [paginationModel.page]);
   
   return {
+    openFilterBox,
     openDialog,
     deleteDialog,
     mode,
@@ -117,6 +119,7 @@ const useAccessPointsApiHook = () => {
     shops,
     payload,
     setPayload,
+    setOpenFilterBox,
     dataFilter,
     paginationModel,
     setPaginationModel,

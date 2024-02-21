@@ -11,7 +11,7 @@ type Props = {
 }
 const FilterTable: FC<Props> = ({data, onChangeField, onSend}) => {
   return (
-    <Grid container my={'10px'} spacing={2} sx={{alignItems: 'center'}}>
+    <Grid container my={'10px'} spacing={2} sx={{alignItems: 'center'}} padding={'0 1rem'}>
       {data?.list?.sort((a: IListFilter, b: IListFilter) => a.order - b.order).map((item: IListFilter, index: number) => (
         <Grid item xs={item.size} key={index}>
           <Filter type={item.type} fieldName={item.fieldName} pageName={data.page}

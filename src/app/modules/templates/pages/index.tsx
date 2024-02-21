@@ -3,7 +3,6 @@ import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import Stack from '@mui/material/Stack';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 
@@ -21,16 +20,19 @@ import useTemplateApiHook from '@/app/modules/templates/core/hook/useTemplateApi
 import {TemplateTableHeader} from '@/app/modules/templates/core/content';
 import Typography from '@mui/material/Typography';
 import {HeaderPage} from '@/core/styled';
+import FilterIcon from '@/core/components/filter/FilterIcon.tsx';
 
 
 const Templates = () => {
   
   // ------------------------- useHook --------------------------------
   const {
+    openFilterBox,
     templates,
     pageCount,
     payload,
     setPayload,
+    setOpenFilterBox,
     dataFilter,
     paginationModel,
     setPaginationModel,
@@ -56,9 +58,11 @@ const Templates = () => {
           <Typography variant={'h3'} color={'secondary'}>تمپلیت ها</Typography>
         </HeaderPage>
         <Card>
-          <Stack padding={2} gap={2}>
+          <FilterIcon openFilterBox={openFilterBox} setOpenFilterBox={setOpenFilterBox}/>
+          <Box maxHeight={openFilterBox ? '500px' : '0px'} overflow={'hidden'}
+            sx={{transition: 'all 0.5s ease-in-out'}}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getTemplatesApi}/>
-          </Stack>
+          </Box>
           <CardContent>
             <TableList headerCells={TemplateTableHeader}>
               {templates ? (

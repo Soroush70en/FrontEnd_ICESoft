@@ -33,12 +33,14 @@ import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {getRowPerItem} from '@/core/helper';
 import {ChangeEvent} from 'react';
 import {HeaderPage} from '@/core/styled';
+import FilterIcon from '@/core/components/filter/FilterIcon.tsx';
 
 
 const EPapers = () => {
   
   // ------------------------- useHook --------------------------------
   const {
+    openFilterBox,
     openDialog,
     deleteDialog,
     mode,
@@ -47,6 +49,7 @@ const EPapers = () => {
     shops,
     payload,
     setPayload,
+    setOpenFilterBox,
     dataFilter,
     paginationModel,
     setPaginationModel,
@@ -88,7 +91,9 @@ const EPapers = () => {
           </Box>
         </HeaderPage>
         <Card>
-          <Box padding={2} gap={2}>
+          <FilterIcon openFilterBox={openFilterBox} setOpenFilterBox={setOpenFilterBox}/>
+          <Box maxHeight={openFilterBox ? '500px' : '0px'} overflow={'hidden'}
+            sx={{transition: 'all 0.5s ease-in-out'}}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getEPapersApi}/>
           </Box>
           <CardContent>

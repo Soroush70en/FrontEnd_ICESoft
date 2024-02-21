@@ -11,6 +11,7 @@ import DataFilterFile from '@/core/content/filterData.json';
 const useBrandApiHook = () => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
+  const [openFilterBox, setOpenFilterBox] = useState<boolean>(false);
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
   const [uploadDialog, setUploadDialog] = useState<boolean>(false);
@@ -112,6 +113,7 @@ const useBrandApiHook = () => {
   }, [paginationModel.page]);
   
   return {
+    openFilterBox,
     openDialog,
     deleteDialog,
     uploadDialog,
@@ -121,6 +123,7 @@ const useBrandApiHook = () => {
     file,
     payload,
     setPayload,
+    setOpenFilterBox,
     dataFilter,
     paginationModel,
     setPaginationModel,

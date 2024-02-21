@@ -12,6 +12,7 @@ import DataFilterFile from '@/core/content/filterData.json';
 const useShopApiHook = () => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
+  const [openFilterBox, setOpenFilterBox] = useState<boolean>(false);
   const [brands, setBrands] = useState<IBrand[] | []>([]);
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [deleteDialog, setDeleteDialog] = useState<boolean>(false);
@@ -130,6 +131,7 @@ const useShopApiHook = () => {
   }, [paginationModel.page]);
   
   return {
+    openFilterBox,
     shops,
     pageCount,
     paginationModel,
@@ -138,6 +140,7 @@ const useShopApiHook = () => {
     setOpenDialog,
     mode,
     payload,
+    setOpenFilterBox,
     setPayload,
     selectedItem,
     setDeleteDialog,

@@ -33,11 +33,13 @@ import FilterTable from '@/core/components/filter/FilterTable.tsx';
 import {ChangeEvent} from 'react';
 import {getRowPerItem} from '@/core/helper';
 import {HeaderPage} from '@/core/styled';
+import FilterIcon from '@/core/components/filter/FilterIcon.tsx';
 
 const AccessPoints = () => {
   
   // ------------------------- useHook --------------------------------
   const {
+    openFilterBox,
     openDialog,
     deleteDialog,
     mode,
@@ -45,6 +47,7 @@ const AccessPoints = () => {
     aps,
     shops,
     payload,
+    setOpenFilterBox,
     setPayload,
     dataFilter,
     paginationModel,
@@ -84,7 +87,9 @@ const AccessPoints = () => {
           </Box>
         </HeaderPage>
         <Card>
-          <Box padding={2}>
+          <FilterIcon openFilterBox={openFilterBox} setOpenFilterBox={setOpenFilterBox}/>
+          <Box maxHeight={openFilterBox ? '500px' : '0px'} overflow={'hidden'}
+            sx={{transition: 'all 0.5s ease-in-out'}}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getApsApi}/>
           </Box>
           <CardContent>
