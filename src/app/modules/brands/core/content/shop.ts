@@ -76,9 +76,7 @@ export const initShop = {
   address: '',
   phone: '',
   description: '',
-  state: true,
-  createAt: '',
-  createdAt: ''
+  state: true
 };
 
 export const initShopPayload = {
