@@ -55,6 +55,7 @@ const Header = () => {
           <FormControl variant="outlined" fullWidth>
             <TextField
               variant={'outlined'}
+              disabled
               InputProps={{
                 endAdornment: (
                   <InputAdornment position="end">
@@ -69,7 +70,7 @@ const Header = () => {
         </Box>
       </Stack>
       <Box display="flex" alignItems="center">
-        <HeaderButtons/>
+        {/* <HeaderButtons/>*/}
         <HeaderUserBox/>
         <Box
           component="span"

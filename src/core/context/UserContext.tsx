@@ -13,6 +13,7 @@ export interface IRole {
 export interface IUser {
   username: string,
   fullname: string,
+  pRoleName: string,
   roles: IRole[],
   loginId: string,
   token: string
