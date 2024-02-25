@@ -19,6 +19,7 @@ import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
+import {changeToLocalString} from '@/core/helper';
 
 type Props = {
   open: boolean,
@@ -42,7 +43,7 @@ const DialogUpdateCostProductForShop: FC<Props> = ({open, setOpenDialog, selecte
         products: [
           {
             barcode: values.barcode,
-            realCost: values.realCost
+            realCost: values.realCost.replaceAll(',', '')
           }
         ]
       }
@@ -81,7 +82,7 @@ const DialogUpdateCostProductForShop: FC<Props> = ({open, setOpenDialog, selecte
           <DialogContent dividers>
             <Grid container alignItems={'center'} spacing={'20px'}>
               {/* <Grid item xs={12} display={'flex'} gap={'20px'}>*/}
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12}>
                 <FormControl fullWidth>
                   <InputLabel id="Fk-Brand-label">شعبه</InputLabel>
                   <Select
@@ -117,13 +118,13 @@ const DialogUpdateCostProductForShop: FC<Props> = ({open, setOpenDialog, selecte
                 <Grid item xs={12} md={6}>
                   <TextField
                     id="realCost"
-                    type={'number'}
                     color="secondary"
                     variant="outlined"
                     label="قیمت"
                     name="realCost"
                     value={formik.values.realCost}
-                    onChange={formik.handleChange}
+                    onChange={(event) =>
+                      formik.setFieldValue('realCost', (+changeToLocalString(event.target.value)).toLocaleString())}
                     onBlur={formik.handleBlur}
                     error={formik.touched.realCost && Boolean(formik.errors.realCost)}
                     helperText={formik.touched.realCost && formik.errors.realCost}/>

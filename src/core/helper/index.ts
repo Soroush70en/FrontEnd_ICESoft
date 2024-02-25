@@ -49,3 +49,7 @@ export const getRowPerItem = (index: number, currentPage: number, rowPerPage: nu
     return index;
   }
 };
+
+export const changeToLocalString = (value) => {
+  return value.replaceAll(',', '');
+}

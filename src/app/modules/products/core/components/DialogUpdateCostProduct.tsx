@@ -14,6 +14,7 @@ import Typography from '@mui/material/Typography';
 import {ICostProduct} from '@/app/modules/products/core/model/product.ts';
 import Grid from '@mui/material/Grid';
 import {validationSchemaUpdateCostProduct} from '@/app/modules/products/core/content/product.ts';
+import {changeToLocalString} from '@/core/helper';
 
 type Props = {
   open: boolean,
@@ -31,7 +32,7 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
     initialValues: {...selectedItem},
     validationSchema: validationSchemaUpdateCostProduct,
     onSubmit: (values) => {
-      editCostProductBarcode({...values} as ICostProduct, {
+      editCostProductBarcode({...values, realCost: +values.realCost.replaceAll(',', '')} as ICostProduct, {
         onSuccess: (res) => {
           if (res) {
             toast.success('قیمت با موفقیت بروزرسانی شد ');
@@ -88,7 +89,8 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
                     label="قیمت"
                     name="realCost"
                     value={formik.values.realCost}
-                    onChange={formik.handleChange}
+                    onChange={(event) =>
+                      formik.setFieldValue('realCost', (+changeToLocalString(event.target.value)).toLocaleString())}
                     onBlur={formik.handleBlur}
                     error={formik.touched.realCost && Boolean(formik.errors.realCost)}
                     helperText={formik.touched.realCost && formik.errors.realCost}/>

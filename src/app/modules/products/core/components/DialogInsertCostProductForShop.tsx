@@ -19,6 +19,7 @@ import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
+import {changeToLocalString} from '@/core/helper';
 
 type Props = {
   open: boolean,
@@ -37,7 +38,7 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
     initialValues: {...selectedItem},
     validationSchema: validationSchemaInsertCostProductShop,
     onSubmit: (values) => {
-      insertCostForShop({...values} as IInsertCostProductForShop, {
+      insertCostForShop({...values, realCost: +values.realCost.replaceAll(',', '')} as IInsertCostProductForShop, {
         onSuccess: (res) => {
           if (res) {
             toast.success('قیمت محصول با موفقیت بروزرسانی شد ');
@@ -47,6 +48,7 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
       });
     }
   });
+  console.log(formik.values, shops, 'values')
   
   // ------------------------- useEffects --------------------------------
   useEffect(() => {
@@ -108,31 +110,31 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
               <Grid item xs={12} display={'flex'} gap={'20px'}>
                 <Grid item xs={12} md={6}>
                   <TextField
+                    id="realCost"
+                    color="secondary"
+                    variant="outlined"
+                    label="قیمت"
+                    name="realCost"
+                    value={formik.values.realCost}
+                    onChange={(event) =>
+                      formik.setFieldValue('realCost', (+changeToLocalString(event.target.value)).toLocaleString())}
+                    onBlur={formik.handleBlur}
+                    error={formik.touched.realCost && Boolean(formik.errors.realCost)}
+                    helperText={formik.touched.realCost && formik.errors.realCost}/>
+                </Grid>
+                <Grid item xs={12} md={6}>
+                  <TextField
                     id="discart"
                     type={'number'}
                     color="secondary"
                     variant="outlined"
-                    label="تخفیف"
+                    label="تخفیف درصدی"
                     name="discart"
                     value={formik.values.discart}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     error={formik.touched.discart && Boolean(formik.errors.discart)}
                     helperText={formik.touched.discart && formik.errors.discart}/>
-                </Grid>
-                <Grid item xs={12} md={6}>
-                  <TextField
-                    id="realCost"
-                    type={'number'}
-                    color="secondary"
-                    variant="outlined"
-                    label="قیمت"
-                    name="realCost"
-                    value={formik.values.realCost}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={formik.touched.realCost && Boolean(formik.errors.realCost)}
-                    helperText={formik.touched.realCost && formik.errors.realCost}/>
                 </Grid>
               </Grid>
             </Grid>

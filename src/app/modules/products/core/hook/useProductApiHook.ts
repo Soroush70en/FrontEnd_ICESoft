@@ -137,7 +137,6 @@ const useProductApiHook = () => {
   };
   const showUploadInsertProduct = () => {
     setFile(null)
-    console.log(file)
     setTimeout(() => {
       setOpenUploadInsertProduct(true);
     }, 500);
@@ -194,7 +193,7 @@ const useProductApiHook = () => {
     setSelectedItem(
       {
         barcode: '',
-        realCost: 0
+        realCost: ''
       }
     )
     setTimeout(() => {
@@ -217,7 +216,7 @@ const useProductApiHook = () => {
       {
         barcode: '',
         shopId: shops[0]?.pkId,
-        realCost: 0,
+        realCost: '',
         discart: 0
       }
     )
@@ -230,7 +229,7 @@ const useProductApiHook = () => {
       {
         barcode: '',
         shopId: shops[0]?.pkId,
-        realCost: 0
+        realCost: ''
       }
     )
     setTimeout(() => {
