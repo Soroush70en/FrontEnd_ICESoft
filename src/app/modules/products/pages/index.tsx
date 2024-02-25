@@ -202,11 +202,11 @@ const Product = () => {
                     <TableCell
                       align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">{item.itemCode}</TableCell>
+                    <TableCell align="center">{item.barcode}</TableCell>
                     <TableCell align="center">{item.productName}</TableCell>
                     <TableCell align="center">{item.brandName}</TableCell>
                     <TableCell align="center">{item.shopName || '---'}</TableCell>
                     <TableCell align="center">{item.typeName}</TableCell>
-                    <TableCell align="center">{item.barcode}</TableCell>
                     <TableCell align="center">{item.realCost?.toLocaleString()}</TableCell>
                     <TableCell align="center">{item.discart}</TableCell>
                     <TableCell align="center">{item.costWithDiscart?.toLocaleString()}</TableCell>

@@ -154,6 +154,11 @@ export const ProductTableHeader: IHeaderCell[] = [
     textAlign: 'center'
   },
   {
+    id: 'barcode',
+    label: 'بارکد',
+    textAlign: 'center'
+  },
+  {
     id: 'productName',
     label: 'عنوان',
     textAlign: 'center'
@@ -173,11 +178,7 @@ export const ProductTableHeader: IHeaderCell[] = [
     label: 'نوع محصول',
     textAlign: 'center'
   },
-  {
-    id: 'barcode',
-    label: 'بارکد',
-    textAlign: 'center'
-  },
+  
   {
     id: 'realCost',
     label: 'قیمت پایه (ریال)',
