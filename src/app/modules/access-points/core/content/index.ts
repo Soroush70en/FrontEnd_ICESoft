@@ -9,7 +9,7 @@ export const validationSchema = yup.object({
   ip: yup.string().required('وارد کردن آی پی الزامی است'),
   port: yup.number().required('وارد کردن پورت الزامی است'),
   description: yup.string(),
-  storeCode: yup.string().required('وارد کردن کد فروشگاه الزامی است'),
+  storeCode: yup.string().required('وارد کردن کد شعبه الزامی است'),
   stationCode: yup.string().required('وارد کردن کد ایستگاه الزامی است'),
   state: yup.boolean()
 });
@@ -41,7 +41,7 @@ export const ApTableHeader: IHeaderCell[] = [
   },
   {
     id: 'storeCode',
-    label: 'کد فروشگاه',
+    label: 'کد شعبه',
     textAlign: 'center'
   },
   {

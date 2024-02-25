@@ -81,7 +81,7 @@ const DialogUpdateCostProductForShop: FC<Props> = ({open, setOpenDialog, selecte
           <DialogContent dividers>
             <Grid container alignItems={'center'} spacing={'20px'}>
               {/* <Grid item xs={12} display={'flex'} gap={'20px'}>*/}
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12}>
                 <FormControl fullWidth>
                   <InputLabel id="Fk-Brand-label">شعبه</InputLabel>
                   <Select
@@ -120,7 +120,7 @@ const DialogUpdateCostProductForShop: FC<Props> = ({open, setOpenDialog, selecte
                     type={'number'}
                     color="secondary"
                     variant="outlined"
-                    label="تخفیف"
+                    label="تخفیف درصدی"
                     name="discart"
                     value={formik.values.discart}
                     onChange={formik.handleChange}

@@ -143,17 +143,17 @@ const Product = () => {
             
             <Button variant="contained" size={'small'} color={'secondary'}
               onClick={showDialogProductShop}>
-              تخصیص محصول به فروشگاه
+              تخصیص محصول به شعبه
             </Button>
             
             <Button variant="contained" size={'small'} color={'secondary'}
               onClick={showDialogCostProductShop}>
-              ویرایش قیمت محصول فروشگاه
+              ویرایش قیمت محصول شعبه
             </Button>
             
             <Button variant="contained" size={'small'} color={'secondary'}
               onClick={showDialogDiscountProductShop}>
-              ویرایش تخفیف محصول فروشگاه
+              ویرایش تخفیف محصول شعبه
             </Button>
             
             <Button variant="contained" size={'small'} color={'secondary'}
@@ -204,7 +204,7 @@ const Product = () => {
                     <TableCell align="center">{item.itemCode}</TableCell>
                     <TableCell align="center">{item.productName}</TableCell>
                     <TableCell align="center">{item.brandName}</TableCell>
-                    <TableCell align="center">{item.shopName}</TableCell>
+                    <TableCell align="center">{item.shopName || '---'}</TableCell>
                     <TableCell align="center">{item.typeName}</TableCell>
                     <TableCell align="center">{item.barcode}</TableCell>
                     <TableCell align="center">{item.realCost?.toLocaleString()}</TableCell>
@@ -213,7 +213,7 @@ const Product = () => {
                     <TableCell align="center">
                       <Tooltip title={item.description}>
                         <Typography>
-                          {item.description.length > 20 ? item.description.substring(0, 20) + '...' : item.description}
+                          {item.description.length > 20 ? item.description.substring(0, 20) + '...' : item.description || '---'}
                         </Typography>
                       </Tooltip>
                     </TableCell>

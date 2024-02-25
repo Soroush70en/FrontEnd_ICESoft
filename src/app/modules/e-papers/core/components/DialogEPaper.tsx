@@ -147,7 +147,7 @@ const DialogEPaper: FC<Props> = ({
               </Grid>
               <Grid item xs={12} md={6}>
                 <FormControl fullWidth>
-                  <InputLabel id="Fk-Brand-label">فروشگاه ها</InputLabel>
+                  <InputLabel id="Fk-Brand-label">شعب</InputLabel>
                   <Select
                     id="fk_Shop"
                     label="فروشگاه ها"

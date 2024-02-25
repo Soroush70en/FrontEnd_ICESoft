@@ -17,7 +17,7 @@ export const validationSchemaEPaper = yup.object({
     .boolean(),
   fk_Shop: yup
     .number()
-    .required('وارد کردن فروشگاه الزامی است'),
+    .required('وارد کردن شعبه الزامی است'),
   fk_ProductShop: yup
     .number()
     .required('وارد کردن  کالا الزامی است'),
