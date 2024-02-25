@@ -9,13 +9,15 @@ type Props = {
 }
 const FilterIcon: FC<Props> = ({openFilterBox, setOpenFilterBox}) => {
   return (
-    <Box display={'flex'} justifyContent={'flex-end'} padding={2} sx={{cursor: 'pointer'}}
+    <Box display={'flex'} justifyContent={'flex-end'} padding={2}
       onClick={() => setOpenFilterBox(!openFilterBox)}>
-      {!openFilterBox ?
-        <FilterAltOffIcon color={'secondary'}/>
-        :
-        <FilterAltIcon color={'secondary'}/>
-      }
+      <Box display={'inline-block'} sx={{cursor: 'pointer'}}>
+        {!openFilterBox ?
+          <FilterAltOffIcon color={'secondary'}/>
+          :
+          <FilterAltIcon color={'secondary'}/>
+        }
+      </Box>
     </Box>
   )
 }
