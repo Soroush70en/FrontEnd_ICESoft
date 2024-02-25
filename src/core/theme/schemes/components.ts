@@ -662,6 +662,14 @@ export const components: Components = {
       }
     }
   },
+  MuiTable: {
+    styleOverrides: {
+      root: {
+        width: '99%',
+        margin: '0 auto'
+      }
+    }
+  },
   MuiTableRow: {
     styleOverrides: {
       head: {
