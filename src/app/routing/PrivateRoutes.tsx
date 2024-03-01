@@ -10,6 +10,7 @@ const PrivateRoutes = () => {
   const ApRoutes = lazy(() => import('../modules/access-points/ApRoutes.tsx'));
   const EPapersRoutes = lazy(() => import('../modules/e-papers/EPapersRoutes.tsx'));
   const TemplatesRoutes = lazy(() => import('../modules/templates/TemplatesRoutes.tsx'));
+  const UserRoutes = lazy(() => import('../modules/users/UserRoutes.tsx'));
   
   return (
     <Routes>
@@ -17,6 +18,12 @@ const PrivateRoutes = () => {
         {/* Redirect to Dashboard after success chat/registartion */}
         {/* <Route path='auth/*' element={<Navigate to='/room' />} />*/}
         {/* Pages */}
+        <Route path="users/*" element={
+          <SuspenseView>
+            <UserRoutes/>
+          </SuspenseView>
+        }/>
+        
         <Route path="brands/*" element={
           <SuspenseView>
             <BrandsRoutes/>

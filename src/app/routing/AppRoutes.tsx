@@ -32,7 +32,7 @@ const AppRoutes: FC = () => {
             <>
               <Route path="error/*" element={<ErrorsRoutes/>}/>
               <Route path="/*" element={<PrivateRoutes/>}/>
-              <Route index element={<Navigate to="/brands"/>}/>
+              <Route index element={<Navigate to="/users"/>}/>
             </>
             :
             <>
