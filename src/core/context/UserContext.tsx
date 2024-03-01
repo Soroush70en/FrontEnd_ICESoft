@@ -1,4 +1,5 @@
 import React, {createContext, ReactNode, useEffect, useState} from 'react';
+import {ROlE} from '@/core/models';
 
 export const userKey = 'user';
 export const accessToken = 'accessToken';
@@ -6,7 +7,7 @@ export const accessToken = 'accessToken';
 // define interface
 export interface IRole {
   roleId: string,
-  roleName: 'SuperAdmin' | 'Seller' | null,
+  roleName: ROlE,
   shopName: string
 }
 

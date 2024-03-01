@@ -1,5 +1,91 @@
 [
   {
+    "page": "users",
+    "fields": {
+      "username": "",
+      "firstname": "",
+      "lastname": "",
+      "brandId": "",
+      "mobile": "",
+      "nationalCode": "",
+      "itemCode": "",
+      "state": true
+    },
+    "list": [
+      {
+        "fieldName": "username",
+        "type": "INPUT",
+        "params": {},
+        "size": 2,
+        "hide": [],
+        "order": 1
+      },
+      {
+        "fieldName": "firstname",
+        "type": "INPUT",
+        "params": {},
+        "size": 2,
+        "hide": [],
+        "order": 2
+      },
+      {
+        "fieldName": "lastname",
+        "type": "INPUT",
+        "params": {},
+        "size": 2,
+        "hide": [],
+        "order": 3
+      },
+      {
+        "fieldName": "brandId",
+        "type": "SELECT",
+        "params": {
+          "title": null,
+          "itemCode": null,
+          "state": true
+        },
+        "size": 2,
+        "hide": [
+          "BrandManager",
+          "ShopManager"
+        ],
+        "order": 4
+      },
+      {
+        "fieldName": "mobile",
+        "type": "INPUT",
+        "params": {},
+        "size": 2,
+        "hide": [],
+        "order": 5
+      },
+      {
+        "fieldName": "nationalCode",
+        "type": "INPUT",
+        "params": {},
+        "size": 2,
+        "hide": [],
+        "order": 6
+      },
+      {
+        "fieldName": "itemCode",
+        "type": "INPUT",
+        "params": {},
+        "size": 2,
+        "hide": [],
+        "order": 7
+      },
+      {
+        "fieldName": "state",
+        "type": "SELECT",
+        "params": {},
+        "size": 2,
+        "hide": [],
+        "order": 8
+      }
+    ]
+  },
+  {
     "page": "brand",
     "fields": {
       "title": "",
@@ -12,6 +98,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 1
       },
       {
@@ -19,6 +106,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 2
       },
       {
@@ -26,6 +114,7 @@
         "type": "SELECT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 3
       }
     ]
@@ -44,6 +133,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 1
       },
       {
@@ -55,6 +145,10 @@
           "state": true
         },
         "size": 2,
+        "hide": [
+          "BrandManager",
+          "ShopManager"
+        ],
         "order": 2
       },
       {
@@ -62,6 +156,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 3
       },
       {
@@ -69,6 +164,7 @@
         "type": "SELECT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 4
       }
     ]
@@ -91,6 +187,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 1
       },
       {
@@ -98,6 +195,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 2
       },
       {
@@ -105,6 +203,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 3
       },
       {
@@ -112,6 +211,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 4
       },
       {
@@ -119,6 +219,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 5
       },
       {
@@ -126,6 +227,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 6
       },
       {
@@ -133,6 +235,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 7
       },
       {
@@ -140,6 +243,7 @@
         "type": "SELECT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 8
       }
     ]
@@ -156,6 +260,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 1
       },
       {
@@ -163,6 +268,7 @@
         "type": "SELECT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 2
       }
     ]
@@ -179,6 +285,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 1
       },
       {
@@ -186,6 +293,7 @@
         "type": "SELECT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 2
       }
     ]
@@ -207,6 +315,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 1
       },
       {
@@ -214,6 +323,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 2
       },
       {
@@ -221,6 +331,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 3
       },
       {
@@ -232,6 +343,10 @@
           "state": true
         },
         "size": 2,
+        "hide": [
+          "BrandManager",
+          "ShopManager"
+        ],
         "order": 4
       },
       {
@@ -243,6 +358,9 @@
           "state": true
         },
         "size": 2,
+        "hide": [
+          "BrandManager"
+        ],
         "order": 4
       },
       {
@@ -253,6 +371,7 @@
           "state": true
         },
         "size": 2,
+        "hide": [],
         "order": 5
       },
       {
@@ -260,6 +379,7 @@
         "type": "SELECT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 7
       }
     ]
@@ -278,6 +398,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 1
       },
       {
@@ -285,6 +406,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 2
       },
       {
@@ -297,6 +419,9 @@
           "state": true
         },
         "size": 2,
+        "hide": [
+          "BrandManager"
+        ],
         "order": 3
       },
       {
@@ -304,6 +429,7 @@
         "type": "SELECT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 4
       }
     ]
@@ -320,6 +446,7 @@
         "type": "INPUT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 1
       },
       {
@@ -327,6 +454,7 @@
         "type": "SELECT",
         "params": {},
         "size": 2,
+        "hide": [],
         "order": 4
       }
     ]

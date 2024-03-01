@@ -71,7 +71,7 @@ const UseLoginApiHook = () => {
       onSuccess: ({data}) => {
         let person = {...user};
         const otherData = data?.data;
-        person.roles = person.roles.filter((item) => item.roleId !== role);
+        person.roles = person.roles.filter((item) => item.roleId === role);
         person = {...person, ...otherData};
         setUser({...person});
         navigate('/');

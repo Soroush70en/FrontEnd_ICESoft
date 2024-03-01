@@ -9,11 +9,12 @@ import BusinessIcon from '@mui/icons-material/Business';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import {MenuWrapper, SubMenuWrapper} from '@/core/styled/sidebar.ts';
 import BrandingWatermarkIcon from '@mui/icons-material/BrandingWatermark';
-import ListSubheader from '@mui/material/ListSubheader';
+import {UserContext} from '@/core/context/UserContext.tsx';
+import {ROlE} from '@/core/models';
 
 const SidebarMenu = () => {
   const {closeSidebar} = useContext(SidebarContext);
-  
+  const {user} = useContext(UserContext);
   return (
     <>
       <MenuWrapper>
@@ -25,10 +26,47 @@ const SidebarMenu = () => {
                   disableRipple
                   component={RouterLink}
                   onClick={closeSidebar}
-                  to="/brands/"
+                  to="/users/"
                   startIcon={<BusinessIcon/>}
                 >
-                  برندها
+                  کاربران
+                </Button>
+              </ListItem>
+              {(user.roles[0].roleName === ROlE.SUPER_ADMIN) &&
+                <ListItem>
+                  <Button
+                    disableRipple
+                    component={RouterLink}
+                    onClick={closeSidebar}
+                    to="/brands/"
+                    startIcon={<BusinessIcon/>}
+                  >
+                    برندها
+                  </Button>
+                </ListItem>
+              }
+              {(user.roles[0].roleName === ROlE.SUPER_ADMIN || user.roles[0].roleName === ROlE.BRAND_MANAGER) &&
+                <ListItem>
+                  <Button
+                    disableRipple
+                    component={RouterLink}
+                    onClick={closeSidebar}
+                    to="/brands/shops"
+                    startIcon={<StorefrontIcon/>}
+                  >
+                    شعب
+                  </Button>
+                </ListItem>
+              }
+              <ListItem>
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/products/brand"
+                  startIcon={<BrandingWatermarkIcon/>}
+                >
+                  برند محصول
                 </Button>
               </ListItem>
               <ListItem>
@@ -36,10 +74,21 @@ const SidebarMenu = () => {
                   disableRipple
                   component={RouterLink}
                   onClick={closeSidebar}
-                  to="/brands/shops"
-                  startIcon={<StorefrontIcon/>}
+                  to="/products/type"
+                  startIcon={<BrandingWatermarkIcon/>}
                 >
-                  شعب
+                  نوع محصول
+                </Button>
+              </ListItem>
+              <ListItem>
+                <Button
+                  disableRipple
+                  component={RouterLink}
+                  onClick={closeSidebar}
+                  to="/products/"
+                  startIcon={<BrandingWatermarkIcon/>}
+                >
+                  محصولات
                 </Button>
               </ListItem>
               <ListItem>
@@ -78,64 +127,64 @@ const SidebarMenu = () => {
             </List>
           </SubMenuWrapper>
         </List>
-        <List
-          component="div"
-          // subheader={
-          //   <ListSubheader component="div" disableSticky>
-          //     محصولات
-          //   </ListSubheader>
-          // }
-        >
-          <SubMenuWrapper>
-            <List component="div"
-              subheader={
-                <ListSubheader component="div" disableSticky>
-                      اطلاعات پایه
-                </ListSubheader>
-              }>
-              <ListItem>
-                <Button
-                  disableRipple
-                  component={RouterLink}
-                  onClick={closeSidebar}
-                  to="/products/brand"
-                  startIcon={<BrandingWatermarkIcon/>}
-                >
-                  برند محصول
-                </Button>
-              </ListItem>
-              <ListItem>
-                <Button
-                  disableRipple
-                  component={RouterLink}
-                  onClick={closeSidebar}
-                  to="/products/type"
-                  startIcon={<BrandingWatermarkIcon/>}
-                >
-                  نوع محصول
-                </Button>
-              </ListItem>
-            </List>
-            <List component="div"
-              subheader={
-                <ListSubheader component="div" disableSticky>
-                      قیمت و تخفیف
-                </ListSubheader>
-              }>
-              <ListItem>
-                <Button
-                  disableRipple
-                  component={RouterLink}
-                  onClick={closeSidebar}
-                  to="/products/"
-                  startIcon={<BrandingWatermarkIcon/>}
-                >
-                  محصولات
-                </Button>
-              </ListItem>
-            </List>
-          </SubMenuWrapper>
-        </List>
+        {/* <List*/}
+        {/*  component="div"*/}
+        {/*  // subheader={*/}
+        {/*  //   <ListSubheader component="div" disableSticky>*/}
+        {/*  //     محصولات*/}
+        {/*  //   </ListSubheader>*/}
+        {/*  // }*/}
+        {/* >*/}
+        {/*  <SubMenuWrapper>*/}
+        {/*    <List component="div"*/}
+        {/*      subheader={*/}
+        {/*        <ListSubheader component="div" disableSticky>*/}
+        {/*              اطلاعات پایه*/}
+        {/*        </ListSubheader>*/}
+        {/*      }>*/}
+        {/*      <ListItem>*/}
+        {/*        <Button*/}
+        {/*          disableRipple*/}
+        {/*          component={RouterLink}*/}
+        {/*          onClick={closeSidebar}*/}
+        {/*          to="/products/brand"*/}
+        {/*          startIcon={<BrandingWatermarkIcon/>}*/}
+        {/*        >*/}
+        {/*          برند محصول*/}
+        {/*        </Button>*/}
+        {/*      </ListItem>*/}
+        {/*      <ListItem>*/}
+        {/*        <Button*/}
+        {/*          disableRipple*/}
+        {/*          component={RouterLink}*/}
+        {/*          onClick={closeSidebar}*/}
+        {/*          to="/products/type"*/}
+        {/*          startIcon={<BrandingWatermarkIcon/>}*/}
+        {/*        >*/}
+        {/*          نوع محصول*/}
+        {/*        </Button>*/}
+        {/*      </ListItem>*/}
+        {/*    </List>*/}
+        {/*    <List component="div"*/}
+        {/*      subheader={*/}
+        {/*        <ListSubheader component="div" disableSticky>*/}
+        {/*              قیمت و تخفیف*/}
+        {/*        </ListSubheader>*/}
+        {/*      }>*/}
+        {/*      <ListItem>*/}
+        {/*        <Button*/}
+        {/*          disableRipple*/}
+        {/*          component={RouterLink}*/}
+        {/*          onClick={closeSidebar}*/}
+        {/*          to="/products/"*/}
+        {/*          startIcon={<BrandingWatermarkIcon/>}*/}
+        {/*        >*/}
+        {/*          محصولات*/}
+        {/*        </Button>*/}
+        {/*      </ListItem>*/}
+        {/*    </List>*/}
+        {/*  </SubMenuWrapper>*/}
+        {/* </List>*/}
       </MenuWrapper>
     </>
   );

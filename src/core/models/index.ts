@@ -10,6 +10,14 @@ export interface IPagination {
   total: number
 }
 
+export enum ROlE {
+  SUPER_ADMIN = 'SuperAdmin',
+  BRAND_MANAGER = 'BrandManager',
+  SHOP_MANAGER = 'ShopManager',
+  DEVICE_MANAGER = 'DeviceManager',
+  USER = 'User'
+}
+
 export enum FieldNameType {
   USER_NAME = 'username',
   FIRST_NAME = 'firstname',
@@ -44,6 +52,7 @@ export interface IListFilter {
   type: string,
   params: object,
   size: number,
+  hide: string[] | [],
   order: number
 }
 
@@ -60,4 +69,6 @@ export interface IParam {
   data: IData,
   type: FunctionType
 }
+
+
 
