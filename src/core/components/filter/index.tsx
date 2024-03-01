@@ -16,7 +16,7 @@ type Props = {
   onChangeValue: (value: string, fieldName: string) => void
 }
 const Filter = ({type, fieldName, pageName, value, params, onChangeValue}: Props) => {
-  const [selectValue, setSelectValue] = useState(value ?? true);
+  const [selectValue, setSelectValue] = useState(value);
   const dataField = useFilterData({fieldName, pageName, dataParams: params});
   
   const onChangeData = (val: any) => {

@@ -29,6 +29,10 @@ export const setDefaultSelectApiFilter = (title: string, url: string, label: str
 export const getState = () => {
   return [
     {
+      pkId: -1,
+      name: 'همه'
+    },
+    {
       pkId: false,
       name: 'غیرفعال'
     },
@@ -50,6 +54,6 @@ export const getRowPerItem = (index: number, currentPage: number, rowPerPage: nu
   }
 };
 
-export const changeToLocalString = (value) => {
+export const changeToLocalString = (value: string) => {
   return value.replaceAll(',', '');
 }

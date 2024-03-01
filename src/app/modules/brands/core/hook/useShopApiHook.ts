@@ -8,6 +8,7 @@ import {toast} from 'react-toastify';
 import {IShop, IShopPayload} from '@/app/modules/brands/core/model/shop.ts';
 import {initShop, initShopPayload} from '@/app/modules/brands/core/content/shop.ts';
 import DataFilterFile from '@/core/content/filterData.json';
+import {initBrand} from '@/app/modules/brands/core/content/brand.ts';
 
 const useShopApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -57,9 +58,7 @@ const useShopApiHook = () => {
   const getBrands = () => {
     setLoading(true);
     const payload = {
-      title: null,
-      itemCode: null,
-      state: true,
+      ...initBrand,
       page: 1,
       perPage: 1000
     };
