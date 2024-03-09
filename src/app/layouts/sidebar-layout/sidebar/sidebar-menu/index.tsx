@@ -260,64 +260,6 @@ const SidebarMenu = () => {
             </List>
           </SubMenuWrapper>
         </List>
-        {/* <List*/}
-        {/*  component="div"*/}
-        {/*  // subheader={*/}
-        {/*  //   <ListSubheader component="div" disableSticky>*/}
-        {/*  //     محصولات*/}
-        {/*  //   </ListSubheader>*/}
-        {/*  // }*/}
-        {/* >*/}
-        {/*  <SubMenuWrapper>*/}
-        {/*    <List component="div"*/}
-        {/*      subheader={*/}
-        {/*        <ListSubheader component="div" disableSticky>*/}
-        {/*              اطلاعات پایه*/}
-        {/*        </ListSubheader>*/}
-        {/*      }>*/}
-        {/*      <ListItem>*/}
-        {/*        <Button*/}
-        {/*          disableRipple*/}
-        {/*          component={RouterLink}*/}
-        {/*          onClick={closeSidebar}*/}
-        {/*          to="/products/brand"*/}
-        {/*          startIcon={<BrandingWatermarkIcon/>}*/}
-        {/*        >*/}
-        {/*          برند محصول*/}
-        {/*        </Button>*/}
-        {/*      </ListItem>*/}
-        {/*      <ListItem>*/}
-        {/*        <Button*/}
-        {/*          disableRipple*/}
-        {/*          component={RouterLink}*/}
-        {/*          onClick={closeSidebar}*/}
-        {/*          to="/products/type"*/}
-        {/*          startIcon={<BrandingWatermarkIcon/>}*/}
-        {/*        >*/}
-        {/*          نوع محصول*/}
-        {/*        </Button>*/}
-        {/*      </ListItem>*/}
-        {/*    </List>*/}
-        {/*    <List component="div"*/}
-        {/*      subheader={*/}
-        {/*        <ListSubheader component="div" disableSticky>*/}
-        {/*              قیمت و تخفیف*/}
-        {/*        </ListSubheader>*/}
-        {/*      }>*/}
-        {/*      <ListItem>*/}
-        {/*        <Button*/}
-        {/*          disableRipple*/}
-        {/*          component={RouterLink}*/}
-        {/*          onClick={closeSidebar}*/}
-        {/*          to="/products/"*/}
-        {/*          startIcon={<BrandingWatermarkIcon/>}*/}
-        {/*        >*/}
-        {/*          محصولات*/}
-        {/*        </Button>*/}
-        {/*      </ListItem>*/}
-        {/*    </List>*/}
-        {/*  </SubMenuWrapper>*/}
-        {/* </List>*/}
       </MenuWrapper>
     </>
   );
