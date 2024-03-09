@@ -3,9 +3,9 @@ import * as yup from 'yup';
 
 
 export const validationSchemaUser = yup.object({
-  username: yup
-    .string()
-    .required('وارد کردن نام کاربری الزامی است'),
+  // username: yup
+  //   .string()
+  //   .required('وارد کردن نام کاربری الزامی است'),
   firstname: yup
     .string()
     .required('وارد کردن نام الزامی است'),
@@ -81,23 +81,8 @@ export const UsersTableHeader: IHeaderCell[] = [
     textAlign: 'center'
   },
   {
-    id: 'itemCode',
-    label: 'کدینگ',
-    textAlign: 'center'
-  },
-  {
-    id: 'username',
-    label: 'نام کاربری',
-    textAlign: 'center'
-  },
-  {
     id: 'fullname',
     label: 'نام و نام خانوادگی',
-    textAlign: 'center'
-  },
-  {
-    id: 'nationalCode',
-    label: 'کد ملی',
     textAlign: 'center'
   },
   {
@@ -118,11 +103,6 @@ export const UsersTableHeader: IHeaderCell[] = [
   {
     id: 'state',
     label: 'وضعیت',
-    textAlign: 'center'
-  },
-  {
-    id: 'createAt',
-    label: 'تاریخ ایجاد',
     textAlign: 'center'
   },
   {

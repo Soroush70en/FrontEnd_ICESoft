@@ -39,7 +39,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
         createBrand({...values} as IBrand, {
           onSuccess: (res) => {
             if (res) {
-              toast.success(` برند${values.title} با موفقیت ثبت شد `);
+              toast.success(` مشتری${values.title} با موفقیت ثبت شد `);
               onChange();
             }
           }
@@ -48,7 +48,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
         editBrand({...values} as IBrand, {
           onSuccess: (res) => {
             if (res) {
-              toast.success(` برند${values.title} با موفقیت بروزرسانی شد `);
+              toast.success(` مشتری${values.title} با موفقیت بروزرسانی شد `);
               onChange();
             }
           }
@@ -72,7 +72,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
       <DialogTitle>
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
           <Typography variant={'button'}>
-            {mode === 'Insert' ? 'افزودن برند جدید' : 'ویرایش برند'}
+            {mode === 'Insert' ? 'افزودن مشتری جدید' : 'ویرایش مشتری'}
           </Typography>
         </Box>
       </DialogTitle>
@@ -99,7 +99,7 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
                   id="title"
                   color="secondary"
                   variant="outlined"
-                  label="عنوان برند"
+                  label="عنوان مشتری"
                   name="title"
                   value={formik.values.title}
                   onChange={formik.handleChange}

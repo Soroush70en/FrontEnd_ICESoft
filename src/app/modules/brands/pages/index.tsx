@@ -87,10 +87,10 @@ const Brands = () => {
     <Container maxWidth="xl">
       <Box padding={'1.5rem 0'}>
         <HeaderPage>
-          <Typography variant={'h3'} color={'secondary'}>برندها</Typography>
+          <Typography variant={'h3'} color={'secondary'}>مشتریان</Typography>
           <Box display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
             <Button variant="contained" startIcon={<AddIcon/>} onClick={addBrand}>
-              افزودن برند جدید
+              افزودن مشتری جدید
             </Button>
             <Button component="label" variant="contained"
               color={'secondary'} startIcon={<CloudUploadIcon/>} onClick={showUploadFileDialog}>
@@ -123,12 +123,12 @@ const Brands = () => {
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
                     <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
-                      <Tooltip arrow title="ویرایش برند">
+                      <Tooltip arrow title="ویرایش مشتری">
                         <IconButton color="secondary" onClick={() => updateBrand(item)}>
                           <EditIcon/>
                         </IconButton>
                       </Tooltip>
-                      <Tooltip arrow title="حذف برند">
+                      <Tooltip arrow title="حذف مشتری">
                         <IconButton color="secondary" onClick={() => showDialogDelete(item)}>
                           <DeleteIcon/>
                         </IconButton>
@@ -163,10 +163,10 @@ const Brands = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند ${selectedItem.title}`}</DialogTitle>
+        <DialogTitle>{` حذف مشتری ${selectedItem.title}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
-            آیا از حذف این برند اطمینان دارید؟
+            آیا از حذف این مشتری اطمینان دارید؟
           </Typography>
         </DialogContent>
         <DialogActions>

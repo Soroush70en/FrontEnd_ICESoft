@@ -48,7 +48,7 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
       createProduct({...values} as IProduct, {
         onSuccess: (res) => {
           if (res) {
-            toast.success(` برند${values.productName} با موفقیت ثبت شد `);
+            toast.success(` محصول${values.productName} با موفقیت ثبت شد `);
             onChange();
           }
         }
@@ -157,7 +157,7 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                       <InputLabel id="Fk-Brand-label"> محصول برند</InputLabel>
                       <Select
                         id="fk_PBrand"
-                        label=" محصول برند"
+                        label="مشتری"
                         name="fk_PBrand"
                         value={formik.values.fk_PBrand}
                         onChange={formik.handleChange}

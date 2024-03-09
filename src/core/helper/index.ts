@@ -29,10 +29,6 @@ export const setDefaultSelectApiFilter = (title: string, url: string, label: str
 export const getState = () => {
   return [
     {
-      pkId: -1,
-      name: 'همه'
-    },
-    {
       pkId: false,
       name: 'غیرفعال'
     },

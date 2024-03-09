@@ -38,7 +38,8 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
     initialValues: {...selectedItem},
     validationSchema: validationSchemaInsertCostProductShop,
     onSubmit: (values) => {
-      insertCostForShop({...values, realCost: +values.realCost.replaceAll(',', '')} as IInsertCostProductForShop, {
+      const cost = values.realCost?.toString() ?? ''
+      insertCostForShop({...values, realCost: +(cost.replaceAll(',', ''))} as IInsertCostProductForShop, {
         onSuccess: (res) => {
           if (res) {
             toast.success('قیمت محصول با موفقیت بروزرسانی شد ');
@@ -48,7 +49,6 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
       });
     }
   });
-  console.log(formik.values, shops, 'values')
   
   // ------------------------- useEffects --------------------------------
   useEffect(() => {

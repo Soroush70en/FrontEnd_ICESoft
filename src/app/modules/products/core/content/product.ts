@@ -165,7 +165,7 @@ export const ProductTableHeader: IHeaderCell[] = [
   },
   {
     id: 'brandName',
-    label: 'برند',
+    label: 'مشتری',
     textAlign: 'center'
   },
   {

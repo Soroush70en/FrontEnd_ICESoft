@@ -38,12 +38,13 @@ const DialogUpdateCostProductForShop: FC<Props> = ({open, setOpenDialog, selecte
     initialValues: {...selectedItem},
     validationSchema: validationSchemaUpdateCostProductForShop,
     onSubmit: (values) => {
+      const cost = values.realCost?.toString() ?? ''
       const payload = {
         shopId: values.shopId,
         products: [
           {
             barcode: values.barcode,
-            realCost: values.realCost.replaceAll(',', '')
+            realCost: +(cost.replaceAll(',', ''))
           }
         ]
       }

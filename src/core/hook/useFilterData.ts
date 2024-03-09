@@ -44,7 +44,7 @@ const useFilterData = ({fieldName, pageName, dataParams}: Props) => {
       };
     case FieldNameType.SHOP_ID:
       return {
-        data: setDefaultSelectApiFilter('نام شعبه', 'Brand/GetShops', 'name', 'shopId'),
+        data: setDefaultSelectApiFilter('نام شعبه', 'Brand/GetShops', 'name', 'pkId'),
         type: FunctionType.API
       };
     case FieldNameType.TYPE_ID:
@@ -84,6 +84,10 @@ const useFilterData = ({fieldName, pageName, dataParams}: Props) => {
         callApi({...paramsApi}, {
           onSuccess ({data}) {
             if (data?.data) {
+              const item = {...data?.data.data[0]};
+              item[params.data.label as string] = 'همه';
+              item[params.data.value as string] = -1
+              data?.data.data.push(item)
               setResponse({...params.data, data: data.data.data});
             }
           }

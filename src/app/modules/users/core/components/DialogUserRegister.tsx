@@ -1,4 +1,4 @@
-import {Dispatch, FC, SetStateAction, useEffect} from 'react';
+import {Dispatch, FC, SetStateAction, useContext, useEffect} from 'react';
 import Dialog from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
@@ -19,6 +19,8 @@ import {IShop} from '@/app/modules/brands/core/model/shop.ts';
 import Grid from '@mui/material/Grid';
 import {IBrand} from '@/app/modules/brands/core/model/brand.ts';
 import {validationSchemaUser} from '@/app/modules/users/core/content';
+import {UserContext} from '@/core/context/UserContext.tsx';
+import {ROlE} from '@/core/models';
 
 type Props = {
   open: boolean,
@@ -35,6 +37,8 @@ const DialogUserRegister: FC<Props> = ({open, setOpenDialog, selectedItem, brand
   // ------------------------- apisMethods --------------------------------
   const {mutate: register} = useMutation(apis.user.register);
   
+  // ------------------- context --------------------
+  const {user} = useContext(UserContext);
   // ------------------------- method --------------------------------
   const formik = useFormik({
     initialValues: {...selectedItem},
@@ -127,37 +131,23 @@ const DialogUserRegister: FC<Props> = ({open, setOpenDialog, selectedItem, brand
                   helperText={formik.touched.mobile && formik.errors.mobile}/>
               </Grid>
             </Grid>
-            <Grid item xs={12} display={'flex'} gap={'20px'}>
-              <Grid item xs={12} md={6}>
-                <TextField
-                  id="username"
-                  color="secondary"
-                  variant="outlined"
-                  label="کدینگ"
-                  name="username"
+            <Grid item xs={12}>
+              <FormControl fullWidth>
+                <InputLabel id="Fk-Brand-label"> نقش</InputLabel>
+                <Select
+                  id="role"
+                  label="نقش"
+                  name="role"
+                  value={formik.values?.role}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
-                  error={formik.touched.username && Boolean(formik.errors.username)}
-                  helperText={formik.touched.username && formik.errors.username}/>
-              </Grid>
-              <Grid item xs={12} md={6}>
-                <FormControl fullWidth>
-                  <InputLabel id="Fk-Brand-label"> نقش</InputLabel>
-                  <Select
-                    id="role"
-                    label="نقش"
-                    name="role"
-                    value={formik.values?.role}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={formik.touched?.role && Boolean(formik.errors?.role)}
-                  >
-                    {roles?.map((item, index) => (
-                      <MenuItem value={item.roleName} key={index}>{item.pRoleName}</MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-              </Grid>
+                  error={formik.touched?.role && Boolean(formik.errors?.role)}
+                >
+                  {roles?.map((item, index) => (
+                    <MenuItem value={item.roleName} key={index}>{item.pRoleName}</MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
             </Grid>
             <Grid item xs={12} display={'flex'} gap={'20px'}>
               <Grid item xs={12} md={6}>
@@ -167,6 +157,7 @@ const DialogUserRegister: FC<Props> = ({open, setOpenDialog, selectedItem, brand
                     id="brandId"
                     label="برند"
                     name="brandId"
+                    disabled={user.roles[0].roleName === ROlE.SUPER_ADMIN || user.roles[0].roleName === ROlE.BRAND_MANAGER}
                     value={formik.values?.brandId}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
@@ -185,12 +176,13 @@ const DialogUserRegister: FC<Props> = ({open, setOpenDialog, selectedItem, brand
                     id="shopId"
                     label=" شعبه"
                     name="shopId"
+                    disabled={user.roles[0].roleName === ROlE.SUPER_ADMIN}
                     value={formik.values?.shopId}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     error={formik.touched?.shopId && Boolean(formik.errors?.shopId)}
                   >
-                    {shops.map((item, index) => (
+                    {shops.filter(item => item.fk_Brand === formik.values.brandId).map((item, index) => (
                       <MenuItem value={item.pkId} key={index}>{item.name}</MenuItem>
                     ))}
                   </Select>

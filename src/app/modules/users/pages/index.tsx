@@ -103,10 +103,7 @@ const Users = () => {
                   <TableRow key={item.pkId}>
                     <TableCell
                       align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
-                    <TableCell align="center">{item.itemCode}</TableCell>
-                    <TableCell align="center">{item.username}</TableCell>
                     <TableCell align="center">{item.fullname}</TableCell>
-                    <TableCell align="center">{item.nationalCode}</TableCell>
                     <TableCell align="center">{item.mobile}</TableCell>
                     <TableCell align="center">{item.brandName || '--'}</TableCell>
                     <TableCell align="center">
@@ -125,7 +122,6 @@ const Users = () => {
                       </Tooltip>
                     </TableCell>
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
-                    <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
                       <Tooltip arrow title="اضافه کردن نقش">
                         <IconButton color="secondary" onClick={() => addRole(item)}>

@@ -29,7 +29,7 @@ export const ShopTableHeader: IHeaderCell[] = [
   },
   {
     id: 'brandName',
-    label: 'برند',
+    label: 'مشتری',
     textAlign: 'center'
   },
   {

@@ -33,10 +33,10 @@ export const catcherServerApi = (error: unknown) =>
     switch (error.response?.status || error.status)
     {
     case 401:
+    case 403:
       localStorage.removeItem(userKey);
       localStorage.removeItem(accessToken);
       return window.location.href = 'login';
-    case 403:
     case 400:
     case 404:
     case 429:

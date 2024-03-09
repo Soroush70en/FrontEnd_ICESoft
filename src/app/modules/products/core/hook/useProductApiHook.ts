@@ -70,6 +70,7 @@ const useProductApiHook = () => {
   // ------------------------- methods --------------------------------
   const getProductsApi = () => {
     setLoading(true);
+    console.log(file)
     getProducts({...payload}, {
       onSuccess: (response) => {
         setProducts(response.data?.data?.data);
@@ -193,7 +194,7 @@ const useProductApiHook = () => {
     setSelectedItem(
       {
         barcode: '',
-        realCost: ''
+        realCost: 0
       }
     )
     setTimeout(() => {
@@ -215,8 +216,8 @@ const useProductApiHook = () => {
     setSelectedItem(
       {
         barcode: '',
-        shopId: shops[0]?.pkId,
-        realCost: '',
+        shopId: shops[0]?.pkId ?? 0,
+        realCost: 0,
         discart: 0
       }
     )
@@ -228,8 +229,8 @@ const useProductApiHook = () => {
     setSelectedItem(
       {
         barcode: '',
-        shopId: shops[0]?.pkId,
-        realCost: ''
+        shopId: shops[0]?.pkId ?? 0,
+        realCost: 0
       }
     )
     setTimeout(() => {

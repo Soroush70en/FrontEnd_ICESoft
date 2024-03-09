@@ -32,7 +32,8 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
     initialValues: {...selectedItem},
     validationSchema: validationSchemaUpdateCostProduct,
     onSubmit: (values) => {
-      editCostProductBarcode({...values, realCost: +values.realCost.replaceAll(',', '')} as ICostProduct, {
+      const cost = values.realCost?.toString() ?? ''
+      editCostProductBarcode({...values, realCost: +(cost.replaceAll(',', ''))} as ICostProduct, {
         onSuccess: (res) => {
           if (res) {
             toast.success('قیمت با موفقیت بروزرسانی شد ');
