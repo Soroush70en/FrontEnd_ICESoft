@@ -3,3 +3,11 @@
 body {
     font-family: Vazir;
 }
+
+.sidebarListMenu .MuiListItem-root .MuiButton-startIcon svg path {
+    fill: rgba(256, 256, 256, 0.3);
+}
+
+.sidebarListMenu .MuiListItem-root:hover .MuiButton-startIcon svg path {
+    fill: white;
+}
