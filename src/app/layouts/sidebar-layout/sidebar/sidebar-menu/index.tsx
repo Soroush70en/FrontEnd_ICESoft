@@ -16,7 +16,12 @@ import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import useTheme from '@mui/material/styles/useTheme';
 import ListSubheader from '@mui/material/ListSubheader';
-import Box from '@mui/material/Box';
+import {
+  ItemWithMenu,
+  ListItemContainer,
+  ListWithMenu,
+  styledMenu
+} from '@/app/layouts/sidebar-layout/sidebar/sidebar-menu/styled.ts';
 
 const SidebarMenu = () => {
   const {closeSidebar} = useContext(SidebarContext);
@@ -31,9 +36,17 @@ const SidebarMenu = () => {
   return (
     <>
       <MenuWrapper>
-        <List component="div">
+        <List
+          component="div"
+        >
           <SubMenuWrapper>
-            <List component="div">
+            <List component="div"
+              subheader={
+                <ListSubheader disableSticky sx={{'&.MuiListSubheader-root': {marginBottom: '1rem'}}}>
+                  <Typography fontSize={'16px'} fontWeight={600}>تنظیمات</Typography>
+                </ListSubheader>
+              }
+              sx={{'& .MuiListItem-root .MuiButton-root': {paddingRight: '5px!important'}}}>
               {(user.roles[0].roleName !== ROlE.USER && user.roles[0].roleName !== ROlE.DEVICE_MANAGER) &&
                 <ListItem>
                   <Button
@@ -79,39 +92,6 @@ const SidebarMenu = () => {
                   disableRipple
                   component={RouterLink}
                   onClick={closeSidebar}
-                  to="/products/brand"
-                  startIcon={<BrandingWatermarkIcon/>}
-                >
-                  برند محصول
-                </Button>
-              </ListItem>
-              <ListItem>
-                <Button
-                  disableRipple
-                  component={RouterLink}
-                  onClick={closeSidebar}
-                  to="/products/type"
-                  startIcon={<BrandingWatermarkIcon/>}
-                >
-                  نوع محصول
-                </Button>
-              </ListItem>
-              <ListItem>
-                <Button
-                  disableRipple
-                  component={RouterLink}
-                  onClick={closeSidebar}
-                  to="/products/"
-                  startIcon={<BrandingWatermarkIcon/>}
-                >
-                  محصولات
-                </Button>
-              </ListItem>
-              <ListItem>
-                <Button
-                  disableRipple
-                  component={RouterLink}
-                  onClick={closeSidebar}
                   to="/aps/"
                   startIcon={<BrandingWatermarkIcon/>}
                 >
@@ -150,8 +130,21 @@ const SidebarMenu = () => {
               <List
                 component="div"
                 subheader={
-                  <ListSubheader disableSticky>
+                  <ListSubheader disableSticky
+                    sx={{
+                      '&.MuiListSubheader-root': {
+                        paddingRight: '3px',
+                        marginBottom: '1rem',
+                        cursor: 'pointer'
+                      }
+                    }}>
+                    {/* <Box width={'100%'} display={'flex'} alignItems={'center'} justifyContent={'space-between'}*/}
+                    {/*  mb={'1rem'} onClick={() => setOpenList(!isOpenList)}>*/}
                     <Typography fontSize={'16px'} fontWeight={600}>محصولات</Typography>
+                    {/* <ItemWithMenu isOpen={isOpenList}>*/}
+                    {/*  <KeyboardArrowDownIcon/>*/}
+                    {/* </ItemWithMenu>*/}
+                    {/* </Box>*/}
                   </ListSubheader>
                 }
                 sx={{'& .MuiListItem-root .MuiButton-root': {paddingRight: '5px!important'}}}
@@ -163,47 +156,22 @@ const SidebarMenu = () => {
                       onClick={closeListSidebar}
                       startIcon={<BrandingWatermarkIcon/>}
                     >
-                      <Box width={'100%'} display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
+                      <ListItemContainer>
                         اطلاعات پایه
-                        <Box sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          transition: 'all .3s ease-in-out',
-                          transform: isOpenList ? 'rotate(180deg)' : 'rotate(0deg)'
-                        }}>
+                        <ItemWithMenu isOpen={isOpenList}>
                           <KeyboardArrowDownIcon/>
-                        </Box>
-                      </Box>
+                        </ItemWithMenu>
+                      </ListItemContainer>
                     </Button>
                   </ListItem>
-                  <List sx={{
-                    '&.MuiList-root': {
-                      padding: '0',
-                      maxHeight: isOpenList ? '100px' : '0px',
-                      overflow: 'hidden',
-                      transition: 'all .3s ease-in-out'
-                    }
-                  }}>
+                  <ListWithMenu isOpen={isOpenList}>
                     <ListItem>
                       <Button
                         disableRipple
+                        component={RouterLink}
                         onClick={closeSidebar}
-                        sx={{
-                          position: 'relative',
-                          marginLeft: '25px',
-                          fontSize: '12px',
-                          padding: '5px 25px',
-                          '&::before': {
-                            content: '""',
-                            position: 'absolute',
-                            top: '50%',
-                            left: '5px',
-                            width: 6,
-                            height: 6,
-                            borderRadius: '50%',
-                            backgroundColor: theme.colors.alpha.trueWhite[30]
-                          }
-                        }}
+                        to="/products/brand"
+                        sx={styledMenu(theme)}
                       >
                         برند محصول
                       </Button>
@@ -211,50 +179,36 @@ const SidebarMenu = () => {
                     <ListItem>
                       <Button
                         disableRipple
+                        component={RouterLink}
                         onClick={closeSidebar}
-                        sx={{
-                          position: 'relative',
-                          marginLeft: '25px',
-                          fontSize: '12px',
-                          padding: '5px 25px',
-                          '&::before': {
-                            content: '""',
-                            position: 'absolute',
-                            top: '50%',
-                            left: '5px',
-                            width: 6,
-                            height: 6,
-                            borderRadius: '50%',
-                            backgroundColor: theme.colors.alpha.trueWhite[30]
-                          }
-                        }}
-                      >
+                        to="/products/type"
+                        sx={styledMenu(theme)}>
                         نوع محصول
                       </Button>
                     </ListItem>
-                  </List>
+                  </ListWithMenu>
                   <ListItem>
                     <Button
                       disableRipple
                       component={RouterLink}
                       onClick={closeSidebar}
-                      to="/products/type"
+                      to="/products"
                       startIcon={<BrandingWatermarkIcon/>}
                     >
                       لیست محصولات
                     </Button>
                   </ListItem>
-                  <ListItem>
-                    <Button
-                      disableRipple
-                      component={RouterLink}
-                      onClick={closeSidebar}
-                      to="/products/type"
-                      startIcon={<BrandingWatermarkIcon/>}
-                    >
-                      قیمت و تخفیف
-                    </Button>
-                  </ListItem>
+                  {/* <ListItem>*/}
+                  {/*  <Button*/}
+                  {/*    disableRipple*/}
+                  {/*    component={RouterLink}*/}
+                  {/*    onClick={closeSidebar}*/}
+                  {/*    to="/products"*/}
+                  {/*    startIcon={<BrandingWatermarkIcon/>}*/}
+                  {/*  >*/}
+                  {/*    قیمت و تخفیف*/}
+                  {/*  </Button>*/}
+                  {/* </ListItem>*/}
                 </SubMenuWrapper>
               </List>
             </List>

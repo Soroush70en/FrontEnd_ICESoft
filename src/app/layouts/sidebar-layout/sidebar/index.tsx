@@ -23,6 +23,9 @@ const Sidebar = () => {
             xs: 'none',
             lg: 'inline-block'
           },
+          overflowY: 'auto',
+          overflowX: 'hidden',
+          // direction: 'rtl',
           position: 'fixed',
           left: 0,
           top: 0,
@@ -35,27 +38,29 @@ const Sidebar = () => {
         }}
       >
         {/* <Scrollbar>*/}
-        <Box mt={3}>
-          <Box
-            mx={2}
-          >
-            <Logo/>
+        <Box width={'100%'}>
+          <Box mt={3}>
+            <Box
+              mx={2}
+            >
+              <Logo/>
+            </Box>
           </Box>
+          <Divider
+            sx={{
+              mt: theme.spacing(3),
+              mx: theme.spacing(2),
+              background: theme.colors.alpha.trueWhite[10]
+            }}
+          />
+          <SidebarMenu/>
+          {/* </Scrollbar>*/}
+          <Divider
+            sx={{
+              background: theme.colors.alpha.trueWhite[10]
+            }}
+          />
         </Box>
-        <Divider
-          sx={{
-            mt: theme.spacing(3),
-            mx: theme.spacing(2),
-            background: theme.colors.alpha.trueWhite[10]
-          }}
-        />
-        <SidebarMenu/>
-        {/* </Scrollbar>*/}
-        <Divider
-          sx={{
-            background: theme.colors.alpha.trueWhite[10]
-          }}
-        />
       </SidebarWrapper>
       <SidebarDrawer
         anchor={theme.direction === 'rtl' ? 'left' : 'right'}
