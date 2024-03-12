@@ -10,7 +10,7 @@ export interface IPagination {
   total: number
 }
 
-export enum ROlE {
+export enum ROLE {
   SUPER_ADMIN = 'SuperAdmin',
   BRAND_MANAGER = 'BrandManager',
   SHOP_MANAGER = 'ShopManager',

@@ -11,7 +11,7 @@ import {MenuWrapper, SubMenuWrapper} from '@/core/styled/sidebar.ts';
 import BrandingWatermarkIcon from '@mui/icons-material/BrandingWatermark';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import {UserContext} from '@/core/context/UserContext.tsx';
-import {ROlE} from '@/core/models';
+import {ROLE} from '@/core/models';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import useTheme from '@mui/material/styles/useTheme';
@@ -47,7 +47,7 @@ const SidebarMenu = () => {
                 </ListSubheader>
               }
               sx={{'& .MuiListItem-root .MuiButton-root': {paddingRight: '5px!important'}}}>
-              {(user.roles[0].roleName !== ROlE.USER && user.roles[0].roleName !== ROlE.DEVICE_MANAGER) &&
+              {(user.roles[0].roleName !== ROLE.USER && user.roles[0].roleName !== ROLE.DEVICE_MANAGER) &&
                 <ListItem>
                   <Button
                     disableRipple
@@ -61,7 +61,7 @@ const SidebarMenu = () => {
                 </ListItem>
               }
               
-              {(user.roles[0].roleName === ROlE.SUPER_ADMIN) &&
+              {(user.roles[0].roleName === ROLE.SUPER_ADMIN) &&
                 <ListItem>
                   <Button
                     disableRipple
@@ -74,7 +74,7 @@ const SidebarMenu = () => {
                   </Button>
                 </ListItem>
               }
-              {(user.roles[0].roleName === ROlE.SUPER_ADMIN || user.roles[0].roleName === ROlE.BRAND_MANAGER) &&
+              {(user.roles[0].roleName === ROLE.SUPER_ADMIN || user.roles[0].roleName === ROLE.BRAND_MANAGER) &&
                 <ListItem>
                   <Button
                     disableRipple
