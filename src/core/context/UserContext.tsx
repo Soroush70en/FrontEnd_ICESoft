@@ -3,19 +3,24 @@ import {ROLE} from '@/core/models';
 
 export const userKey = 'user';
 export const accessToken = 'accessToken';
-
+// 09154383525
 // define interface
 export interface IRole {
+  // ------------------- update role object --------------------
   roleId: string,
   roleName: ROLE,
-  shopName: string
+  brandId: string | null,
+  shopId: string | null,
+  ownerId: string | null,
+  ownerName: string
 }
 
 export interface IUser {
   username: string,
   fullname: string,
   pRoleName: string,
-  roles: IRole[],
+  role: IRole,
+  roles?: IRole[],
   loginId: string,
   token: string
 }

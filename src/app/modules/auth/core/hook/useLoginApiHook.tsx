@@ -21,6 +21,7 @@ import Stack from '@mui/material/Stack';
 import InputLabel from '@mui/material/InputLabel';
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
+import {LoadingContext} from '@/core/context/Loading.tsx';
 
 const UseLoginApiHook = () => {
   // ------------------- variables --------------------
@@ -28,6 +29,7 @@ const UseLoginApiHook = () => {
   const [step, setStep] = React.useState<number>(1);
   const [role, setRole] = React.useState<string>('');
   const {user, setUser} = useContext(UserContext);
+  const {setLoading} = useContext(LoadingContext);
   const navigate = useNavigate();
   // ------------------- mutation --------------------
   const {mutate: loginApi} = useMutation(apis.auth.login);
@@ -47,6 +49,7 @@ const UseLoginApiHook = () => {
     },
     validationSchema: validationSchemaLogin,
     onSubmit: (values: ILogin) => {
+      setLoading(true);
       loginApi({...values} as ILogin, {
         onSuccess: ({data}) => {
           if (data) {
@@ -57,6 +60,7 @@ const UseLoginApiHook = () => {
               setStep(2);
             }
           }
+          setLoading(false)
         }
       });
     }
@@ -67,13 +71,18 @@ const UseLoginApiHook = () => {
       loginId: user.loginId,
       roleId: role
     };
+    setLoading(true);
     selectRoleApi({...payload}, {
       onSuccess: ({data}) => {
-        let person = {...user};
+        let person = {...user, role: user.roles ? user.roles[0] : user.role};
         const otherData = data?.data;
-        person.roles = person.roles.filter((item) => item.roleId === role);
+        console.log(person, 'person')
+        if (!!person.roles) {
+          person.role = person.roles.find((item) => item.roleId === role) ?? user.role;
+        }
         person = {...person, ...otherData};
         setUser({...person});
+        setLoading(false);
         navigate('/');
       }
     });

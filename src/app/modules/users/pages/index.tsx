@@ -48,6 +48,7 @@ const Users = () => {
     brands,
     shops,
     roles,
+    roleList,
     payload,
     setPayload,
     setOpenFilterBox,
@@ -157,7 +158,7 @@ const Users = () => {
         selectedItem={selectedItem as IUserRegister}
         brands={brands}
         shops={shops}
-        roles={roles}
+        roles={roleList}
         onChange={onSubmit}
       />
       <DialogUserUpdate open={openDialogUpdate} setOpenDialog={setOpenDialogUpdate}

@@ -15,11 +15,11 @@ const FilterTable: FC<Props> = ({data, onChangeField, onSend}) => {
   return (
     <Grid container my={'10px'} spacing={2} sx={{alignItems: 'center'}} padding={'0 1rem'}>
       {data?.list?.sort((a: IListFilter, b: IListFilter) => a.order - b.order).map((item: IListFilter, index: number) => (
-        !item.hide.find(row => row === user.roles[0].roleName) &&
+        !item.hide.find(row => row === user.role.roleName) &&
         <Grid item xs={item.size} key={index}>
           <Filter type={item.type} fieldName={item.fieldName} pageName={data.page}
-            value={data.fields[item.fieldName]} params={item.params}
-            onChangeValue={onChangeField}/>
+                  value={data.fields[item.fieldName]} params={item.params}
+                  onChangeValue={onChangeField}/>
         </Grid>
       ))}
       <Grid item xs={1}>

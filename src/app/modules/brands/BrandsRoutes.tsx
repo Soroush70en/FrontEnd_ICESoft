@@ -10,10 +10,10 @@ const BrandsRoutes = () => {
   return (
     <Routes>
       <Route>
-        {(user.roles[0].roleName === ROLE.SUPER_ADMIN) &&
+        {(user.role.roleName === ROLE.SUPER_ADMIN) &&
           <Route path="" element={<Brands/>}></Route>
         }
-        {(user.roles[0].roleName === ROLE.SUPER_ADMIN || user.roles[0].roleName === ROLE.BRAND_MANAGER) &&
+        {(user.role.roleName === ROLE.SUPER_ADMIN || user.role.roleName === ROLE.BRAND_MANAGER) &&
           <Route path="/shops" element={<Shops/>}></Route>
         }
         <Route path="*" element={<Navigate to="/error/404"/>}/>
