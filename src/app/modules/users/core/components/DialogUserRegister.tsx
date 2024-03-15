@@ -20,7 +20,7 @@ import Grid from '@mui/material/Grid';
 import {IBrand} from '@/app/modules/brands/core/model/brand.ts';
 import {validationSchemaUser} from '@/app/modules/users/core/content';
 import {UserContext} from '@/core/context/UserContext.tsx';
-import {ROlE} from '@/core/models';
+import {ROLE} from '@/core/models';
 
 type Props = {
   open: boolean,
@@ -44,6 +44,7 @@ const DialogUserRegister: FC<Props> = ({open, setOpenDialog, selectedItem, brand
     initialValues: {...selectedItem},
     validationSchema: validationSchemaUser,
     onSubmit: (values) => {
+      console.log(values, 'values')
       register({...values} as IUserRegister, {
         onSuccess: (res) => {
           if (res) {
@@ -59,6 +60,25 @@ const DialogUserRegister: FC<Props> = ({open, setOpenDialog, selectedItem, brand
   useEffect(() => {
     formik.setValues(selectedItem);
   }, [selectedItem]);
+  
+  useEffect(() => {
+    if (formik.values.role === ROLE.SUPER_ADMIN) {
+      formik.setFieldValue('brandId', null)
+      formik.setFieldValue('shopId', null)
+    } else if (formik.values.role === ROLE.BRAND_MANAGER) {
+      if (user.role.roleName === ROLE.BRAND_MANAGER) {
+        formik.setFieldValue('brandId', user.role.brandId)
+        formik.setFieldValue('shopId', null)
+      } else {
+        formik.setFieldValue('shopId', null)
+      }
+    } else if (formik.values.role === ROLE.SHOP_MANAGER) {
+      if (user.role.roleName === ROLE.SHOP_MANAGER) {
+        formik.setFieldValue('brandId', user.role.brandId)
+        formik.setFieldValue('shopId', user.role.shopId)
+      }
+    }
+  }, [formik.values.role]);
   
   // ------------------------- dom --------------------------------
   return (
@@ -149,46 +169,50 @@ const DialogUserRegister: FC<Props> = ({open, setOpenDialog, selectedItem, brand
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item xs={12} display={'flex'} gap={'20px'}>
-              <Grid item xs={12} md={6}>
-                <FormControl fullWidth>
-                  <InputLabel id="Fk-Brand-label"> برند</InputLabel>
-                  <Select
-                    id="brandId"
-                    label="برند"
-                    name="brandId"
-                    disabled={user.roles[0].roleName === ROlE.SUPER_ADMIN || user.roles[0].roleName === ROlE.BRAND_MANAGER}
-                    value={formik.values?.brandId}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={formik.touched?.brandId && Boolean(formik.errors?.brandId)}
-                  >
-                    {brands.map((item, index) => (
-                      <MenuItem value={item.pkId} key={index}>{item.title}</MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
+            {
+              (user.role.roleName !== ROLE.SHOP_MANAGER && formik.values?.role !== ROLE.SUPER_ADMIN) &&
+              <Grid item xs={12} display={'flex'} gap={'20px'}>
+                <Grid item xs={12} md={formik.values.role !== ROLE.BRAND_MANAGER ? 6 : 12}>
+                  <FormControl fullWidth>
+                    <InputLabel id="Fk-Brand-label"> برند</InputLabel>
+                    <Select
+                      id="brandId"
+                      label="برند"
+                      name="brandId"
+                      // disabled={user.role.roleName === ROLE.BRAND_MANAGER}
+                      value={formik.values?.brandId}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={formik.touched?.brandId && Boolean(formik.errors?.brandId)}
+                    >
+                      {brands.map((item, index) => (
+                        <MenuItem value={item.pkId} key={index}>{item.title}</MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                </Grid>
+                {formik.values.role !== ROLE.BRAND_MANAGER &&
+                  <Grid item xs={12} md={6}>
+                    <FormControl fullWidth>
+                      <InputLabel id="Fk-Brand-label"> شعبه</InputLabel>
+                      <Select
+                        id="shopId"
+                        label=" شعبه"
+                        name="shopId"
+                        value={formik.values?.shopId}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={formik.touched?.shopId && Boolean(formik.errors?.shopId)}
+                      >
+                        {shops.filter(item => item.fk_Brand === formik.values.brandId).map((item, index) => (
+                          <MenuItem value={item.pkId} key={index}>{item.name}</MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Grid>
+                }
               </Grid>
-              <Grid item xs={12} md={6}>
-                <FormControl fullWidth>
-                  <InputLabel id="Fk-Brand-label"> شعبه</InputLabel>
-                  <Select
-                    id="shopId"
-                    label=" شعبه"
-                    name="shopId"
-                    disabled={user.roles[0].roleName === ROlE.SUPER_ADMIN}
-                    value={formik.values?.shopId}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={formik.touched?.shopId && Boolean(formik.errors?.shopId)}
-                  >
-                    {shops.filter(item => item.fk_Brand === formik.values.brandId).map((item, index) => (
-                      <MenuItem value={item.pkId} key={index}>{item.name}</MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-              </Grid>
-            </Grid>
+            }
             <Grid item xs={12} display={'flex'} gap={'20px'}>
               <Grid item xs={12} md={6}>
                 <TextField

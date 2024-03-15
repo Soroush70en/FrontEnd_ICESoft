@@ -1,7 +1,7 @@
 import {useContext, useEffect, useState} from 'react';
-import {IPagination} from '@/core/models';
+import {IPagination, ROLE} from '@/core/models';
 import {LoadingContext} from '@/core/context/Loading.tsx';
-import {useMutation, useQuery} from '@tanstack/react-query';
+import {useMutation} from '@tanstack/react-query';
 import {apis} from '@/app/modules/users/core/service';
 import {apis as brandsApi} from '@/app/modules/brands/core/service';
 import {IShop} from '@/app/modules/brands/core/model/shop.ts';
@@ -10,6 +10,7 @@ import {initShopPayload} from '@/app/modules/brands/core/content/shop.ts';
 import {initUser, initUsersPayload} from '@/app/modules/users/core/content';
 import {IBrand} from '@/app/modules/brands/core/model/brand.ts';
 import {initBrand} from '@/app/modules/brands/core/content/brand.ts';
+import {UserContext} from '@/core/context/UserContext.tsx';
 
 const useUsersApiHook = () => {
   // ------------------------- variables --------------------------------
@@ -31,15 +32,26 @@ const useUsersApiHook = () => {
   const [users, setUsers] = useState<IUser[] | []>([]);
   const [brands, setBrands] = useState<IBrand[] | []>([]);
   const [shops, setShops] = useState<IShop[] | []>([]);
+  const [roles, setRoles] = useState<IRole[] | []>([]);
+  const [roleList, setRoleList] = useState<IRole[] | []>([]);
   const [payload, setPayload] = useState<IUserPayload>({
     ...initUsersPayload,
     page: paginationModel.page,
     perPage: paginationModel.perPage
   });
+  
+  // ------------------- context --------------------
+  const {user} = useContext(UserContext);
   // ------------------------- apisMethods --------------------------------
   const {mutate: getUsers} = useMutation(apis.user.get);
-  const roles = useQuery({queryKey: ['roleList'], queryFn: apis.role.get}).data?.data?.data ?? []
   const {mutate: getBrands} = useMutation(brandsApi.brands.get);
+  const {mutate: getRoles} = useMutation({
+    mutationFn: apis.role.get,
+    onSuccess: ({data}) => {
+      console.log(data, 'data')
+      setRoles(data?.data)
+    }
+  });
   const {mutate: getShops} = useMutation(brandsApi.shops.get);
   // ------------------------- methods --------------------------------
   const getUsersApi = () => {
@@ -71,6 +83,10 @@ const useUsersApiHook = () => {
     });
   };
   
+  const getRolesApi = () => {
+    setLoading(true);
+    getRoles()
+  }
   const getShopsApi = () => {
     setLoading(true);
     const payload = {
@@ -86,10 +102,35 @@ const useUsersApiHook = () => {
     });
   };
   const register = () => {
-    setSelectedItem({...initUser, brandId: brands[0].pkId, shopId: shops[0].pkId, role: roles[0].roleName});
+    let roleListFiltered: IRole[] | [] = []
+    let brandId: string | null = null;
+    let shopId: string | null = null;
+    setRoleListFiltered(user.role.roleName)
+    setRoleList(roleListFiltered)
+    setSelectedItem({...initUser, brandId: brandId, shopId: shopId, role: roleListFiltered[0].roleName});
     setTimeout(() => {
       setOpenDialog(true);
     }, 500);
+    
+    function setRoleListFiltered(roleName: string) {
+      switch (roleName) {
+        case ROLE.SUPER_ADMIN:
+          roleListFiltered = roles.filter((item: IRole) => item.roleName !== ROLE.SUPER_ADMIN)
+          break;
+        case ROLE.BRAND_MANAGER:
+          roleListFiltered = roles.filter((item: IRole) => item.roleName !== ROLE.SUPER_ADMIN && item.roleName !== ROLE.BRAND_MANAGER)
+          brandId = user.role.brandId
+          break;
+        case ROLE.SHOP_MANAGER:
+          roleListFiltered = roles.filter((item: IRole) => item.roleName !== ROLE.SUPER_ADMIN && item.roleName !== ROLE.BRAND_MANAGER && item.roleName !== typeof ROLE.SHOP_MANAGER)
+          brandId = user.role.brandId;
+          shopId = user.role.shopId
+          break;
+        default:
+          roleListFiltered = roles
+          break;
+      }
+    }
   };
   
   const addRole = (item: IUser) => {
@@ -139,6 +180,7 @@ const useUsersApiHook = () => {
     getUsersApi();
     getBrandsApi();
     getShopsApi();
+    getRolesApi()
   }, [paginationModel.page]);
   
   return {
@@ -152,6 +194,7 @@ const useUsersApiHook = () => {
     brands,
     shops,
     roles,
+    roleList,
     payload,
     setPayload,
     setOpenFilterBox,

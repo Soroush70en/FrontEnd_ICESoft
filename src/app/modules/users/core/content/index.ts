@@ -23,10 +23,10 @@ export const validationSchemaUser = yup.object({
     .required('وارد کردن نقش الزامی است'),
   brandId: yup
     .number()
-    .required('وارد کردن برند الزامی است'),
+    .nullable(),
   shopId: yup
     .number()
-    .required('وارد کردن شعبه الزامی است'),
+    .nullable(),
   password: yup
     .string()
     .required('وارد کردن رمز عبور الزامی است'),
