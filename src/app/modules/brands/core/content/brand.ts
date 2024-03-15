@@ -2,7 +2,6 @@ import {IHeaderCell} from '@/core/components/table-list/model.ts';
 import * as yup from 'yup';
 
 export const validationSchemaBrand = yup.object({
-  itemCode: yup.string(),
   title: yup.string().required('وارد کردن عنوان الزامی است'),
   description: yup.string().required('وارد کردن حوزه خدماتت الزامی است'),
   state: yup.boolean()

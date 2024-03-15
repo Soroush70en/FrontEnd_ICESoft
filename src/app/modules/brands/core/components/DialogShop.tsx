@@ -93,20 +93,6 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
         <DialogContent dividers>
           <Grid container spacing={'20px'} alignItems={'center'}>
             <Grid item xs={12} display={'flex'} gap={'20px'}>
-              {mode === 'Insert' && (
-                <Grid item xs={12} lg={6}>
-                  <TextField
-                    id="itemCode"
-                    color="secondary"
-                    variant="outlined"
-                    label="کدینگ"
-                    name="itemCode"
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={formik.touched.itemCode && Boolean(formik.errors.itemCode)}
-                    helperText={formik.touched.itemCode && formik.errors.itemCode}/>
-                </Grid>
-              )}
               <Grid item xs={12} lg={6}>
                 <TextField
                   id="name"
@@ -120,8 +106,6 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
                   error={formik.touched.name && Boolean(formik.errors.name)}
                   helperText={formik.touched.name && formik.errors.name}/>
               </Grid>
-            </Grid>
-            <Grid item xs={12} display={'flex'} gap={'20px'}>
               <Grid item xs={12} lg={6}>
                 <FormControl fullWidth>
                   <InputLabel id="Fk-Brand-label"> برند</InputLabel>
@@ -140,6 +124,8 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
                   </Select>
                 </FormControl>
               </Grid>
+            </Grid>
+            <Grid item xs={12} display={'flex'} gap={'20px'}>
               <Grid item xs={12} lg={6}>
                 <TextField
                   id="manager"
@@ -153,8 +139,6 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
                   error={formik.touched.manager && Boolean(formik.errors.manager)}
                   helperText={formik.touched.manager && formik.errors.manager}/>
               </Grid>
-            </Grid>
-            <Grid item xs={12} display={'flex'} gap={'20px'}>
               <Grid item xs={12} lg={6}>
                 <TextField
                   id="phone"
@@ -168,14 +152,14 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
                   error={formik.touched.phone && Boolean(formik.errors.phone)}
                   helperText={formik.touched.phone && formik.errors.phone}/>
               </Grid>
-              <Grid item xs={12} lg={6} alignItems={'center'}>
-                <FormLabel>وضعیت شعبه</FormLabel>
-                <Switch
-                  defaultChecked={formik.values.state}
-                  name="state"
-                  value={formik.values.state}
-                  onChange={formik.handleChange}/>
-              </Grid>
+            </Grid>
+            <Grid item xs={12} lg={6} alignItems={'center'}>
+              <FormLabel>وضعیت شعبه</FormLabel>
+              <Switch
+                defaultChecked={formik.values.state}
+                name="state"
+                value={formik.values.state}
+                onChange={formik.handleChange}/>
             </Grid>
             <Grid item xs={12}>
               <TextField

@@ -4,7 +4,6 @@ import * as yup from 'yup';
 export const validationSchemaShop = yup.object({
   name: yup.string()
     .required('وارد کردن نام شعبه الزامی است'),
-  itemCode: yup.string(),
   fk_Brand: yup.number()
     .required('انتخاب کردن  برند الزامی است'),
   manager: yup.string()

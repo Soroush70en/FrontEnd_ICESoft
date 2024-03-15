@@ -81,20 +81,6 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
           <Grid container alignItems={'center'} spacing={'20px'}>
             <Grid item xs={12} display={'flex'} gap={'20px'}>
               <Grid item xs={12} md={6}>
-                {mode === 'Insert' && (
-                  <TextField
-                    id="itemCode"
-                    color="secondary"
-                    variant="outlined"
-                    label="کدینگ"
-                    name="itemCode"
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={formik.touched.itemCode && Boolean(formik.errors.itemCode)}
-                    helperText={formik.touched.itemCode && formik.errors.itemCode}/>
-                )}
-              </Grid>
-              <Grid item xs={12} md={6}>
                 <TextField
                   id="title"
                   color="secondary"
@@ -106,6 +92,14 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
                   onBlur={formik.handleBlur}
                   error={formik.touched.title && Boolean(formik.errors.title)}
                   helperText={formik.touched.title && formik.errors.title}/>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <FormLabel>وضعیت</FormLabel>
+                <Switch
+                  defaultChecked={formik.values.state}
+                  name="state"
+                  value={formik.values.state}
+                  onChange={formik.handleChange}/>
               </Grid>
             </Grid>
             <Grid item xs={12}>
@@ -122,14 +116,6 @@ const DialogBrand: FC<Props> = ({open, setOpenDialog, mode, selectedItem, onChan
                 onBlur={formik.handleBlur}
                 error={formik.touched.description && Boolean(formik.errors.description)}
                 helperText={formik.touched.description && formik.errors.description}/>
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <FormLabel>وضعیت</FormLabel>
-              <Switch
-                defaultChecked={formik.values.state}
-                name="state"
-                value={formik.values.state}
-                onChange={formik.handleChange}/>
             </Grid>
           </Grid>
         </DialogContent>
