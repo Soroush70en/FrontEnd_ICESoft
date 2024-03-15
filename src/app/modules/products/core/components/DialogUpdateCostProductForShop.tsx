@@ -13,7 +13,7 @@ import {toast} from 'react-toastify';
 import Typography from '@mui/material/Typography';
 import {ICostProductForShop, IUpdateCostProductForShop} from '@/app/modules/products/core/model/product.ts';
 import Grid from '@mui/material/Grid';
-import {validationSchemaUpdateCostProductForShop} from '@/app/modules/products/core/content/product.ts';
+import {validationSchemaUpdateCostProductForShop} from '@/app/modules/products/core/content/updateProduct.ts';
 import {IShop} from '@/app/modules/brands/core/model/shop.ts';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';

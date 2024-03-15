@@ -18,6 +18,7 @@ import DialogActions from '@mui/material/DialogActions';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
+import SellIcon from '@mui/icons-material/Sell';
 
 // in base theme
 import TableList from '@/core/components/table-list';
@@ -102,15 +103,11 @@ const Product = () => {
     setDeleteDialog,
     deleteItem,
     showDialogDelete,
-    showDialogCostProduct,
-    showDialogDiscountProduct,
     showDialogProductShop,
     showUploadInsertProduct,
     showUploadCostProduct,
     showUploadDiscountProduct,
     showUploadOptionProduct,
-    showDialogCostProductShop,
-    showDialogDiscountProductShop,
     onSubmit,
     showUpdateDialog,
     showDialogFeature,
@@ -137,52 +134,27 @@ const Product = () => {
           <Typography variant={'h3'} color={'secondary'}>محصولات</Typography>
           <Box display={'flex'} justifyContent={'flex-start'} flexWrap={'wrap'} gap={'1rem'}>
             <Button variant="contained" size={'small'} color={'primary'}
-              onClick={addProduct}>
+                    onClick={addProduct}>
               افزودن محصول جدید
             </Button>
             
             <Button variant="contained" size={'small'} color={'secondary'}
-              onClick={showDialogProductShop}>
-              تخصیص محصول به شعبه
-            </Button>
-            
-            <Button variant="contained" size={'small'} color={'secondary'}
-              onClick={showDialogCostProductShop}>
-              ویرایش قیمت محصول شعبه
-            </Button>
-            
-            <Button variant="contained" size={'small'} color={'secondary'}
-              onClick={showDialogDiscountProductShop}>
-              ویرایش تخفیف محصول شعبه
-            </Button>
-            
-            <Button variant="contained" size={'small'} color={'secondary'}
-              onClick={showDialogCostProduct}>
-              تخصیص قیمت به محصول
-            </Button>
-            
-            <Button variant="contained" size={'small'} color={'secondary'}
-              onClick={showDialogDiscountProduct}>
-              تخصیص تخفیف به محصول
-            </Button>
-            
-            <Button variant="contained" size={'small'} color={'secondary'}
-              onClick={showUploadInsertProduct}>
+                    onClick={showUploadInsertProduct}>
               آپلود اکسل ایجاد محصول
             </Button>
             
             <Button variant="contained" size={'small'} color={'secondary'}
-              onClick={showUploadCostProduct}>
+                    onClick={showUploadCostProduct}>
               آپلود اکسل آپدیت قیمت ها
             </Button>
             
             <Button variant="contained" size={'small'} color={'secondary'}
-              onClick={showUploadDiscountProduct}>
+                    onClick={showUploadDiscountProduct}>
               آپلود اکسل آپدیت تخیف ها
             </Button>
             
             <Button variant="contained" size={'small'} color={'secondary'}
-              onClick={showUploadOptionProduct}>
+                    onClick={showUploadOptionProduct}>
               آپلود اکسل آپدیت آپشن ها
             </Button>
           
@@ -191,7 +163,7 @@ const Product = () => {
         <Card>
           <FilterIcon openFilterBox={openFilterBox} setOpenFilterBox={setOpenFilterBox}/>
           <Box maxHeight={openFilterBox ? '500px' : '0px'} overflow={'hidden'}
-            sx={{transition: 'all 0.5s ease-in-out'}}>
+               sx={{transition: 'all 0.5s ease-in-out'}}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getProductsApi}/>
           </Box>
           <CardContent>
@@ -201,7 +173,7 @@ const Product = () => {
                   <TableRow key={item.pkId}>
                     <TableCell
                       align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
-                    <TableCell align="center">{item.itemCode}</TableCell>
+                    {/*<TableCell align="center">{item.itemCode}</TableCell>*/}
                     <TableCell align="center">{item.barcode}</TableCell>
                     <TableCell align="center">{item.productName}</TableCell>
                     <TableCell align="center">{item.brandName}</TableCell>
@@ -221,21 +193,29 @@ const Product = () => {
                     <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
                       <Grid container spacing={'10px'}>
-                        <Grid item sm={6} lg={4}>
+                        <Grid item sm={6} lg={3}>
                           <Tooltip arrow title="ویرایش محصول">
                             <IconButton color="secondary" onClick={() => showUpdateDialog(item)}>
                               <EditIcon/>
                             </IconButton>
                           </Tooltip>
                         </Grid>
-                        <Grid item sm={6} lg={4}>
+                        <Grid item sm={6} lg={3}>
                           <Tooltip arrow title="اضافه کردن ویژگی">
                             <IconButton color="secondary" onClick={() => showDialogFeature(item)}>
                               <AutoFixHighIcon/>
                             </IconButton>
                           </Tooltip>
                         </Grid>
-                        <Grid item sm={6} lg={4}>
+                        <Grid item sm={6} lg={3}>
+                          <Tooltip arrow title="تخصیص محصول به شعبه">
+                            <IconButton color="secondary" disabled={!!item.shopId}
+                                        onClick={() => showDialogProductShop(item)}>
+                              <SellIcon/>
+                            </IconButton>
+                          </Tooltip>
+                        </Grid>
+                        <Grid item sm={6} lg={3}>
                           <Tooltip arrow title="حذف محصول">
                             <IconButton color="secondary" onClick={() => showDialogDelete(item)}>
                               <DeleteIcon/>
@@ -255,61 +235,61 @@ const Product = () => {
                 {products.length > 0 &&
                   <Box position={'relative'}>
                     <CustomPagination pageCount={pageCount} pagination={paginationModel}
-                      onChangePage={onchangePagination}/>
+                                      onChangePage={onchangePagination}/>
                   </Box>}
               </Box>}
           </CardContent>
         </Card>
       </Box>
       <DialogProduct open={openDialog} setOpenDialog={setOpenDialog}
-        selectedItem={selectedItem as IProduct}
-        productsType={productsType}
-        productsBrand={productsBrand}
-        onChange={onSubmit}
+                     selectedItem={selectedItem as IProduct}
+                     productsType={productsType}
+                     productsBrand={productsBrand}
+                     onChange={onSubmit}
       />
       <DialogUpdateProduct open={openUpdateDialog} setOpenDialog={setOpenUpdateDialog}
-        selectedItem={selectedItem as IUpdateProductProfile} onChange={onSubmit}/>
+                           selectedItem={selectedItem as IUpdateProductProfile} onChange={onSubmit}/>
       
       <DialogUpdateFeature open={openFeatureDialog} setOpenDialog={setOpenFeatureDialog}
-        selectedItem={selectedItem as IFeatureProduct} onChange={onSubmit}/>
+                           selectedItem={selectedItem as IFeatureProduct} onChange={onSubmit}/>
       
       <DialogUpdateCostProduct open={openUpdateCostProductDialog} setOpenDialog={setOpenUpdateCostProductDialog}
-        selectedItem={selectedItem as ICostProduct} onChange={onSubmit}/>
+                               selectedItem={selectedItem as ICostProduct} onChange={onSubmit}/>
       
       <DialogUpdateDiscountProduct open={openUpdateDiscountProductDialog}
-        setOpenDialog={setOpenUpdateDiscountProductDialog}
-        selectedItem={selectedItem as IDiscountProduct} onChange={onSubmit}/>
+                                   setOpenDialog={setOpenUpdateDiscountProductDialog}
+                                   selectedItem={selectedItem as IDiscountProduct} onChange={onSubmit}/>
       
       <DialogInsertCostProductForShop open={openInsertCostProductShopDialog}
-        setOpenDialog={setOpenInsertCostProductShopDialog}
-        selectedItem={selectedItem as IInsertCostProductForShop} shops={shops}
-        onChange={onSubmit}/>
+                                      setOpenDialog={setOpenInsertCostProductShopDialog}
+                                      selectedItem={selectedItem as IInsertCostProductForShop} shops={shops}
+                                      onChange={onSubmit}/>
       
       <DialogUpdateCostProductForShop open={openUpdateCostProductForShop}
-        setOpenDialog={setOpenUpdateCostProductForShop}
-        selectedItem={selectedItem as ICostProductForShop} shops={shops}
-        onChange={onSubmit}/>
+                                      setOpenDialog={setOpenUpdateCostProductForShop}
+                                      selectedItem={selectedItem as ICostProductForShop} shops={shops}
+                                      onChange={onSubmit}/>
       
       <DialogUpdateDiscountProductForShop open={openUpdateDiscountProductForShop}
-        setOpenDialog={setOpenUpdateDiscountProductForShop}
-        selectedItem={selectedItem as IDiscountProductForShop} shops={shops}
-        onChange={onSubmit}/>
+                                          setOpenDialog={setOpenUpdateDiscountProductForShop}
+                                          selectedItem={selectedItem as IDiscountProductForShop} shops={shops}
+                                          onChange={onSubmit}/>
       
       <UploadFileDialog open={openUploadInsertProduct} setOpenDialog={setOpenUploadInsertProduct} setFile={setFile}
-        link={`${baseUrl}/Product/GetProductInsertTemplateExcel`}
-        onChange={onSubmit}/>
+                        link={`${baseUrl}/Product/GetProductInsertTemplateExcel`}
+                        onChange={onSubmit}/>
       
       <UploadFileDialog open={openUploadCostProduct} setOpenDialog={setOpenUploadCostProduct} setFile={setFile}
-        link={`${baseUrl}/Product/GetProductUpdateCostTemplateExcel`}
-        onChange={onSubmit}/>
+                        link={`${baseUrl}/Product/GetProductUpdateCostTemplateExcel`}
+                        onChange={onSubmit}/>
       
       <UploadFileDialog open={openUploadDiscountProduct} setOpenDialog={setOpenUploadDiscountProduct} setFile={setFile}
-        link={`${baseUrl}/Product/GetProductUpdateDiscartTemplateExcel`}
-        onChange={onSubmit}/>
+                        link={`${baseUrl}/Product/GetProductUpdateDiscartTemplateExcel`}
+                        onChange={onSubmit}/>
       
       <UploadFileDialog open={openUploadOptionProduct} setOpenDialog={setOpenUploadOptionProduct} setFile={setFile}
-        link={`${baseUrl}/Product/GetProductUpdateOptionTemplateExcel`}
-        onChange={onSubmit}/>
+                        link={`${baseUrl}/Product/GetProductUpdateOptionTemplateExcel`}
+                        onChange={onSubmit}/>
       
       <Dialog
         sx={{'& .MuiDialog-paper': {width: '350px'}}}
@@ -332,7 +312,7 @@ const Product = () => {
       </Dialog>
     </Container>
   )
-  ;
+    ;
   
 };
 

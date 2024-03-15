@@ -13,7 +13,7 @@ import {toast} from 'react-toastify';
 import Typography from '@mui/material/Typography';
 import {ICostProduct} from '@/app/modules/products/core/model/product.ts';
 import Grid from '@mui/material/Grid';
-import {validationSchemaUpdateCostProduct} from '@/app/modules/products/core/content/product.ts';
+import {validationSchemaUpdateCostProduct} from '@/app/modules/products/core/content/updateProduct.ts';
 import {changeToLocalString} from '@/core/helper';
 
 type Props = {

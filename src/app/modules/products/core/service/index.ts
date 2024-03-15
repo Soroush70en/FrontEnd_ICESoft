@@ -16,6 +16,9 @@ export const apis = {
     getByShopId: (data: IProductPayload) => {
       return apiService.post('Product/GetProductByShopIds', data);
     },
+    getByExistShopId: (data: IProductPayload) => {
+      return apiService.post('Product/GetProductByExistShopId', data);
+    },
     create: (payload: IProduct) => {
       return apiService.post('Product/InsertProducts', [payload]);
     },

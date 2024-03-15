@@ -212,11 +212,11 @@ const useProductApiHook = () => {
       setOpenUpdateDiscountProductDialog(true);
     }, 500);
   }
-  const showDialogProductShop = () => {
+  const showDialogProductShop = (item: IProduct) => {
     setSelectedItem(
       {
-        barcode: '',
-        shopId: shops[0]?.pkId ?? 0,
+        barcode: item.barcode,
+        shopId: item.shopId,
         realCost: 0,
         discart: 0
       }

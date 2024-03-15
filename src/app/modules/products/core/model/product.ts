@@ -34,7 +34,7 @@ export interface IProduct {
 export interface IProductPayload {
   brandId: null | number,
   shopId: null | number,
-  itemCode: string | null,
+  itemCode?: string | null,
   typeId: null | number,
   tempId: null | number,
   productName: null | string,

@@ -86,48 +86,6 @@ export const validationSchemaUpdateProduct = yup.object({
     .boolean()
 });
 
-export const validationSchemaUpdateCostProduct = yup.object({
-  barcode: yup
-    .string()
-    .required('وارد کردن بارکد الزامی است'),
-  realCost: yup
-    .string()
-    .required('وارد کردن قیمت الزامی است')
-});
-
-export const validationSchemaUpdateCostProductForShop = yup.object({
-  shopId: yup
-    .number()
-    .required('وارد کردن شعبه الزامی است'),
-  barcode: yup
-    .string()
-    .required('وارد کردن بارکد الزامی است'),
-  realCost: yup
-    .string()
-    .required('وارد کردن قیمت الزامی است')
-});
-
-export const validationSchemaUpdateDiscountProduct = yup.object({
-  barcode: yup
-    .string()
-    .required('وارد کردن بارکد الزامی است'),
-  discart: yup
-    .string()
-    .required('وارد کردن تخفیف الزامی است')
-});
-
-export const validationSchemaUpdateDiscountProductForShop = yup.object({
-  shopId: yup
-    .number()
-    .required('وارد کردن شعبه الزامی است'),
-  barcode: yup
-    .string()
-    .required('وارد کردن بارکد الزامی است'),
-  discart: yup
-    .string()
-    .required('وارد کردن تخفیف الزامی است')
-});
-
 export const validationSchemaInsertCostProductShop = yup.object({
   barcode: yup
     .string()
@@ -148,11 +106,11 @@ export const ProductTableHeader: IHeaderCell[] = [
     label: 'ردیف',
     textAlign: 'center'
   },
-  {
-    id: 'itemCode',
-    label: 'کدینگ',
-    textAlign: 'center'
-  },
+  // {
+  //   id: 'itemCode',
+  //   label: 'کدینگ',
+  //   textAlign: 'center'
+  // },
   {
     id: 'barcode',
     label: 'بارکد',
