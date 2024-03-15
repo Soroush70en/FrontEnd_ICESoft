@@ -359,7 +359,84 @@
         },
         "size": 2,
         "hide": [
-          "BrandManager"
+          "ShopManager"
+        ],
+        "order": 5
+      },
+      {
+        "fieldName": "typeId",
+        "type": "SELECT",
+        "params": {
+          "title": null,
+          "state": true
+        },
+        "size": 2,
+        "hide": [],
+        "order": 6
+      },
+      {
+        "fieldName": "state",
+        "type": "SELECT",
+        "params": {},
+        "size": 2,
+        "hide": [],
+        "order": 7
+      }
+    ]
+  },
+  {
+    "page": "updateProduct",
+    "fields": {
+      "name": "",
+      "barcode": "",
+      "brandId": "",
+      "shopId": "",
+      "typeId": "",
+      "state": true
+    },
+    "list": [
+      {
+        "fieldName": "name",
+        "type": "INPUT",
+        "params": {},
+        "size": 2,
+        "hide": [],
+        "order": 1
+      },
+      {
+        "fieldName": "barcode",
+        "type": "INPUT",
+        "params": {},
+        "size": 2,
+        "hide": [],
+        "order": 2
+      },
+      {
+        "fieldName": "brandId",
+        "type": "SELECT",
+        "params": {
+          "title": null,
+          "itemCode": null,
+          "state": true
+        },
+        "size": 2,
+        "hide": [
+          "BrandManager",
+          "ShopManager"
+        ],
+        "order": 3
+      },
+      {
+        "fieldName": "shopId",
+        "type": "SELECT",
+        "params": {
+          "name": null,
+          "itemCode": null,
+          "state": true
+        },
+        "size": 2,
+        "hide": [
+          "ShopManager"
         ],
         "order": 4
       },
@@ -380,7 +457,7 @@
         "params": {},
         "size": 2,
         "hide": [],
-        "order": 7
+        "order": 6
       }
     ]
   },
