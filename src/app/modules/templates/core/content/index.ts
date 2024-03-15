@@ -33,6 +33,11 @@ export const TemplateTableHeader: IHeaderCell[] = [
     textAlign: 'center'
   },
   {
+    id: 'preview',
+    label: 'پیش نمایش عکس',
+    textAlign: 'center'
+  },
+  {
     id: 'name',
     label: 'نام',
     textAlign: 'center'

@@ -60,7 +60,7 @@ const Templates = () => {
         <Card>
           <FilterIcon openFilterBox={openFilterBox} setOpenFilterBox={setOpenFilterBox}/>
           <Box maxHeight={openFilterBox ? '500px' : '0px'} overflow={'hidden'}
-            sx={{transition: 'all 0.5s ease-in-out'}}>
+               sx={{transition: 'all 0.5s ease-in-out'}}>
             <FilterTable data={dataFilter} onChangeField={onChangeFilter} onSend={getTemplatesApi}/>
           </Box>
           <CardContent>
@@ -70,6 +70,12 @@ const Templates = () => {
                   <TableRow key={item.pkId}>
                     <TableCell
                       align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
+                    <TableCell align="center">
+                      <Box width={30} height={30} borderRadius={'5px'} display={'flex'} alignItems={'center'}
+                           justifyContent={'center'}>
+                        <img src={`data:image/png;base64,${item.preview}`} alt={'template image'}/>
+                      </Box>
+                    </TableCell>
                     <TableCell align="center">{item.name}</TableCell>
                     <TableCell align="center">{item.model.brand}</TableCell>
                     <TableCell align="center">{item.model.title}</TableCell>
@@ -86,7 +92,7 @@ const Templates = () => {
             {templates.length > 0 &&
               <Box position={'relative'}>
                 <CustomPagination pageCount={pageCount} pagination={paginationModel}
-                  onChangePage={onchangePagination}/>
+                                  onChangePage={onchangePagination}/>
               </Box>}
           </CardContent>
         </Card>
