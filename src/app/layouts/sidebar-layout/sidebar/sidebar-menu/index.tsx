@@ -58,7 +58,7 @@ const SidebarMenu = () => {
                     </ListSubheader>
                   }
                   sx={{'& .MuiListItem-root .MuiButton-root': {paddingRight: '5px!important'}}}>
-              {(user.roles[0].roleName !== ROLE.USER && user.roles[0].roleName !== ROLE.DEVICE_MANAGER) &&
+              {(user.role.roleName !== ROLE.USER && user.role.roleName !== ROLE.DEVICE_MANAGER) &&
                 <ListItem>
                   <Button
                     disableRipple
@@ -71,8 +71,7 @@ const SidebarMenu = () => {
                   </Button>
                 </ListItem>
               }
-              
-              {(user.roles[0].roleName === ROLE.SUPER_ADMIN) &&
+              {(user.role.roleName === ROLE.SUPER_ADMIN) &&
                 <ListItem>
                   <Button
                     disableRipple
@@ -85,7 +84,7 @@ const SidebarMenu = () => {
                   </Button>
                 </ListItem>
               }
-              {(user.roles[0].roleName === ROLE.SUPER_ADMIN || user.roles[0].roleName === ROLE.BRAND_MANAGER) &&
+              {(user.role.roleName === ROLE.SUPER_ADMIN || user.role.roleName === ROLE.BRAND_MANAGER) &&
                 <ListItem>
                   <Button
                     disableRipple
@@ -124,20 +123,22 @@ const SidebarMenu = () => {
               sx={{'& .MuiListItem-root .MuiButton-root': {paddingRight: '5px!important'}}}
             >
               <SubMenuWrapper>
-                <ListItem>
-                  <Button
-                    disableRipple
-                    onClick={closeListSidebar}
-                    startIcon={<BasicInformationIcon/>}
-                  >
-                    <ListItemContainer>
-                      اطلاعات پایه
-                      <ItemWithMenu isOpen={isOpenList}>
-                        <KeyboardArrowDownIcon/>
-                      </ItemWithMenu>
-                    </ListItemContainer>
-                  </Button>
-                </ListItem>
+                {(user.role.roleName !== ROLE.SHOP_MANAGER) &&
+                  <ListItem>
+                    <Button
+                      disableRipple
+                      onClick={closeListSidebar}
+                      startIcon={<BasicInformationIcon/>}
+                    >
+                      <ListItemContainer>
+                        اطلاعات پایه
+                        <ItemWithMenu isOpen={isOpenList}>
+                          <KeyboardArrowDownIcon/>
+                        </ItemWithMenu>
+                      </ListItemContainer>
+                    </Button>
+                  </ListItem>
+                }
                 <ListWithMenu isOpen={isOpenList}>
                   <ListItem>
                     <Button
@@ -166,7 +167,7 @@ const SidebarMenu = () => {
                     disableRipple
                     component={RouterLink}
                     onClick={closeSidebar}
-                    to="/products"
+                    to="/products/list"
                     startIcon={<ProductsIcon/>}
                   >
                     لیست محصولات
@@ -177,7 +178,7 @@ const SidebarMenu = () => {
                     disableRipple
                     component={RouterLink}
                     onClick={closeSidebar}
-                    to="/products"
+                    to="/products/update"
                     startIcon={<PriceIcon/>}
                   >
                     قیمت و تخفیف
@@ -230,7 +231,7 @@ const SidebarMenu = () => {
                   to="/templates/"
                   startIcon={<TemplatesIcon/>}
                 >
-                  تمپلیت ها
+                  قالب ها
                 </Button>
               </ListItem>
             </List>
