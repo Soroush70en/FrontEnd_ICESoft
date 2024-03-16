@@ -11,6 +11,8 @@ const useTemplateApiHook = () => {
   // ------------------------- variables --------------------------------
   const {setLoading} = useContext(LoadingContext);
   const [openFilterBox, setOpenFilterBox] = useState<boolean>(false);
+  const [openDialogImage, setOpenDialogImage] = useState<boolean>(false);
+  const [image, setImage] = useState<string>('');
   const [paginationModel, setPaginationModel] = useState<IPagination>({
     page: 1,
     perPage: 10,
@@ -43,6 +45,10 @@ const useTemplateApiHook = () => {
     });
   };
   
+  const showDialog = (image: string) => {
+    setImage(image)
+    setOpenDialogImage(true);
+  }
   
   const dataFilter = DataFilterFile.find(item => item.page === 'template');
   
@@ -53,14 +59,18 @@ const useTemplateApiHook = () => {
   
   return {
     openFilterBox,
+    openDialogImage,
+    image,
     pageCount,
     templates,
     payload,
     setPayload,
+    setOpenDialogImage,
     setOpenFilterBox,
     dataFilter,
     paginationModel,
     setPaginationModel,
+    showDialog,
     getTemplatesApi
   };
 };
