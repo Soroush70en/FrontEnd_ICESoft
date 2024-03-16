@@ -60,7 +60,7 @@ const DialogUpdateProduct: FC<Props> = ({open, setOpenDialog, selectedItem, onCh
         <DialogTitle>
           <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
             <Typography variant={'button'}>
-              {`ویرایش محصول${selectedItem.productName}`}
+              {` ویرایش محصول ${selectedItem.productName}`}
             </Typography>
           </Box>
         </DialogTitle>

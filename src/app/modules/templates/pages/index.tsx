@@ -21,6 +21,7 @@ import {TemplateTableHeader} from '@/app/modules/templates/core/content';
 import Typography from '@mui/material/Typography';
 import {HeaderPage} from '@/core/styled';
 import FilterIcon from '@/core/components/filter/FilterIcon.tsx';
+import DialogPreviewImage from '@/app/modules/templates/core/components/DialogPreviewImage.tsx';
 
 
 const Templates = () => {
@@ -28,14 +29,18 @@ const Templates = () => {
   // ------------------------- useHook --------------------------------
   const {
     openFilterBox,
-    templates,
+    openDialogImage,
+    image,
     pageCount,
+    templates,
     payload,
     setPayload,
+    setOpenDialogImage,
     setOpenFilterBox,
     dataFilter,
     paginationModel,
     setPaginationModel,
+    showDialog,
     getTemplatesApi
   } = useTemplateApiHook();
   
@@ -55,7 +60,7 @@ const Templates = () => {
     <Container maxWidth="xl">
       <Box padding={'2rem 0'}>
         <HeaderPage>
-          <Typography variant={'h3'} color={'secondary'}>تمپلیت ها</Typography>
+          <Typography variant={'h3'} color={'secondary'}>قالب ها</Typography>
         </HeaderPage>
         <Card>
           <FilterIcon openFilterBox={openFilterBox} setOpenFilterBox={setOpenFilterBox}/>
@@ -71,9 +76,10 @@ const Templates = () => {
                     <TableCell
                       align="center">{getRowPerItem(index, paginationModel.page, paginationModel.perPage)}</TableCell>
                     <TableCell align="center">
-                      <Box width={30} height={30} borderRadius={'5px'} display={'flex'} alignItems={'center'}
-                           justifyContent={'center'}>
-                        <img src={`data:image/png;base64,${item.preview}`} alt={'template image'}/>
+                      <Box width={'100%'} borderRadius={'5px'} display={'flex'} alignItems={'center'}
+                           justifyContent={'center'} sx={{cursor: 'pointer'}} onClick={() => showDialog(item.preview)}>
+                        <img width={80} height={80} src={`data:image/png;base64,${item.preview}`}
+                             alt={'template image'}/>
                       </Box>
                     </TableCell>
                     <TableCell align="center">{item.name}</TableCell>
@@ -96,6 +102,7 @@ const Templates = () => {
               </Box>}
           </CardContent>
         </Card>
+        <DialogPreviewImage open={openDialogImage} setOpenDialog={setOpenDialogImage} image={image}/>
       </Box>
     </Container>
   );

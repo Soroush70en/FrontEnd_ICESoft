@@ -67,7 +67,7 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
         <DialogTitle>
           <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
             <Typography variant={'button'}>
-              {`ثبت قیمت محصول ${selectedItem.barcode}`}
+              {` ثبت قیمت محصول با بارکد ${selectedItem.barcode} `}
             </Typography>
           </Box>
         </DialogTitle>

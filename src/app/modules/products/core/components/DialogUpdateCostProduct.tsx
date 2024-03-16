@@ -84,7 +84,6 @@ const DialogUpdateCostProduct: FC<Props> = ({open, setOpenDialog, selectedItem, 
                 <Grid item xs={12} md={6}>
                   <TextField
                     id="realCost"
-                    type={'number'}
                     color="secondary"
                     variant="outlined"
                     label="قیمت"

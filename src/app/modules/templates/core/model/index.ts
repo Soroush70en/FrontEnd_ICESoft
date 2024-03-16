@@ -8,7 +8,7 @@ export interface IModel {
 export interface ITemplate {
   pkId?: number,
   name: string,
-  preview: number,
+  preview: string,
   model: IModel
   state: boolean,
   createAt?: string,
