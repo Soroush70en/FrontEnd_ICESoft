@@ -132,28 +132,28 @@ const Product = () => {
       <Box padding={'1.5rem 0'}>
         <Stack gap={3} mb={3}>
           <Typography variant={'h3'} color={'secondary'}>محصولات</Typography>
-          <Box display={'flex'} justifyContent={'flex-start'} flexWrap={'wrap'} gap={'1rem'}>
-            <Button variant="contained" size={'small'} color={'primary'}
+          <Box display={'flex'} justifyContent={'flex-end'} flexWrap={'wrap'} gap={'1rem'}>
+            <Button variant="contained" color={'primary'}
                     onClick={addProduct}>
               افزودن محصول جدید
             </Button>
             
-            <Button variant="contained" size={'small'} color={'secondary'}
+            <Button variant="contained" color={'secondary'}
                     onClick={showUploadInsertProduct}>
               آپلود اکسل ایجاد محصول
             </Button>
             
-            <Button variant="contained" size={'small'} color={'secondary'}
+            <Button variant="contained" color={'secondary'}
                     onClick={showUploadCostProduct}>
               آپلود اکسل آپدیت قیمت ها
             </Button>
             
-            <Button variant="contained" size={'small'} color={'secondary'}
+            <Button variant="contained" color={'secondary'}
                     onClick={showUploadDiscountProduct}>
               آپلود اکسل آپدیت تخیف ها
             </Button>
             
-            <Button variant="contained" size={'small'} color={'secondary'}
+            <Button variant="contained" color={'secondary'}
                     onClick={showUploadOptionProduct}>
               آپلود اکسل آپدیت آپشن ها
             </Button>

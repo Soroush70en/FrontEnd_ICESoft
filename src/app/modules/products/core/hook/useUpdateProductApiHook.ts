@@ -112,7 +112,7 @@ const useUpdateProductApiHook = () => {
       {
         barcode: item.barcode,
         shopId: item.shopId,
-        realCost: 0
+        realCost: item.realCost ?? 0
       }
     )
     setTimeout(() => {
@@ -124,7 +124,7 @@ const useUpdateProductApiHook = () => {
       {
         barcode: item.barcode,
         shopId: item.shopId,
-        discart: 0
+        discart: item.discart ?? 0
       }
     )
     setTimeout(() => {

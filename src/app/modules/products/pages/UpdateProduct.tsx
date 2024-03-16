@@ -11,8 +11,8 @@ import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 
 // icons
-import EditIcon from '@mui/icons-material/Edit';
-import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
+import CreditCardIcon from '@mui/icons-material/CreditCard';
+import DiscountIcon from '@mui/icons-material/Discount';
 
 // in base theme
 import TableList from '@/core/components/table-list';
@@ -88,12 +88,12 @@ const UpdateProduct = () => {
       <Box padding={'1.5rem 0'}>
         <Stack gap={3} mb={3}>
           <Typography variant={'h3'} color={'secondary'}>قیمت و تخفیف</Typography>
-          <Box display={'flex'} justifyContent={'flex-start'} flexWrap={'wrap'} gap={'1rem'}>
-            <Button variant="contained" size={'small'} color={'secondary'}
+          <Box display={'flex'} justifyContent={'flex-end'} flexWrap={'wrap'} gap={'1rem'}>
+            <Button variant="contained" color={'primary'}
                     onClick={showDialogCostProduct}>
               تخصیص قیمت به محصول
             </Button>
-            <Button variant="contained" size={'small'} color={'secondary'}
+            <Button variant="contained" color={'primary'}
                     onClick={showDialogDiscountProduct}>
               تخصیص تخفیف به محصول
             </Button>
@@ -125,17 +125,17 @@ const UpdateProduct = () => {
                     <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
                       <Grid container spacing={'10px'}>
-                        <Grid item sm={6} lg={4}>
-                          <Tooltip arrow title="ویرایش محصول">
+                        <Grid item sm={6}>
+                          <Tooltip arrow title="ویرایش قیمت">
                             <IconButton color="secondary" onClick={() => showDialogCostProductShop(item)}>
-                              <EditIcon/>
+                              <CreditCardIcon/>
                             </IconButton>
                           </Tooltip>
                         </Grid>
-                        <Grid item sm={6} lg={4}>
-                          <Tooltip arrow title="اضافه کردن ویژگی">
+                        <Grid item sm={6}>
+                          <Tooltip arrow title="ویرایش تخفیف">
                             <IconButton color="secondary" onClick={() => showDialogDiscountProductShop(item)}>
-                              <AutoFixHighIcon/>
+                              <DiscountIcon/>
                             </IconButton>
                           </Tooltip>
                         </Grid>
