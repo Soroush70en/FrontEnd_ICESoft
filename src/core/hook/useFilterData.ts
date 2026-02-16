@@ -39,7 +39,7 @@ const useFilterData = ({fieldName, pageName, dataParams}: Props) => {
       return {data: setDefaultSelectFilter('وضعیت', 'state', 'id', getState()), type: FunctionType.MANUAL};
     case FieldNameType.BRAND_ID:
       return {
-        data: setDefaultSelectApiFilter('نام برند', 'Brand/GetBrands', 'title', 'pkId'),
+        data: setDefaultSelectApiFilter('نام سازمان/فروشگاه', 'Brand/GetBrands', 'title', 'pkId'),
         type: FunctionType.API
       };
     case FieldNameType.SHOP_ID:

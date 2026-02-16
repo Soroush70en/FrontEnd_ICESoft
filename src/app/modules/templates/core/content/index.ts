@@ -44,7 +44,7 @@ export const TemplateTableHeader: IHeaderCell[] = [
   },
   {
     id: 'modelBrand',
-    label: 'مدل برند',
+    label: 'مدل سازمان/فروشگاه',
     textAlign: 'center'
   },
   {

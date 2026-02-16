@@ -150,7 +150,7 @@ const useEPaperApiHook = () => {
     if (selectedItem?.pkId) {
       deleteEPaper(selectedItem.pkId, {
         onSuccess: () => {
-          toast.success(`  برند${selectedItem.name}با موفقیت حذف شد  `);
+          toast.success(`  سازمان/فروشگاه${selectedItem.name}با موفقیت حذف شد  `);
           setDeleteDialog(false);
           getEPapersApi();
         }

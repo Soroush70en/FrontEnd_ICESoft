@@ -5,7 +5,7 @@ export const validationSchemaShop = yup.object({
   name: yup.string()
     .required('وارد کردن نام شعبه الزامی است'),
   fk_Brand: yup.number()
-    .required('انتخاب کردن  برند الزامی است'),
+    .required('انتخاب کردن  سازمان/فروشگاه الزامی است'),
   manager: yup.string()
     .required('وارد کردن نام مدیر الزامی است'),
   address: yup.string(),

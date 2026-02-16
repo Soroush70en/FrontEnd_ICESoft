@@ -10,7 +10,7 @@ export const validationSchemaProduct = yup.object({
     .required('وارد کردن نام محصول الزامی است'),
   fk_PBrand: yup
     .number()
-    .required('انتخاب کردن محصول برند الزامی است'),
+    .required('انتخاب کردن محصول سازمان/فروشگاه الزامی است'),
   fk_PType: yup
     .number()
     .required('انتخاب کردن نوع محصول الزامی است'),

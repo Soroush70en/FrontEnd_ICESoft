@@ -174,10 +174,10 @@ const DialogUserRegister: FC<Props> = ({open, setOpenDialog, selectedItem, brand
               <Grid item xs={12} display={'flex'} gap={'20px'}>
                 <Grid item xs={12} md={formik.values.role !== ROLE.BRAND_MANAGER ? 6 : 12}>
                   <FormControl fullWidth>
-                    <InputLabel id="Fk-Brand-label"> برند</InputLabel>
+                    <InputLabel id="Fk-Brand-label"> سازمان/فروشگاه</InputLabel>
                     <Select
                       id="brandId"
-                      label="برند"
+                      label="سازمان/فروشگاه"
                       name="brandId"
                       // disabled={user.role.roleName === ROLE.BRAND_MANAGER}
                       value={formik.values?.brandId}

@@ -40,7 +40,7 @@ const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, se
         createProductOption({...values} as IProductOption, {
           onSuccess: (res) => {
             if (res) {
-              toast.success(` برند${values.title} با موفقیت ثبت شد `);
+              toast.success(` سازمان/فروشگاه${values.title} با موفقیت ثبت شد `);
               onChange();
             }
           }
@@ -49,7 +49,7 @@ const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, se
         editProductOption({...values} as IProductOption, {
           onSuccess: (res) => {
             if (res) {
-              toast.success(` برند${values.title} با موفقیت بروزرسانی شد `);
+              toast.success(` سازمان/فروشگاه${values.title} با موفقیت بروزرسانی شد `);
               onChange();
             }
           }
@@ -62,11 +62,11 @@ const DialogProductOption: FC<Props> = ({open, setOpenDialog, mode, pageName, se
       if (pageName === 'productType') {
         return 'ایجاد نوع جدید محصول';
       } else {
-        return 'ایجاد برند جدید محصول';
+        return 'ایجاد سازمان/فروشگاه جدید محصول';
       }
     } else {
       if (pageName === 'productBrand') {
-        return 'ویرایش محصول برند';
+        return 'ویرایش محصول سازمان/فروشگاه';
       } else {
         return 'ویرایش نوع محصول';
       }

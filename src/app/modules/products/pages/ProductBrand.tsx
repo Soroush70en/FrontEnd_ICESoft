@@ -76,10 +76,10 @@ const ProductBrand = () => {
     <Container maxWidth="xl">
       <Box padding={'1.5rem 0'}>
         <HeaderPage>
-          <Typography variant={'h3'} color={'secondary'}>برند محصول</Typography>
+          <Typography variant={'h3'} color={'secondary'}>سازمان/فروشگاه محصول</Typography>
           <Box display={'flex'} justifyContent={'flex-start'} gap={'1rem'}>
             <Button variant="contained" startIcon={<AddIcon/>} onClick={addProductOption}>
-              افزودن برند جدید محصول
+              افزودن سازمان/فروشگاه جدید محصول
             </Button>
           </Box>
         </HeaderPage>
@@ -108,12 +108,12 @@ const ProductBrand = () => {
                     <TableCell align="center">{item.state ? 'فعال' : 'غیر فعال'}</TableCell>
                     <TableCell align="center">{item.createAt}</TableCell>
                     <TableCell align="center">
-                      <Tooltip arrow title="ویرایش برند محصول">
+                      <Tooltip arrow title="ویرایش سازمان/فروشگاه محصول">
                         <IconButton color="secondary" onClick={() => updateProductOption(item)}>
                           <EditIcon/>
                         </IconButton>
                       </Tooltip>
-                      <Tooltip arrow title="حذف برند محصول">
+                      <Tooltip arrow title="حذف سازمان/فروشگاه محصول">
                         <IconButton color="secondary" onClick={() => showDialogDelete(item)}>
                           <DeleteIcon/>
                         </IconButton>
@@ -154,10 +154,10 @@ const ProductBrand = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند محصول ${selectedItem.title}`}</DialogTitle>
+        <DialogTitle>{` حذف سازمان/فروشگاه محصول ${selectedItem.title}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
-            آیا از حذف این برند محصول اطمینان دارید؟
+            آیا از حذف این سازمان/فروشگاه محصول اطمینان دارید؟
           </Typography>
         </DialogContent>
         <DialogActions>

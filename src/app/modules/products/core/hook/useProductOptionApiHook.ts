@@ -82,7 +82,7 @@ const useProductOptionApiHook = (pageName: PageName) => {
     if (selectedItem?.pkId) {
       deleteOption(selectedItem.pkId, {
         onSuccess: () => {
-          toast.success(`  برند${selectedItem.title}با موفقیت حذف شد  `);
+          toast.success(`  سازمان/فروشگاه${selectedItem.title}با موفقیت حذف شد  `);
           setDeleteDialog(false);
           getProductsOption();
         }

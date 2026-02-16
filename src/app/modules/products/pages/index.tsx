@@ -131,7 +131,7 @@ const Product = () => {
     <Container maxWidth="xl">
       <Box padding={'1.5rem 0'}>
         <Stack gap={3} mb={3}>
-          <Typography variant={'h3'} color={'secondary'}>محصولات</Typography>
+          <Typography variant={'h3'} color={'secondary'}>محصولات/خدمات</Typography>
           <Box display={'flex'} justifyContent={'flex-end'} flexWrap={'wrap'} gap={'1rem'}>
             <Button variant="contained" color={'primary'}
                     onClick={addProduct}>

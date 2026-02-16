@@ -46,7 +46,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
         createShop({...values} as IShop, {
           onSuccess: (res) => {
             if (res) {
-              toast.success(` برند${values.name} با موفقیت ثبت شد `);
+              toast.success(` سازمان/فروشگاه${values.name} با موفقیت ثبت شد `);
               onChange();
             }
           }
@@ -55,7 +55,7 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
         editShop({...values} as IShop, {
           onSuccess: (res) => {
             if (res) {
-              toast.success(` برند${values.name} با موفقیت بروزرسانی شد `);
+              toast.success(` سازمان/فروشگاه${values.name} با موفقیت بروزرسانی شد `);
               onChange();
             }
           }
@@ -108,10 +108,10 @@ const DialogShop: FC<Props> = ({open, setOpenDialog, mode, selectedItem, brands,
               </Grid>
               <Grid item xs={12} lg={6}>
                 <FormControl fullWidth>
-                  <InputLabel id="Fk-Brand-label"> برند</InputLabel>
+                  <InputLabel id="Fk-Brand-label"> سازمان/فروشگاه</InputLabel>
                   <Select
                     id="fk_Brand"
-                    label=" برند"
+                    label=" سازمان/فروشگاه"
                     name="fk_Brand"
                     value={formik.values?.fk_Brand}
                     onChange={formik.handleChange}

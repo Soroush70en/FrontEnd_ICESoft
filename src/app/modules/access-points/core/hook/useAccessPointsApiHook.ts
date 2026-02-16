@@ -95,7 +95,7 @@ const useAccessPointsApiHook = () => {
     if (selectedItem?.pkId) {
       deleteAp(selectedItem.pkId, {
         onSuccess: () => {
-          toast.success(`  برند${selectedItem.name}با موفقیت حذف شد  `);
+          toast.success(`  سازمان/فروشگاه${selectedItem.name}با موفقیت حذف شد  `);
           setDeleteDialog(false);
           getApsApi();
         }

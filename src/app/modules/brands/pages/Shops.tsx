@@ -158,7 +158,7 @@ const Shops = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند ${selectedItem.name}`}</DialogTitle>
+        <DialogTitle>{` حذف سازمان/فروشگاه ${selectedItem.name}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
             آیا از حذف این شعبه اطمینان دارید؟

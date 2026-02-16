@@ -154,7 +154,7 @@ const DialogProduct: FC<Props> = ({open, setOpenDialog, selectedItem, productsTy
                 <Grid item xs={12} display={'flex'} gap={'20px'}>
                   <Grid item xs={12} md={6}>
                     <FormControl fullWidth>
-                      <InputLabel id="Fk-Brand-label"> محصول برند</InputLabel>
+                      <InputLabel id="Fk-Brand-label"> محصول سازمان/فروشگاه</InputLabel>
                       <Select
                         id="fk_PBrand"
                         label="مشتری"

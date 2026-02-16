@@ -57,7 +57,7 @@ const DialogTemplate: FC<Props> = ({
         createEPaper({...values} as IEPaper, {
           onSuccess: (res) => {
             if (res) {
-              toast.success(` برند${values.name} با موفقیت ثبت شد `);
+              toast.success(` سازمان/فروشگاه${values.name} با موفقیت ثبت شد `);
               onChange();
               setLoading(false);
             }
@@ -67,7 +67,7 @@ const DialogTemplate: FC<Props> = ({
         editEPaper({...values} as IEPaper, {
           onSuccess: (res) => {
             if (res) {
-              toast.success(` برند${values.name} با موفقیت بروزرسانی شد `);
+              toast.success(` سازمان/فروشگاه${values.name} با موفقیت بروزرسانی شد `);
               onChange();
               setLoading(false);
             }
@@ -91,7 +91,7 @@ const DialogTemplate: FC<Props> = ({
       <DialogTitle>
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
           <Typography variant={'button'}>
-            {mode === 'Insert' ? 'افزودن برند جدید' : 'ویرایش برند'}
+            {mode === 'Insert' ? 'افزودن سازمان/فروشگاه جدید' : 'ویرایش سازمان/فروشگاه'}
           </Typography>
           <IconButton
             sx={{width: '18px', height: '18px', marginLeft: '5px'}}

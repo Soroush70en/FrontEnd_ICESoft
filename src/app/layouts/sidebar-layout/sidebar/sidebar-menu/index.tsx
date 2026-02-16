@@ -117,7 +117,7 @@ const SidebarMenu = () => {
                                    cursor: 'pointer'
                                  }
                                }}>
-                  <Typography fontSize={'16px'} fontWeight={600}>محصولات</Typography>
+                  <Typography fontSize={'16px'} fontWeight={600}>محصولات/خدمات</Typography>
                 </ListSubheader>
               }
               sx={{'& .MuiListItem-root .MuiButton-root': {paddingRight: '5px!important'}}}
@@ -148,7 +148,7 @@ const SidebarMenu = () => {
                       to="/products/brand"
                       sx={styledMenu(theme)}
                     >
-                      برند محصول
+                      سازمان/فروشگاه محصول
                     </Button>
                   </ListItem>
                   <ListItem>
@@ -170,7 +170,7 @@ const SidebarMenu = () => {
                     to="/products/list"
                     startIcon={<ProductsIcon/>}
                   >
-                    لیست محصولات
+                    لیست محصولات/خدمات
                   </Button>
                 </ListItem>
                 <ListItem>

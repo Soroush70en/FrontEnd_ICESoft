@@ -149,7 +149,7 @@ const ProductType = () => {
         onClose={() => setDeleteDialog(false)}
         open={deleteDialog}
       >
-        <DialogTitle>{` حذف برند محصول ${selectedItem.title}`}</DialogTitle>
+        <DialogTitle>{` حذف سازمان/فروشگاه محصول ${selectedItem.title}`}</DialogTitle>
         <DialogContent dividers>
           <Typography variant={'h4'} color={colors.error.dark}>
             آیا از حذف این نوع محصول اطمینان دارید؟

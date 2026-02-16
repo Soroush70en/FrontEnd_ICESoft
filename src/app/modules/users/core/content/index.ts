@@ -92,7 +92,7 @@ export const UsersTableHeader: IHeaderCell[] = [
   },
   {
     id: 'brandName',
-    label: 'برند',
+    label: 'سازمان/فروشگاه',
     textAlign: 'center'
   },
   {
